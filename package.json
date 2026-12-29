@@ -1,0 +1,15 @@
+{
+  "name": "mindset-os-studio",
+  "version": "1.0.0",
+  "description": "Mindset OS Studio — Ứng dụng web bóc tách hệ điều hành tư duy 5 lớp tích hợp OpenCode Go DeepSeek v4.1 Flash",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node --watch server.mjs",
+    "test": "node --test test/*.test.mjs"
+  }
+}

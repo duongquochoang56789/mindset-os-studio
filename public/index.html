@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mindset OS Studio — Hệ Điều Hành Tư Duy &amp; Hành Động</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M12 3v4"></path>
+            <path d="M12 17v4"></path>
+            <path d="M3 12h4"></path>
+            <path d="M17 12h4"></path>
+            <circle cx="12" cy="12" r="2.5"></circle>
+          </svg>
+        </div>
+        <div>
+          <span class="brand-title">Mindset OS Studio</span>
+          <span class="brand-sub">Hệ điều hành Tư duy &amp; Hành động</span>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button id="openBridgeBtn" class="pill-btn primary" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="16 18 22 12 16 6"></polyline>
+            <polyline points="8 6 2 12 8 18"></polyline>
+          </svg>
+          <span>OpenCode &amp; AI</span>
+        </button>
+        <button id="themeToggleBtn" class="icon-btn" type="button" aria-label="Chuyển chế độ Sáng/Tối" title="Chuyển chế độ Sáng/Tối">
+          <svg id="themeIconSun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="hidden">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2"></path><path d="M12 20v2"></path>
+            <path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path>
+            <path d="M2 12h2"></path><path d="M20 12h2"></path>
+            <path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path>
+          </svg>
+          <svg id="themeIconMoon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="controls-strip">
+      <div id="osSwitcher" class="os-switcher" role="tablist" aria-label="Chọn bộ Mindset OS"></div>
+
+      <div id="viewTabs" class="segmented" role="tablist" aria-label="Chọn góc nhìn">
+        <button class="seg-btn active" data-view="worldview" type="button">Thế giới quan</button>
+        <button class="seg-btn" data-view="journey" type="button">Hành trình 4 chặng</button>
+        <button class="seg-btn" data-view="monologue" type="button">Độc thoại</button>
+        <button class="seg-btn" data-view="simulator" type="button">Tập dượt ma sát</button>
+        <button class="seg-btn" data-view="protocol" type="button">Cài đặt 7 ngày</button>
+      </div>
+    </div>
+
+    <section class="ai-bar" id="aiBar" aria-label="Tạo bộ Mindset OS bằng AI">
+      <div class="ai-bar-head">
+        <div>
+          <span class="micro-label">OpenCode Go · DeepSeek v4.1 Flash</span>
+          <div style="font-size: 14.5px; font-weight: 600;">Bóc tách bất kỳ mục tiêu nào thành Hệ điều hành tư duy 5 lớp</div>
+        </div>
+        <span id="aiStatusPill" class="ai-status-pill">
+          <span class="ai-status-dot"></span>
+          <span id="aiStatusText">Đang kiểm tra kết nối AI...</span>
+        </span>
+      </div>
+
+      <div class="ai-input-row">
+        <input
+          id="aiTopicInput"
+          class="ai-topic-input"
+          type="text"
+          maxlength="300"
+          placeholder="Nhập mục tiêu, thói quen hoặc hình mẫu... VD: Người làm việc tập trung sâu (Deep Work)"
+          aria-label="Mục tiêu cần bóc tách bằng AI"
+        />
+        <button id="aiGenerateBtn" class="pill-btn primary" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3l1.9 5.8L20 10.7l-6.1 1.9L12 18.5l-1.9-5.9L4 10.7l6.1-1.9L12 3z"></path>
+          </svg>
+          <span id="aiGenerateBtnLabel">Tạo bằng DeepSeek AI</span>
+        </button>
+      </div>
+
+      <div class="ai-suggestions" aria-label="Gợi ý mục tiêu nhanh">
+        <button class="suggest-chip" type="button" data-suggest="Người giao tiếp bình tĩnh khi bị phản bác">Người giao tiếp bình tĩnh khi bị phản bác</button>
+        <button class="suggest-chip" type="button" data-suggest="Người làm việc tập trung sâu (Deep Work)">Người làm việc tập trung sâu</button>
+        <button class="suggest-chip" type="button" data-suggest="Người học tiếng Anh đều đặn 20 phút mỗi ngày">Người học tiếng Anh đều đặn</button>
+      </div>
+
+      <div id="aiBarStatus" class="status-banner"></div>
+    </section>
+
+    <section class="hero-card" id="heroCard"></section>
+
+    <section id="mainStage"></section>
+  </main>
+
+  <!-- OpenCode & AI Bridge Sheet Modal -->
+  <div id="bridgeModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="bridgeTitle">
+    <div class="sheet-modal">
+      <div class="sheet-header">
+        <div>
+          <span class="micro-label">OpenCode Integration Hub</span>
+          <h2 id="bridgeTitle" class="sheet-title">Kết nối OpenCode &amp; Kích hoạt AI</h2>
+        </div>
+        <button id="closeBridgeBtn" class="icon-btn" type="button" aria-label="Đóng">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div id="modalTabs" class="segmented" style="margin-bottom: 18px;">
+        <button class="seg-btn active" data-mtab="deepseek" type="button">OpenCode DeepSeek AI</button>
+        <button class="seg-btn" data-mtab="json" type="button">Nạp / Xuất JSON</button>
+        <button class="seg-btn" data-mtab="opencode" type="button">Prompt &amp; Hook</button>
+      </div>
+
+      <!-- Modal Tab 1: OpenCode Go DeepSeek v4.1 Flash -->
+      <div id="mtab-deepseek">
+        <p class="modal-desc">
+          Kết nối trực tiếp tới <strong>OpenCode Go · DeepSeek v4.1 Flash</strong> qua máy chủ cục bộ an toàn (tự động đọc cấu hình từ <code>~/.config/opencode-deepseek.env</code> hoặc file <code>.env</code>, có dự phòng <code>agy-byom</code>). Khóa API không bao giờ được gửi xuống trình duyệt hay ghi vào mã nguồn.
+        </p>
+
+        <div id="modalProviderCard" class="provider-card">
+          <span>Model: <strong>deepseek-v4.1-flash</strong></span>
+          <span>Provider: <strong id="modalProviderName">Đang kiểm tra...</strong></span>
+          <span>Nguồn cấu hình: <strong id="modalConfigSource">-</strong></span>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="dsTopicInput">Mục tiêu / Hình mẫu tư duy cần bóc tách</label>
+          <input id="dsTopicInput" class="text-input" type="text" maxlength="300" placeholder="Ví dụ: Người bán hàng B2B tự tin, Người đọc sách 30 phút mỗi ngày..." />
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="dsContextInput">Bối cảnh cá nhân hóa (tùy chọn)</label>
+          <textarea id="dsContextInput" class="text-area" style="min-height: 84px; font-family: inherit; font-size: 14px;" maxlength="1000" placeholder="Ví dụ: Tôi hay mệt lúc 18h, dễ bị cuốn vào điện thoại, cần cắt vòng lặp thương lượng..."></textarea>
+        </div>
+
+        <button id="runDeepSeekBtn" class="pill-btn primary" type="button">Kích hoạt DeepSeek sinh Mindset OS</button>
+        <div id="deepSeekStatus" class="status-banner"></div>
+      </div>
+
+      <!-- Modal Tab 2: Import / Export JSON -->
+      <div id="mtab-json" class="hidden">
+        <p class="modal-desc">
+          Dán mã JSON hoặc chọn tệp <code>.json</code> để nạp ngay thành một bộ Mindset OS mới (lưu vào trình duyệt và máy chủ cục bộ), hoặc xuất bộ hiện tại để chỉnh sửa.
+        </p>
+        <div class="field-group">
+          <label class="field-label" for="jsonInput">Dữ liệu JSON của Mindset OS</label>
+          <textarea id="jsonInput" class="text-area" placeholder='{"id": "deep-work", "title": "...", ...}'></textarea>
+        </div>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
+          <button id="importJsonBtn" class="pill-btn primary" type="button">Nạp vào Studio</button>
+          <button id="loadCurrentJsonBtn" class="pill-btn" type="button">Đổ JSON bộ hiện tại ra khung</button>
+          <button id="downloadJsonBtn" class="pill-btn" type="button">Tải file .json</button>
+          <label class="pill-btn file-label">
+            <span>Tải file .json lên</span>
+            <input id="uploadJsonFile" type="file" accept=".json,application/json" />
+          </label>
+        </div>
+        <div id="jsonStatus" class="status-banner"></div>
+      </div>
+
+      <!-- Modal Tab 3: OpenCode Blueprint Prompt & Hook -->
+      <div id="mtab-opencode" class="hidden">
+        <p class="modal-desc">
+          Giao diện này mở sẵn <code>window.MINDSET_OS_ENGINE</code> và đã tự động nối DeepSeek AI khi chạy qua <code>npm start</code>. Bạn cũng có thể sao chép Prompt chuẩn dưới đây để đưa cho OpenCode hoặc CLI bất kỳ sinh JSON cho mục tiêu mong muốn.
+        </p>
+
+        <div class="field-group">
+          <label class="field-label" for="opencodeTopicInput">Mục tiêu muốn OpenCode bóc tách</label>
+          <input id="opencodeTopicInput" class="text-input" type="text" value="Người giao tiếp bình tĩnh khi bị phản bác" placeholder="Ví dụ: Người bán hàng B2B tự tin, Người học tiếng Anh 30 phút mỗi ngày..." />
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">Prompt chuẩn + JSON Schema gửi cho OpenCode</label>
+          <div id="opencodePromptPreview" class="code-box"></div>
+        </div>
+
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <button id="copyOpenCodePromptBtn" class="pill-btn primary" type="button">Sao chép Prompt cho OpenCode</button>
+          <button id="copyEngineHookBtn" class="pill-btn" type="button">Sao chép đoạn code Hook JS</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="./default-blueprints.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
