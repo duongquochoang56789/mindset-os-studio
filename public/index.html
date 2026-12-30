@@ -3,6 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#F5F5F7" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Mindset OS" />
   <title>Mindset OS Studio — Hệ Điều Hành Tư Duy &amp; Hành Động</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -69,13 +73,18 @@
     <section class="ai-bar" id="aiBar" aria-label="Tạo bộ Mindset OS bằng AI">
       <div class="ai-bar-head">
         <div>
-          <span class="micro-label">OpenCode Go · DeepSeek v4.1 Flash</span>
-          <div style="font-size: 14.5px; font-weight: 600;">Bóc tách bất kỳ mục tiêu nào thành Hệ điều hành tư duy 5 lớp</div>
+          <span id="aiBarSubtitle" class="micro-label">OpenCode Go · DeepSeek v4.1 Flash</span>
+          <div id="aiBarHeadline" style="font-size: 14.5px; font-weight: 600;">Bóc tách bất kỳ mục tiêu nào thành Hệ điều hành tư duy 5 lớp</div>
         </div>
         <span id="aiStatusPill" class="ai-status-pill">
           <span class="ai-status-dot"></span>
           <span id="aiStatusText">Đang kiểm tra kết nối AI...</span>
         </span>
+      </div>
+
+      <div id="offlineActions" class="offline-actions hidden">
+        <button id="quickJsonBtn" class="pill-btn primary" type="button">Nạp / Xuất JSON</button>
+        <button id="quickPromptBtn" class="pill-btn" type="button">Lấy Prompt tạo bộ mới</button>
       </div>
 
       <div class="ai-input-row">

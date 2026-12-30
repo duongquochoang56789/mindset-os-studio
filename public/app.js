@@ -12,6 +12,7 @@
   const STORAGE_KEY_BLUEPRINTS = "mindset_os_studio_blueprints_v1";
   const STORAGE_KEY_PROGRESS = "mindset_os_studio_progress_v1";
   const STORAGE_KEY_THEME = "mindset_os_studio_theme_v1";
+  const IS_LOCAL_HOST = window.location.hostname === "127.0.0.1" || window.location.hostname === "localhost";
 
   function safeGetStorage(key, fallback) {
     try {
@@ -33,6 +34,13 @@
   function loadInitialBlueprints() {
     const saved = safeGetStorage(STORAGE_KEY_BLUEPRINTS, null);
     if (Array.isArray(saved) && saved.length > 0) {
+      const existingIds = new Set(saved.map((bp) => bp && bp.id));
+      const missingBuiltins = BUILTIN_BLUEPRINTS.filter((bp) => !existingIds.has(bp.id));
+      if (missingBuiltins.length > 0) {
+        const merged = [...saved, ...JSON.parse(JSON.stringify(missingBuiltins))];
+        safeSetStorage(STORAGE_KEY_BLUEPRINTS, merged);
+        return merged;
+      }
       return saved;
     }
     return JSON.parse(JSON.stringify(BUILTIN_BLUEPRINTS));
@@ -181,7 +189,7 @@
 
   async function removeBlueprint(id) {
     if (BUILTIN_IDS.has(id)) {
-      showToast("Không thể xóa 2 bộ mẫu mặc định của hệ thống.");
+      showToast("Không thể xóa các bộ mẫu mặc định của hệ thống.");
       return false;
     }
     state.blueprints = state.blueprints.filter((b) => b.id !== id);
@@ -342,20 +350,41 @@
     const text = document.getElementById("aiStatusText");
     const modalProvider = document.getElementById("modalProviderName");
     const modalSource = document.getElementById("modalConfigSource");
+    const aiBar = document.getElementById("aiBar");
+    const aiBarSubtitle = document.getElementById("aiBarSubtitle");
+    const aiBarHeadline = document.getElementById("aiBarHeadline");
+    const offlineActions = document.getElementById("offlineActions");
+    const runDeepSeekBtn = document.getElementById("runDeepSeekBtn");
 
     if (!state.api.checked) return;
 
     if (state.api.online) {
+      if (aiBar) aiBar.classList.remove("is-offline");
+      if (offlineActions) offlineActions.classList.add("hidden");
+      if (aiBarSubtitle) aiBarSubtitle.textContent = "OpenCode Go · DeepSeek v4.1 Flash";
+      if (aiBarHeadline) aiBarHeadline.textContent = "Bóc tách bất kỳ mục tiêu nào thành Hệ điều hành tư duy 5 lớp";
+      if (runDeepSeekBtn) {
+        runDeepSeekBtn.disabled = false;
+        runDeepSeekBtn.textContent = "Kích hoạt DeepSeek sinh Mindset OS";
+      }
       pill.className = "ai-status-pill online";
       const providerLabel = state.api.provider === "opencode-go" ? "OpenCode Go" : "agy-byom (dự phòng)";
       text.textContent = `DeepSeek v4.1 Flash · ${providerLabel}`;
       modalProvider.textContent = state.api.provider === "opencode-go" ? "OpenCode Go (sẵn sàng)" : "agy-byom cục bộ (dự phòng)";
       modalSource.textContent = state.api.configSource || "-";
     } else {
-      pill.className = "ai-status-pill offline";
-      text.textContent = "Chế độ tĩnh · Chạy npm start để bật DeepSeek AI";
-      modalProvider.textContent = "Chưa kết nối máy chủ (chạy npm start)";
-      modalSource.textContent = "-";
+      if (aiBar) aiBar.classList.add("is-offline");
+      if (offlineActions) offlineActions.classList.remove("hidden");
+      if (aiBarSubtitle) aiBarSubtitle.textContent = "Mindset OS Offline Studio";
+      if (aiBarHeadline) aiBarHeadline.textContent = "Xem 5 lớp, tập dượt ma sát, tick checklist 7 ngày và nạp/xuất JSON ngay trên trình duyệt";
+      if (runDeepSeekBtn) {
+        runDeepSeekBtn.disabled = true;
+        runDeepSeekBtn.textContent = "Chỉ hoạt động khi chạy máy chủ local (npm start)";
+      }
+      pill.className = "ai-status-pill static";
+      text.textContent = "Chế độ Offline · Lưu tiến độ trên trình duyệt";
+      modalProvider.textContent = "Chế độ web tĩnh (chạy local npm start để sinh AI)";
+      modalSource.textContent = "Trình duyệt (localStorage)";
     }
   }
 
@@ -369,6 +398,12 @@
   }
 
   async function checkBackendHealth() {
+    if (!IS_LOCAL_HOST) {
+      state.api.online = false;
+      state.api.checked = true;
+      updateApiUi();
+      return;
+    }
     try {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), 2500);
@@ -942,7 +977,32 @@
     openCodePromptPreview.textContent = buildOpenCodePrompt(openCodeTopicInput.value);
   }
 
+  function switchModalTab(target) {
+    state.modalTab = target;
+    document.getElementById("modalTabs").querySelectorAll(".seg-btn").forEach((b) => {
+      b.classList.toggle("active", b.getAttribute("data-mtab") === target);
+    });
+    ["deepseek", "json", "opencode"].forEach((id) => {
+      document.getElementById("mtab-" + id).classList.toggle("hidden", id !== target);
+    });
+  }
+
   document.getElementById("openBridgeBtn").addEventListener("click", () => {
+    if (!state.api.online && state.api.checked) {
+      switchModalTab("json");
+    }
+    updateOpenCodePreview();
+    bridgeModal.classList.add("open");
+  });
+
+  document.getElementById("quickJsonBtn").addEventListener("click", () => {
+    switchModalTab("json");
+    updateOpenCodePreview();
+    bridgeModal.classList.add("open");
+  });
+
+  document.getElementById("quickPromptBtn").addEventListener("click", () => {
+    switchModalTab("opencode");
     updateOpenCodePreview();
     bridgeModal.classList.add("open");
   });
@@ -959,13 +1019,7 @@
 
   document.getElementById("modalTabs").querySelectorAll(".seg-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
-      const target = btn.getAttribute("data-mtab");
-      state.modalTab = target;
-      document.getElementById("modalTabs").querySelectorAll(".seg-btn").forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      ["deepseek", "json", "opencode"].forEach((id) => {
-        document.getElementById("mtab-" + id).classList.toggle("hidden", id !== target);
-      });
+      switchModalTab(btn.getAttribute("data-mtab"));
     });
   });
 

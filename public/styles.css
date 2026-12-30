@@ -995,6 +995,34 @@
       border-color: transparent;
     }
 
+    .ai-status-pill.static {
+      background: var(--accent-soft);
+      color: var(--text-primary);
+      border-color: transparent;
+    }
+
+    .ai-status-pill.static .ai-status-dot {
+      background: var(--accent);
+    }
+
+    .ai-bar.is-offline .ai-input-row,
+    .ai-bar.is-offline .ai-suggestions,
+    .ai-bar.is-offline #aiBarStatus {
+      display: none;
+    }
+
+    .ai-bar.is-offline .ai-bar-head {
+      margin-bottom: 0;
+    }
+
+    .offline-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
     .ai-input-row {
       display: flex;
       gap: 10px;

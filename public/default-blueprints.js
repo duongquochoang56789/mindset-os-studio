@@ -198,6 +198,257 @@
         ]
       },
       {
+        id: "day-som-5h-ben-vung",
+        title: "Dậy 5h Không Mệt — Hệ Điều Hành Giấc Ngủ",
+        badge: "NGỦ TRƯỚC · DẬY SAU",
+        identity: "Người thức khuya có chủ đích, đóng ca tối đúng giờ, để 5h sáng là điểm rơi tự nhiên — không phải người dậy sớm bằng ý chí.",
+        reframes: [
+          {
+            defaultView: "Dậy sớm 5h là chuyện ý chí buổi sáng, ai kiên trì thì làm được.",
+            masterView: "5h sáng là kết quả của quyết định lúc 22:30 tối hôm trước. Ý chí chỉ cần 3 giây đứng dậy, phần còn lại do lịch tối quyết định.",
+            term: "Điểm neo ngược",
+            termExplain: "Đặt mốc cố định ở cuối ngày (giờ đóng máy) thay vì mốc đầu ngày, vì giờ ngủ mới là biến kiểm soát được."
+          },
+          {
+            defaultView: "Mục tiêu là ép mình thức lúc 5:00 bằng mọi giá.",
+            masterView: "5:00 là điểm rơi của một chu kỳ ngủ trọn vẹn, không phải mục tiêu bị ép. Ngủ đủ 4–5 chu kỳ thì 5h tự mở mắt.",
+            term: "Chu kỳ 90 phút",
+            termExplain: "Giấc ngủ chạy theo chu kỳ ~90 phút. Thức ở cuối chu kỳ thì tỉnh; thức giữa chu kỳ sâu thì mệt như bị đánh."
+          },
+          {
+            defaultView: "Mệt buổi sáng nghĩa là mình đang thiếu ngủ.",
+            masterView: "Mệt 20 phút đầu sáng là quán tính giấc ngủ, không phải thiếu ngủ. Nó tan nhanh hơn khi có ánh sáng và vận động.",
+            term: "Quán tính giấc ngủ",
+            termExplain: "Độ trễ để não chuyển từ trạng thái ngủ sang tỉnh. Ánh sáng mạnh và nước lạnh rút ngắn nó; nằm yên và điện thoại kéo dài nó."
+          },
+          {
+            defaultView: "Bấm snooze để ngủ thêm cho tỉnh táo hơn.",
+            masterView: "Snooze là vay giấc ngủ bằng lãi cắt cổ: nó cắt chu kỳ thành mảnh vụn, khiến lần thức sau mệt hơn lần trước.",
+            term: "Vay giấc ngủ",
+            termExplain: "9 phút ngủ chồng không hoàn lại năng lượng, chỉ đẩy bạn vào giữa một chu kỳ mới. Càng snooze, quán tính càng nặng."
+          }
+        ],
+        principles: [
+          {
+            title: "Giờ dậy do giờ ngủ quyết định",
+            desc: "Đừng thương lượng với buổi sáng. Thương lượng với 22:30 tối hôm trước — đó là nơi bạn thực sự có quyền quyết định."
+          },
+          {
+            title: "Ánh sáng là công tắc, cà phê chỉ là trợ lý",
+            desc: "5 phút ánh sáng mạnh ngoài trời đánh thức não mạnh hơn một ly cà phê. Trì hoãn cà phê 90 phút sau khi dậy để không tạo đường vòng năng lượng."
+          },
+          {
+            title: "Bỏ snooze bằng khoảng cách vật lý",
+            desc: "Đừng dựa vào lý trí lúc 5h. Đặt báo thức xa giường, ngoài phòng ngủ, để việc đứng dậy là bắt buộc về mặt vật lý."
+          },
+          {
+            title: "Nhịp cố định thắng cường độ",
+            desc: "7 ngày dậy đúng một giờ tốt hơn 2 ngày dậy 4:30 rồi sụp. Trượt một nhịp không phá nhịp — chỉ cần đứng dậy ngay khi chuông reo."
+          }
+        ],
+        stages: [
+          {
+            step: "01",
+            time: "21:00 – 22:30 (tối hôm trước)",
+            name: "Thiết lập từ trước",
+            summary: "Chốt giờ đóng máy, ghi lại bước tiếp theo của công việc, dọn bàn, đặt báo thức xa giường và hạ nhiệt cơ thể trước khi lên giường.",
+            monologue: "Mình không cần ngủ sớm hơn. Mình chỉ cần ngừng làm việc sớm hơn.",
+            trap: "Cố làm nốt 'chút nữa thôi' rồi sáng bù bằng báo thức muộn hoặc snooze.",
+            mentalSwitch: "Chuyển từ 'còn chút nữa' sang 'đóng ca như thợ': lưu file, ghi 1 dòng bước tiếp theo, gập máy.",
+            envLever: "Sạc điện thoại ngoài phòng ngủ; báo thức đặt ở phòng khác hoặc cách giường ít nhất 3 mét; đèn phòng dịu xuống sau 22:00.",
+            trapTerm: "Nợ giấc ngủ ban đêm",
+            trapExplain: "Mỗi 30 phút thức khuya sau 22:30 phải trả bằng 1 lần snooze sáng hôm sau — và snooze không hoàn được nợ, chỉ làm nặng thêm quán tính giấc ngủ."
+          },
+          {
+            step: "02",
+            time: "05:00 – 05:03",
+            name: "Điểm bùng phát ma sát",
+            summary: "Chuông reo. Khoảng 180 giây quyết định cả ngày. Bạn phải rời giường trước khi não kịp mở phiên đàm phán.",
+            monologue: "Chuông là tín hiệu đứng dậy, không phải lời đề nghị thương lượng.",
+            trap: "Với tay bấm snooze '5 phút nữa thôi' vì thấy mình tội nghiệp.",
+            mentalSwitch: "Đứng dậy trước khi não kịp nói. Chân chạm sàn trong 3 giây, không nhìn điện thoại, không nằm lại.",
+            envLever: "Báo thức đặt xa giường buộc phải ra khỏi chăn; chuông to, giai điệu khó chịu; đèn cảm biến hành lang bật sẵn khi bạn bước ra.",
+            trapTerm: "Phiên đàm phán 5:00",
+            trapExplain: "Não lúc nửa tỉnh chỉ có một lập luận: ngủ thêm là dễ chịu. Mở đàm phán là bạn đã thua, vì đối thủ có toàn quyền kiểm soát cơ thể."
+          },
+          {
+            step: "03",
+            time: "05:02 – 05:40",
+            name: "Tự điều hướng trong lúc làm",
+            summary: "Đưa tín hiệu tỉnh táo vào cơ thể theo thứ tự: ánh sáng → nước → vận động nhẹ → cà phê (trễ). Không tạo đường vòng bằng điện thoại.",
+            monologue: "Ánh sáng trước, cà phê sau. Mình đang chốt nhịp, không đang chống mệt.",
+            trap: "Nằm lại lướt điện thoại 'cho tỉnh rồi dậy'.",
+            mentalSwitch: "Đổi câu hỏi từ 'làm sao cho tỉnh?' sang 'làm sao báo cho cơ thể biết trời sáng?': ánh sáng, nước, chuyển động.",
+            envLever: "Ra ban công hoặc cửa sổ 2–5 phút; rửa mặt nước lạnh; bật đèn bàn 4000K; đặt sẵn bình nước và bộ đồ tập cạnh giường từ tối hôm trước.",
+            trapTerm: "Tỉnh giả",
+            trapExplain: "Ánh sáng xanh + tư thế nằm giữ cơ thể trong quán tính giấc ngủ. Bạn thấy não chạy nhưng cơ thể chưa được đánh thức, nên 30 phút sau vẫn díp."
+          },
+          {
+            step: "04",
+            time: "05:40 – 06:00",
+            name: "Neo bản sắc sau hành động",
+            summary: "Ghi nhận đã làm được, đánh dấu vào bảng theo dõi, và chuẩn bị tối nay đóng ca đúng giờ để 5h mai lặp lại.",
+            monologue: "Mình là người đóng ca tối có kỷ luật, không phải người dậy sớm bằng ý chí.",
+            trap: "Tự thưởng bằng cách tối nay thức muộn 'xả hơi'.",
+            mentalSwitch: "Neo vào bản sắc: 'Tôi là người đóng ca tối. Buổi sáng chỉ là hệ quả.' Đặt báo 'đóng máy' 21:45 ngay lúc này.",
+            envLever: "Bảng tick 7 ngày treo ngoài phòng ngủ; báo nhắc 21:45 'đóng máy'; ghi chú bước tiếp theo của việc sáng mai lên giấy dán cạnh màn hình.",
+            trapTerm: "Phần thưởng phá nhịp",
+            trapExplain: "Thưởng cho một buổi sáng tốt bằng một đêm thức khuya là tự rút chân ghế của ngày mai. Phần thưởng phải nằm trong khung 22:30, không phá khung."
+          }
+        ],
+        monologues: [
+          {
+            trigger: "Chuông reo 5:00, tay với được điện thoại trên đầu giường",
+            fail: "Thêm 10 phút nữa thôi, hôm qua mình ngủ ít mà.",
+            master: "Chuông là tín hiệu đứng dậy, không phải lời đề nghị thương lượng.",
+            action: "Bật người ngồi dậy, chân chạm sàn trong 3 giây, không nhìn màn hình."
+          },
+          {
+            trigger: "22:30, file công việc còn dang dở, đang vào guồng",
+            fail: "Làm nốt đến 1h rồi sáng bù, mai tính sau.",
+            master: "Ca này đóng lúc 22:30. Phần dư thuộc về 5h sáng, không thuộc về 1h đêm.",
+            action: "Ghi 1 dòng 'next step', lưu, gập máy, tắt đèn bàn."
+          },
+          {
+            trigger: "5:15, mắt còn díp, người nặng như chì",
+            fail: "Chắc mình không hợp với dậy sớm.",
+            master: "Mệt là quán tính giấc ngủ, không phải bản án. Nó tan sau khoảng 20 phút có ánh sáng.",
+            action: "Ra ban công 2 phút, rửa mặt nước lạnh, vận động nhẹ; không quay lại giường."
+          },
+          {
+            trigger: "Bạn lỡ bấm snooze lần 2, 5:20 mới dậy",
+            fail: "Thôi hỏng rồi, mai làm lại từ đầu.",
+            master: "Trượt một nhịp không phá nhịp. Điều duy nhất phá nhịp là ngủ bù cho đủ.",
+            action: "Đứng lên ngay, giữ nguyên giờ ngủ tối nay, không ngủ trưa quá 20 phút."
+          },
+          {
+            trigger: "22:00, thèm thức khuya để 'có thời gian riêng'",
+            fail: "Thức khuya cho xứng với công sức cả ngày.",
+            master: "Thời gian riêng của mình là 5h sáng, không phải 1h đêm. 1h đêm là thời gian mượn của ngày mai.",
+            action: "Chọn một hoạt động thư giãn ở khung 21:00–22:30 thay vì dời nó ra sau nửa đêm."
+          }
+        ],
+        simulator: [
+          {
+            scenario: "00:10, file còn dang dở, chuông 5:00 sẽ reo sau gần 5 tiếng.",
+            options: [
+              {
+                text: "Làm tiếp cho xong rồi sáng dậy muộn 7:00 bù.",
+                isOptimal: false,
+                explanation: "Bạn vừa lấy 2 tiếng buổi sáng để trả cho 1 tiếng đêm, cộng thêm quán tính giấc ngủ vì thức giữa chu kỳ. Lỗ kép."
+              },
+              {
+                text: "Ghi 1 dòng bước tiếp theo, gập máy, vào giường trong 20 phút.",
+                isOptimal: true,
+                explanation: "Giữ được chu kỳ ngủ và giữ luôn mạch công việc. Bước tiếp theo được ghi lại nên 5h bạn vào việc ngay, không mất đà."
+              },
+              {
+                text: "Ngủ luôn trên bàn cho nhanh.",
+                isOptimal: false,
+                explanation: "Giấc ngủ chắp vá trên ghế không đủ chu kỳ, cổ vai gáy mỏi, và 5h bạn sẽ tệ hơn cả khi thức khuya."
+              }
+            ]
+          },
+          {
+            scenario: "5:00, chuông reo, điện thoại vẫn nằm trên đầu giường.",
+            options: [
+              {
+                text: "Bấm snooze 9 phút, chỉ một lần thôi.",
+                isOptimal: false,
+                explanation: "9 phút đẩy bạn vào giữa một chu kỳ mới rồi bị cắt ngang — lần thức sau mệt hơn lần này. Một lần snooze hôm nay thành thói quen mai."
+              },
+              {
+                text: "Bấm tắt, ngồi dậy, chân chạm sàn ngay.",
+                isOptimal: true,
+                explanation: "Thắng trong 3 giây trước khi não kịp mở phiên đàm phán. Đây là toàn bộ trận đánh của buổi sáng."
+              },
+              {
+                text: "Xem điện thoại 2 phút cho tỉnh rồi dậy.",
+                isOptimal: false,
+                explanation: "Tư thế nằm cộng ánh sáng xanh giữ bạn trong tỉnh giả; 2 phút thường kéo thành 20 phút."
+              }
+            ]
+          },
+          {
+            scenario: "5:15, bạn thấy mệt và rất muốn quay lại giường 30 phút.",
+            options: [
+              {
+                text: "Quay lại giường ngủ bù 30 phút cho tỉnh hẳn.",
+                isOptimal: false,
+                explanation: "30 phút không đủ một chu kỳ, lại cắt giữa chu kỳ sau khi vừa tỉnh — quán tính giấc ngủ sẽ nặng hơn lúc 5:00."
+              },
+              {
+                text: "Ra ban công 2 phút, rửa mặt nước lạnh, vận động nhẹ.",
+                isOptimal: true,
+                explanation: "Ánh sáng mạnh ức chế melatonin, nước lạnh và chuyển động kích hoạt cơ thể. Quán tính giấc ngủ tan trong 15–20 phút."
+              },
+              {
+                text: "Pha cà phê đặc uống ngay lập tức.",
+                isOptimal: false,
+                explanation: "Cà phê ngay khi dậy tạo đường vòng năng lượng: tỉnh cưỡng bức rồi sụp giữa chiều. Trì hoãn 90 phút thì hiệu quả hơn và ít nghiện nhịp hơn."
+              }
+            ]
+          },
+          {
+            scenario: "21:00, bạn thấy tỉnh táo bất thường và muốn 'tranh thủ làm thêm chút'.",
+            options: [
+              {
+                text: "Tranh thủ 2 tiếng vì đang vào guồng, mai dậy muộn hơn chút.",
+                isOptimal: false,
+                explanation: "Bạn đang lấy vốn từ buổi sáng để tiêu ở đêm. Một lần nới khung thành hai lần, và 5h mai gần như chắc chắn thua."
+              },
+              {
+                text: "Chốt 22:30 là hạn cuối, để báo 'đóng máy' 21:45 nhắc trước.",
+                isOptimal: true,
+                explanation: "Cam kết có hạn chót và có tín hiệu nhắc trước giữ được khung mà không cần ý chí lúc mệt. Đây là cách 5h sáng được bảo vệ từ tối."
+              },
+              {
+                text: "Thức đến 2h rồi bù bằng cách ngủ tới 8h.",
+                isOptimal: false,
+                explanation: "Đẩy giờ dậy thêm 3 tiếng phá nhịp sinh học mất 2–3 ngày để lấy lại. Bạn đổi một đêm lấy cả tuần."
+              }
+            ]
+          }
+        ],
+        protocol: [
+          {
+            day: "Ngày 1",
+            title: "Đo nhịp hiện tại",
+            task: "Ghi lại giờ lên giường, giờ dậy thực tế, số lần bấm snooze trong 3 ngày gần nhất. Không thay đổi gì cả — chỉ đo. Xác định giờ ngủ trung bình và giờ dậy thực tế của bạn."
+          },
+          {
+            day: "Ngày 2",
+            title: "Chốt giờ đóng máy",
+            task: "Đặt báo 'đóng máy' lúc 21:45 và hạn cuối 22:30. Trước 22:30 phải ghi 1 dòng 'bước tiếp theo' cho việc sáng mai, gập máy, tắt đèn bàn."
+          },
+          {
+            day: "Ngày 3",
+            title: "Cách ly báo thức",
+            task: "Chuyển sạc điện thoại ra ngoài phòng ngủ. Đặt báo thức cách giường ít nhất 3 mét, chuông to. Buộc cơ thể phải ra khỏi chăn mới tắt được."
+          },
+          {
+            day: "Ngày 4",
+            title: "Kéo giờ dậy theo bậc",
+            task: "Nếu đang dậy 7:00, hôm nay dậy 6:30 (không nhảy thẳng 5:00). Áp dụng quy tắc 3 giây: chân chạm sàn ngay khi chuông reo, không snooze."
+          },
+          {
+            day: "Ngày 5",
+            title: "Ánh sáng 10 phút",
+            task: "Trong 15 phút đầu sau khi dậy, ra ban công hoặc cửa sổ 5–10 phút. Rửa mặt nước lạnh. Không điện thoại trước khi có ánh sáng."
+          },
+          {
+            day: "Ngày 6",
+            title: "Cà phê trễ và cắt caffeine",
+            task: "Trì hoãn cà phê 90 phút sau khi dậy. Cắt toàn bộ caffeine sau 13:00. Giữ nguyên giờ đóng máy 22:30."
+          },
+          {
+            day: "Ngày 7",
+            title: "Chốt 5:00 và neo bản sắc",
+            task: "Dậy 5:00 (hoặc giờ mục tiêu đã chọn), tick vào bảng 7 ngày treo ngoài phòng ngủ. Viết 1 câu: 'Tôi là người đóng ca tối đúng giờ.' Chốt lịch tuần sau với cùng một giờ dậy cho cả 7 ngày."
+          }
+        ]
+      },
+      {
         id: "consistent-gym",
         title: "Người tập gym bền bỉ",
         badge: "Rèn luyện thể chất",
