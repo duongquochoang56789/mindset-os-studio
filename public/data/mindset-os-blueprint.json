@@ -1,0 +1,396 @@
+{
+  "meta": {
+    "name": "Mindset OS — Phát Triển Bản Thân Liên Tục × Gym 4h × Độc Lập Trước Tin Nhắn",
+    "version": "1.0.0"
+  },
+  "worldview": {
+    "identityStatement": "Tôi là một hệ thống đang tự nâng cấp liên tục mỗi ngày. 4h sáng là giờ tôi nạp năng lượng gốc cho cơ thể và ý chí; còn tin nhắn đến chỉ là dữ liệu bất đồng bộ nằm trong hàng đợi, không phải mệnh lệnh điều khiển cuộc đời tôi.",
+    "reframingMatrix": [
+      {
+        "axis": "Phát triển bản thân",
+        "defaultMind": "Đọc/học khi có hứng hoặc khi gặp khủng hoảng.",
+        "masterMind": "Nâng cấp hệ điều hành hàng ngày như một giao thức nền (Compounding Protocol).",
+        "glossary": {
+          "term": "Compounding Protocol",
+          "explain": "Giao thức lãi kép: Thay vì đợi có cảm hứng mới học một mạch rồi bỏ, bạn duy trì một lượng nâng cấp nhỏ cố định mỗi ngày để kết quả tự nhân lên theo cấp số nhân sau nhiều tháng."
+        }
+      },
+      {
+        "axis": "Tập gym 4h sáng",
+        "defaultMind": "Hành xác, phải dùng ý chí gồng mình để dậy.",
+        "masterMind": "Khung giờ vàng không nhiễu sóng — giờ độc quyền để rèn cơ bắp và khóa quyền làm chủ cả ngày.",
+        "glossary": null
+      },
+      {
+        "axis": "Tin nhắn người khác gửi tới",
+        "defaultMind": "Có thể là việc gấp, không rep ngay sợ mất lòng hoặc bỏ lỡ cơ hội.",
+        "masterMind": "Hộp thư đến là danh sách ưu tiên của người khác (Other People's Agenda), không phải của mình.",
+        "glossary": {
+          "term": "Other People's Agenda",
+          "explain": "Lịch trình ưu tiên của người khác: Mỗi tin nhắn gửi tới thực chất là việc người khác muốn bạn làm giúp hoặc chú ý tới. Nếu bạn phản hồi ngay lập tức, bạn đang giao quyền điều khiển thời gian của mình cho họ."
+        }
+      },
+      {
+        "axis": "Giá trị bản thân",
+        "defaultMind": "Đo bằng mức độ bận rộn và tốc độ phản hồi người khác.",
+        "masterMind": "Đo bằng chất lượng công việc sâu (Deep Work) và độ sắc bén của cơ thể – trí tuệ sau mỗi chu kỳ.",
+        "glossary": {
+          "term": "Deep Work",
+          "explain": "Làm việc sâu: Trạng thái tập trung tuyệt đối không bị ngắt quãng để tạo ra giá trị khó sao chép, khác hẳn với việc bận rộn trả lời tin nhắn lặt vặt cả ngày."
+        }
+      }
+    ],
+    "principles": [
+      {
+        "num": "01",
+        "title": "Quyền ưu tiên nội tại",
+        "enTerm": "Internal Priority First",
+        "desc": "4h–7h sáng là vùng cấm thông báo; nâng cấp bản thân luôn đi trước phản hồi thế giới.",
+        "glossary": null
+      },
+      {
+        "num": "02",
+        "title": "Giao tiếp bất đồng bộ",
+        "enTerm": "Asynchronous Default",
+        "desc": "Nếu thực sự cháy nhà, họ sẽ gọi điện; mọi tin nhắn chữ mặc định chờ được xử lý theo lô (Batching) vào 2 khung giờ cố định.",
+        "glossary": {
+          "term": "Batching",
+          "explain": "Xử lý theo lô: Gom toàn bộ tin nhắn lại và trả lời một lượt trong 2 khung giờ cố định (ví dụ 11h30 và 17h30) thay vì thấy tin nào mở tin đó."
+        }
+      },
+      {
+        "num": "03",
+        "title": "Không đàm phán với bản ngã mệt mỏi",
+        "enTerm": "Zero Negotiation Rule",
+        "desc": "Quyết định tập gym 4h đã được chốt từ 21h30 tối hôm trước; lúc 4h sáng chỉ có thực thi, không họp bàn.",
+        "glossary": null
+      },
+      {
+        "num": "04",
+        "title": "Tích lũy 1% không đứt quãng",
+        "enTerm": "Unbroken Chain",
+        "desc": "Một buổi tập ngắn 25 phút lúc 4h sáng vẫn thắng tuyệt đối một kế hoạch hoàn hảo nhưng bỏ tập.",
+        "glossary": null
+      }
+    ]
+  },
+  "journey": [
+    {
+      "id": "stage-1",
+      "step": "Chặng 1",
+      "time": "21h30 tối hôm trước",
+      "title": "Thiết lập từ trước",
+      "enTitle": "Pre-Action Framing",
+      "summary": "Khóa quyết định và dọn sạch ma sát trước khi đi ngủ.",
+      "monologue": "Buổi tập 4h sáng và sự bình thản trước tin nhắn bắt đầu từ tối nay. Mình không đợi sáng mai mới dùng ý chí; mình thiết kế môi trường để sáng mai chỉ việc chạy theo đường ray đã đặt sẵn.",
+      "traps": [
+        {
+          "term": "Decision Fatigue (Mệt mỏi quyết định)",
+          "explain": "Khi bạn phải suy nghĩ 'sáng mai mặc gì, tập bài gì, có nên dậy không' lúc mới mở mắt, não sẽ cạn năng lượng quyết định và chọn phương án lười nhất là ngủ tiếp."
+        },
+        {
+          "term": "Revenge Bedtime Procrastination (Trì hoãn giờ ngủ để trả đũa)",
+          "explain": "Tâm lý thức khuya lướt điện thoại để 'bù đắp' cảm giác ban ngày không được tự do, nhưng thực chất lại cướp mất giấc ngủ và phá hỏng buổi tập 4h sáng hôm sau."
+        }
+      ],
+      "mindsetSwitch": "Chốt sổ lúc 21h30: Mọi tin nhắn chưa trả lời để sang 11h30 ngày mai. Giấc ngủ từ 22h00 là một phần bắt buộc của buổi tập gym 4h sáng.",
+      "environmentLever": [
+        "Bật chế độ Focus / Không làm phiền tự động từ 21h30 đến 07h00 sáng.",
+        "Đặt điện thoại sạc ở xa giường ngủ (phải bước xuống giường mới tắt được báo thức).",
+        "Soạn sẵn quần áo tập, giày, chìa khóa và bình nước ngay cạnh cửa phòng."
+      ]
+    },
+    {
+      "id": "stage-2",
+      "step": "Chặng 2",
+      "time": "4h00 sáng & Tiếng 'Ting'",
+      "title": "Điểm bùng phát ma sát",
+      "enTitle": "The 5-Second Friction Gate",
+      "summary": "Cắt đứt vòng lặp đàm phán trong 5 giây đầu tiên.",
+      "monologue": "Cảm giác nặng nề lúc 4h00 chỉ là quán tính sinh học, không phải sự thật. Tiếng 'ting' hay dấu chấm đỏ chỉ là tín hiệu rác, không phải lệnh triệu tập.",
+      "comparison": [
+        {
+          "defaultBrain": "Ngủ thêm 10 phút nữa thôi, hôm qua làm việc mệt rồi.",
+          "masterBrain": "Chân chạm sàn trong 3 giây. Não chưa đủ tỉnh để ra quyết định — chỉ thực thi lệnh từ tối qua."
+        },
+        {
+          "defaultBrain": "Mở máy liếc nhanh xem ai nhắn gì, lỡ có việc gấp thì sao?",
+          "masterBrain": "Không chạm vào thông báo. Nếu cháy nhà họ đã gọi điện. Mọi tin nhắn nằm yên trong hàng đợi."
+        }
+      ],
+      "traps": [
+        {
+          "term": "Hyperbolic Discounting (Chiết khấu quá mức)",
+          "explain": "Não người có xu hướng đánh giá phần thưởng ngay lập tức (ấm áp trên giường thêm 15 phút) cao hơn nhiều so với phần thưởng lớn hơn trong tương lai (cơ thể khỏe mạnh và ý chí thép)."
+        },
+        {
+          "term": "Zeigarnik Effect & FOMO thông báo",
+          "explain": "Hiệu ứng Zeigarnik khiến não bị ám ảnh bởi những thứ dang dở (tin nhắn chưa đọc), tạo cảm giác bứt rứt sợ bỏ lỡ nếu không mở xem ngay."
+        }
+      ],
+      "mindsetSwitch": "Không tranh luận với cái giường, không tò mò với màn hình khóa. Đếm ngược 3-2-1, bật dậy, uống một ngụm nước lớn và thay đồ ngay.",
+      "environmentLever": [
+        "Tắt toàn bộ huy hiệu chấm đỏ (Notification Badges) và xem trước tin nhắn trên màn hình khóa.",
+        "Dùng đồng hồ báo thức rời hoặc để điện thoại ở chế độ Máy bay cho đến sau 7h00."
+      ]
+    },
+    {
+      "id": "stage-3",
+      "step": "Chặng 3",
+      "time": "4h15–5h30 & Giờ Deep Work",
+      "title": "Tự điều hướng trong lúc làm",
+      "enTitle": "In-Action Micro-Mindset",
+      "summary": "Giữ tâm trí nguyên vẹn ở hiệp tạ và khối công việc hiện tại.",
+      "monologue": "Mỗi hiệp tạ là một lần rèn kỷ luật thần kinh. Khi đầu chợt nhớ đến một tin nhắn chưa trả lời, mình ghi nó ra giấy nháp 'Xử lý lúc 11h30' rồi quay lại thanh đòn ngay lập tức.",
+      "traps": [
+        {
+          "term": "Attention Residue (Dư chấn chú ý)",
+          "explain": "Mỗi lần bạn liếc sang tin nhắn dù chỉ 5 giây rồi quay lại làm việc, một phần não vẫn bị dính lại ở nội dung tin nhắn đó, khiến bạn mất từ 15–23 phút mới lấy lại được độ tập trung sâu."
+        }
+      ],
+      "mindsetSwitch": "Hiện tại chỉ tồn tại hiệp tạ này hoặc dòng công việc này. Thế giới bên ngoài hoàn toàn có thể tự vận hành tốt mà không cần bạn trong 90 phút tới.",
+      "environmentLever": [
+        "Để điện thoại trong tủ đồ phòng gym hoặc đặt úp mặt ở phòng khác khi làm Deep Work.",
+        "Luôn để sẵn một cuốn sổ tay nhỏ để 'xả' các ý nghĩ chợt nảy ra thay vì mở app chat."
+      ]
+    },
+    {
+      "id": "stage-4",
+      "step": "Chặng 4",
+      "time": "5h45 sau tập & Cuối ngày",
+      "title": "Neo bản sắc sau hành động",
+      "enTitle": "Post-Action Identity Lock",
+      "summary": "Ghi nhận quyền làm chủ và xử lý hộp thư với tâm thế bình thản.",
+      "monologue": "Thành phố còn đang ngủ mà mình đã xong việc khó nhất trong ngày. Khi mở hộp thư vào khung giờ cố định, mình trả lời rõ ràng, ngắn gọn, không vội vã và không áy náy.",
+      "traps": [
+        {
+          "term": "Arrival Fallacy (Ảo tưởng đích đến)",
+          "explain": "Lầm tưởng rằng chỉ khi đạt được body 6 múi hay thành công lớn mới thấy vui. Thực tế, cần neo cảm giác tự hào vào chính 'con người kỷ luật mà mình đang trở thành mỗi sáng'."
+        }
+      ],
+      "mindsetSwitch": "Mình không tập để 'cho xong', mình tập để xác nhận lại bản sắc: Tôi là người giữ lời hứa với chính mình.",
+      "environmentLever": [
+        "Đánh dấu hoàn thành ngay trên bảng theo dõi 7 ngày sau khi bước ra khỏi phòng gym.",
+        "Dành đúng 2 khung giờ 11h30 và 17h30 để xử lý gọn toàn bộ tin nhắn theo lô, sau đó đóng hẳn ứng dụng chat."
+      ]
+    }
+  ],
+  "monologues": [
+    {
+      "id": 1,
+      "trigger": "Chuông báo thức 4h00 reo, trời lạnh/mưa, người ê ẩm.",
+      "defaultThought": "Hôm nay thời tiết tệ quá, cơ thể cũng đang mỏi. Nghỉ một bữa cho lại sức, mai tập bù cũng được.",
+      "masterSwitch": "Ê ẩm là dấu hiệu cơ bắp đang thích nghi, không phải chấn thương. Chỉ cần đến phòng gym và khởi động 10 phút — luật là không bỏ chuỗi.",
+      "microAction": "Đặt 2 chân xuống sàn trong 3 giây, uống 200ml nước ấm và mặc ngay áo tập đã soạn sẵn."
+    },
+    {
+      "id": 2,
+      "trigger": "Thấy dấu chấm đỏ 5 tin nhắn mới lúc đang chuẩn bị vào việc hoặc nghỉ giữa hiệp gym.",
+      "defaultThought": "Không biết có chuyện gì mà nhắn nhiều thế? Mở xem lướt 10 giây thôi rồi tắt ngay.",
+      "masterSwitch": "Không có cái gì gọi là 'xem 10 giây'. Một cú liếc sẽ phá nát 20 phút tập trung tiếp theo. Đây là hàng đợi bất đồng bộ.",
+      "microAction": "Úp ngược màn hình điện thoại xuống, hít sâu 1 nhịp 4 giây và bước vào hiệp tạ / dòng việc tiếp theo."
+    },
+    {
+      "id": 3,
+      "trigger": "Sợ không rep tin nhắn ngay sẽ bị đánh giá là chảnh, thiếu nhiệt tình hoặc mất mối quan hệ.",
+      "defaultThought": "Người ta nhắn mà mình để mấy tiếng mới trả lời thì kỳ quá, sợ họ nghĩ mình coi thường họ.",
+      "masterSwitch": "Sự tôn trọng đến từ chất lượng khi bạn xuất hiện, không phải từ việc bạn trực chiến như tổng đài 24/7. Người trưởng thành luôn tôn trọng ranh giới tập trung.",
+      "microAction": "Nhắc lại nguyên tắc: Trả lời chất lượng vào 11h30 giá trị hơn gấp 10 lần một câu trả lời hời hợt ngay lúc này."
+    },
+    {
+      "id": 4,
+      "trigger": "Bỏ lỡ 1 buổi tập hoặc lỡ thức khuya 1 hôm, nảy sinh tâm lý 'thôi tuần này bỏ, tuần sau làm lại'.",
+      "defaultThought": "Đứt chuỗi rồi, tuần này coi như hỏng. Đợi thứ Hai tuần sau bắt đầu lại cho đẹp.",
+      "masterSwitch": "Sai 1 nhịp là tai nạn, sai 2 nhịp liên tiếp là bắt đầu một thói quen xấu mới. Không bao giờ bỏ lỡ 2 ngày liên tiếp.",
+      "microAction": "Chốt ngay giờ đi ngủ 21h30 tối nay và đặt lại bộ đồ tập ra ghế để khóa chắc buổi 4h sáng mai."
+    },
+    {
+      "id": 5,
+      "trigger": "Đang tập trung phát triển bản thân nhưng thấy người khác khoe thành tích nhanh trên mạng / tin nhắn nhóm.",
+      "defaultThought": "Họ đi nhanh quá, còn mình cứ cặm cụi thế này có bị tụt hậu không?",
+      "masterSwitch": "Mình đang xây nền móng lãi kép, không chạy đua tiếng ồn. So sánh duy nhất có nghĩa là mình hôm nay so với mình 30 ngày trước.",
+      "microAction": "Tắt tab mạng xã hội / mute nhóm chat trong 8 tiếng, quay về hoàn thành nốt 1 block Deep Work 45 phút."
+    },
+    {
+      "id": 6,
+      "trigger": "Có người nhắn tin dài dòng, tiêu cực hoặc nhờ vả lặt vặt làm đứt mạch năng lượng.",
+      "defaultThought": "Phải giải thích dài dòng cho họ hiểu hoặc cố giúp cho xong để khỏi áy náy.",
+      "masterSwitch": "Năng lượng nhận thức là tài nguyên hữu hạn. Mình không có nghĩa vụ phải hấp thụ cảm xúc rác hay giải quyết mọi vấn đề không thuộc ưu tiên của mình.",
+      "microAction": "Trả lời ngắn gọn, lịch sự trong 2 câu vào khung giờ Batching, đặt ranh giới rõ ràng và lưu trữ cuộc hội thoại."
+    }
+  ],
+  "simulator": [
+    {
+      "id": "sim-1",
+      "scenario": "4h00 sáng, hôm qua bạn ngủ hơi muộn (23h00), cơ thể đòi ngủ tiếp đến 6h.",
+      "options": [
+        {
+          "text": "Tắt báo thức, ngủ thẳng tới 6h cho đủ giấc rồi chiều đi tập bù.",
+          "level": "low",
+          "score": 5,
+          "analysis": "Bẫy đàm phán (Hyperbolic Discounting). Kinh nghiệm thực tế cho thấy buổi chiều thường phát sinh việc và mệt mỏi, xác suất bỏ tập lên tới 80% và làm gãy chuỗi 4h.",
+          "masterSwitch": "Giữ nguyên giờ dậy 4h để khóa nhịp sinh học, nhưng giảm cường độ tập xuống 25 phút nhẹ nhàng và tối nay đi ngủ sớm lúc 21h30."
+        },
+        {
+          "text": "Vẫn dậy lúc 4h00, đến phòng gym tập bài ngắn 25 phút cường độ vừa để giữ chuỗi, tối nay ngủ bù sớm.",
+          "level": "best",
+          "score": 20,
+          "analysis": "Chuẩn Hệ điều hành Master (Unbroken Chain). Bạn bảo vệ được bản sắc 'người dậy 4h' mà vẫn tôn trọng giới hạn hồi phục của cơ thể.",
+          "masterSwitch": "Một buổi tập 25 phút lúc 4h sáng thắng tuyệt đối một kế hoạch hoàn hảo nhưng bỏ tập."
+        },
+        {
+          "text": "Bấm snooze 15 phút một lần cho đến 4h45 mới lết dậy trong trạng thái mệt mỏi.",
+          "level": "mid",
+          "score": 10,
+          "analysis": "Cơ chế quán tính giấc ngủ (Sleep Inertia) bị khuếch đại khi bấm snooze liên tục, khiến bạn vừa mất ngủ sâu vừa khởi đầu ngày mới bằng cảm giác thua cuộc.",
+          "masterSwitch": "Tuyệt đối không dùng nút Snooze. Chốt dậy là dậy ngay trong 3 giây đầu."
+        }
+      ]
+    },
+    {
+      "id": "sim-2",
+      "scenario": "4h30 đang tập tạ, thấy tin nhắn từ một người quen/đối tác hiện lên màn hình khóa: 'Ê rảnh không hỏi xíu'.",
+      "options": [
+        {
+          "text": "Mở khóa trả lời ngay 'Có gì thế?' vì sợ người ta đợi hoặc mất cơ hội.",
+          "level": "low",
+          "score": 5,
+          "analysis": "Bạn vừa giao quyền điều khiển buổi tập cho 'Other People's Agenda'. Tin nhắn mở đầu kiểu này thường kéo theo 15–20 phút chat qua lại làm nguội cơ và vỡ nhịp tập.",
+          "masterSwitch": "4h–7h là vùng cấm thông báo. Không một việc quan trọng thực sự nào lại bắt đầu bằng câu 'rảnh không hỏi xíu' lúc 4h30 sáng."
+        },
+        {
+          "text": "Mở xem nội dung nhưng không rep, để đó tập tiếp cho đỡ tò mò.",
+          "level": "mid",
+          "score": 10,
+          "analysis": "Dính bẫy Attention Residue (Dư chấn chú ý). Dù không trả lời, não bạn vẫn sẽ suy đoán xem họ định hỏi gì trong suốt các hiệp tạ còn lại.",
+          "masterSwitch": "Không chạm vào màn hình. Tắt hoàn toàn xem trước thông báo để bảo vệ băng thông não bộ."
+        },
+        {
+          "text": "Không mở máy, tiếp tục hoàn thành buổi tập. Đến khung giờ 11h30 mới mở đọc và phản hồi gọn gàng.",
+          "level": "best",
+          "score": 20,
+          "analysis": "Làm chủ tuyệt đối (Internal Priority First & Asynchronous Default). Bạn bảo toàn 100% chất lượng buổi tập và dạy cho người khác cách tôn trọng thời gian của bạn.",
+          "masterSwitch": "Tin nhắn chữ là dữ liệu bất đồng bộ. Mình xử lý theo lịch của mình, không theo tiếng chuông của người khác."
+        }
+      ]
+    },
+    {
+      "id": "sim-3",
+      "scenario": "9h30 sáng đang học kỹ năng mới / làm Deep Work, nhóm chat nổ 20 tin nhắn liên tục.",
+      "options": [
+        {
+          "text": "Dừng việc lại 3 phút lướt qua xem nhóm đang bàn chuyện gì cho khỏi tối cổ.",
+          "level": "low",
+          "score": 5,
+          "analysis": "Tự phá hủy trạng thái Deep Work. 3 phút lướt nhóm chat thực chất tiêu tốn ít nhất 20 phút để não quay lại độ sâu nhận thức ban đầu.",
+          "masterSwitch": "Mọi nhóm chat đều có tỷ lệ nhiễu trên tín hiệu cực cao. Nếu có việc thực sự liên quan đến bạn, họ sẽ gọi hoặc tag rõ ràng và chờ được đến 11h30."
+        },
+        {
+          "text": "Mute thông báo nhóm trong 8 tiếng, ghi vào giấy nháp 'Check nhóm lúc 11h30' và tiếp tục học sâu.",
+          "level": "best",
+          "score": 20,
+          "analysis": "Xuất sắc! Ghi ra giấy nháp giúp triệt tiêu hiệu ứng Zeigarnik (cảm giác dang dở) ngay lập tức, giải phóng hoàn toàn bộ nhớ làm việc cho Deep Work.",
+          "masterSwitch": "Giá trị của mình được tạo ra trong im lặng, không phải trong dòng tin nhắn trôi liên tục."
+        },
+        {
+          "text": "Vẫn để thông báo hiện ở góc màn hình nhưng cố gắng không bấm vào.",
+          "level": "mid",
+          "score": 10,
+          "analysis": "Lãng phí ý chí không cần thiết. Mỗi lần thông báo nháy lên, não bạn đều phải tốn năng lượng để kìm nén sự tò mò.",
+          "masterSwitch": "Dùng đòn bẩy môi trường (tắt/mute) thay vì dùng ý chí để chống lại cám dỗ."
+        }
+      ]
+    },
+    {
+      "id": "sim-4",
+      "scenario": "Bạn đã không rep tin nhắn 3 tiếng và người kia nhắn thêm: 'Sao không thấy trả lời vậy?'.",
+      "options": [
+        {
+          "text": "Cuống cuồng xin lỗi dài dòng và vội vàng giải quyết yêu cầu của họ ngay lập tức.",
+          "level": "low",
+          "score": 5,
+          "analysis": "Phản xạ chiều lòng (People-Pleasing). Việc xin lỗi quá mức vô tình xác nhận rằng bạn 'có lỗi' khi tập trung làm việc của mình.",
+          "masterSwitch": "Bạn không có nghĩa vụ phải trực tuyến 24/7. Không cần xin lỗi vì đã làm việc nghiêm túc."
+        },
+        {
+          "text": "Cảm thấy bực bội và cố tình không trả lời thêm cả ngày cho bõ tức.",
+          "level": "mid",
+          "score": 10,
+          "analysis": "Phản ứng cảm tính. Lúc này bạn vẫn đang bị tin nhắn của họ điều khiển cảm xúc, chỉ là theo chiều ngược lại.",
+          "masterSwitch": "Độc lập trước tin nhắn nghĩa là bình thản, không sợ hãi cũng không phòng thủ tiêu cực."
+        },
+        {
+          "text": "Đến đúng khung giờ Batching, trả lời bình tĩnh và rõ ràng: 'Mình vừa trong ca tập trung không mở máy. Về việc bạn hỏi thì...'",
+          "level": "best",
+          "score": 20,
+          "analysis": "Chuẩn mực giao tiếp của người làm chủ. Lịch sự, minh bạch ranh giới và đi thẳng vào giải pháp mà không hề áy náy.",
+          "masterSwitch": "Đặt ranh giới rõ ràng một cách bình thản sẽ giúp người khác tôn trọng bạn hơn nhiều."
+        }
+      ]
+    },
+    {
+      "id": "sim-5",
+      "scenario": "21h00 tối, bạn đã mệt nhưng vẫn muốn lướt điện thoại và trả lời nốt tin nhắn cho 'xong việc' trước khi ngủ.",
+      "options": [
+        {
+          "text": "Cố thức đến 22h30 để rep hết tin nhắn và lướt thêm vài video cho thư giãn.",
+          "level": "low",
+          "score": 5,
+          "analysis": "Bẫy Revenge Bedtime Procrastination. Ánh sáng xanh và các cuộc hội thoại muộn kích hoạt não bộ, phá hủy chất lượng giấc ngủ và giết chết buổi gym 4h sáng mai.",
+          "masterSwitch": "Trả lời tin nhắn lúc 21h chỉ tạo ra thêm tin nhắn mới lúc 21h05. Hộp thư không bao giờ thực sự 'xong'."
+        },
+        {
+          "text": "Bật Focus lúc 21h30, để mọi tin nhắn còn lại sang 11h30 mai, soạn đồ tập và lên giường ngủ đúng giờ.",
+          "level": "best",
+          "score": 20,
+          "analysis": "Đỉnh cao của Chặng 1 (Pre-Action Framing). Bạn hiểu rằng chiến thắng lúc 4h sáng được quyết định từ 21h30 tối hôm trước.",
+          "masterSwitch": "Bảo vệ giấc ngủ là bảo vệ toàn bộ hệ điều hành ngày mai."
+        },
+        {
+          "text": "Không trả lời tin nhắn nhưng vẫn cầm điện thoại lên giường đọc tin tức đến 22h15.",
+          "level": "mid",
+          "score": 10,
+          "analysis": "Vẫn vi phạm đòn bẩy môi trường. Điện thoại trên giường ngủ là kẻ thù số 1 của cả giấc ngủ sâu lẫn 5 giây đầu tiên lúc 4h sáng.",
+          "masterSwitch": "Điện thoại phải ngủ ngoài tầm với của giường."
+        }
+      ]
+    }
+  ],
+  "protocol": [
+    {
+      "day": 1,
+      "title": "Dọn sạch đường băng & Tắt nhiễu",
+      "task": "Tắt toàn bộ chấm đỏ thông báo và xem trước tin nhắn trên màn hình khóa. Soạn sẵn đồ gym lúc 21h30 và đặt điện thoại xa giường ngủ."
+    },
+    {
+      "day": 2,
+      "title": "Khóa khung giờ 4h00 – 5h30 bất khả xâm phạm",
+      "task": "Dậy lúc 4h00 theo luật 3 giây (không Snooze), đi tập gym mà không mở bất kỳ ứng dụng chat nào trước 7h00 sáng."
+    },
+    {
+      "day": 3,
+      "title": "Kích hoạt giao thức Batching 2 khung giờ",
+      "task": "Chỉ mở và trả lời tin nhắn vào đúng 2 khung giờ cố định (11h30 và 17h30). Ngoài 2 khung này, đóng hoàn toàn app chat."
+    },
+    {
+      "day": 4,
+      "title": "Thiết lập khối Deep Work 60 phút sau buổi tập",
+      "task": "Sau khi tập gym 4h về, dành 60 phút đọc sách hoặc học kỹ năng lõi với một tờ giấy nháp bên cạnh để ghi lại các ý nghĩ chợt nảy ra."
+    },
+    {
+      "day": 5,
+      "title": "Thực hành ranh giới lịch sự",
+      "task": "Khi có người hỏi sao rep chậm, phản hồi bình tĩnh không xin lỗi dài dòng: 'Mình đang trong khung giờ tập trung, giờ mình xử lý việc của bạn đây'."
+    },
+    {
+      "day": 6,
+      "title": "Kiểm thử ngày mệt mỏi (Luật 25 phút)",
+      "task": "Dù cơ thể mỏi sau 5 ngày, vẫn dậy đúng 4h00 và hoàn thành tối thiểu 25 phút vận động để chứng minh chuỗi không bị đứt."
+    },
+    {
+      "day": 7,
+      "title": "Tổng kết chu kỳ & Khóa bản sắc",
+      "task": "Rà soát lại 7 ngày: Ghi nhận 3 nâng cấp rõ nhất về thể lực, độ tập trung và sự bình thản trước tin nhắn. Xuất file JSON sao lưu hệ điều hành."
+    }
+  ]
+}

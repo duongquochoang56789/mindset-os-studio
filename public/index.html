@@ -1,219 +1,218 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="vi" data-theme="light">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#F5F5F7" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="theme-color" content="#007AFF" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="Mindset OS" />
-  <title>Mindset OS Studio — Hệ Điều Hành Tư Duy &amp; Hành Động</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./ai-mini.css" />
+  <title>Mindset OS Suite — Trang Chủ</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --bg-app: #F5F5F7;
+      --bg-card: #FFFFFF;
+      --bg-card-subtle: #F9F9FB;
+      --bg-glass: rgba(245, 245, 247, 0.82);
+      --text-primary: #1D1D1F;
+      --text-secondary: #6E6E73;
+      --text-tertiary: #86868B;
+      --border-subtle: rgba(0, 0, 0, 0.06);
+      --border-strong: rgba(0, 0, 0, 0.12);
+      --accent: #007AFF;
+      --accent-soft: rgba(0, 122, 255, 0.10);
+      --green-text: #1F8A3A;
+      --green-soft: rgba(52, 199, 89, 0.12);
+      --shadow-card: 0 6px 28px rgba(0, 0, 0, 0.05), 0 1px 3px rgba(0, 0, 0, 0.03);
+    }
+    [data-theme="dark"] {
+      --bg-app: #000000;
+      --bg-card: #1C1C1E;
+      --bg-card-subtle: #2C2C2E;
+      --bg-glass: rgba(0, 0, 0, 0.82);
+      --text-primary: #F5F5F7;
+      --text-secondary: #A1A1A6;
+      --text-tertiary: #8E8E93;
+      --border-subtle: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --accent: #0A84FF;
+      --accent-soft: rgba(10, 132, 255, 0.18);
+      --green-text: #30D158;
+      --green-soft: rgba(48, 209, 88, 0.16);
+      --shadow-card: 0 10px 36px rgba(0, 0, 0, 0.50);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg-app);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    .ios-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--bg-glass);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .ios-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 24px;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .module-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+    .ios-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      text-decoration: none;
+      transition: all 0.18s ease;
+    }
+    .ios-btn-primary {
+      background: var(--accent);
+      color: #FFFFFF;
+      border-color: transparent;
+    }
+    .ios-btn-primary:hover { opacity: 0.92; }
+  </style>
 </head>
 <body>
-  <header class="top-bar">
-    <div class="top-bar-inner">
-      <div class="brand">
-        <div class="brand-icon" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="9"></circle>
-            <path d="M12 3v4"></path>
-            <path d="M12 17v4"></path>
-            <path d="M3 12h4"></path>
-            <path d="M17 12h4"></path>
-            <circle cx="12" cy="12" r="2.5"></circle>
+  <header class="ios-topbar">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl flex items-center justify-center" style="background: var(--accent-soft); color: var(--accent);">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="4" width="16" height="16" rx="3"></rect>
+            <rect x="9" y="9" width="6" height="6" rx="1"></rect>
           </svg>
         </div>
         <div>
-          <span class="brand-title">Mindset OS Studio</span>
-          <span class="brand-sub">Hệ điều hành Tư duy &amp; Hành động</span>
+          <h1 class="text-base sm:text-lg font-semibold tracking-tight">Mindset OS Suite</h1>
+          <p class="text-xs" style="color: var(--text-secondary);">Hệ điều hành Tư duy &amp; Kích hoạt Hành động</p>
         </div>
       </div>
-
-      <div class="top-actions">
-        <button id="openBridgeBtn" class="pill-btn primary" type="button">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="16 18 22 12 16 6"></polyline>
-            <polyline points="8 6 2 12 8 18"></polyline>
-          </svg>
-          <span>OpenCode &amp; AI</span>
-        </button>
-        <button id="themeToggleBtn" class="icon-btn" type="button" aria-label="Chuyển chế độ Sáng/Tối" title="Chuyển chế độ Sáng/Tối">
-          <svg id="themeIconSun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="hidden">
-            <circle cx="12" cy="12" r="4"></circle>
-            <path d="M12 2v2"></path><path d="M12 20v2"></path>
-            <path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path>
-            <path d="M2 12h2"></path><path d="M20 12h2"></path>
-            <path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path>
-          </svg>
-          <svg id="themeIconMoon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
-          </svg>
-        </button>
+      <div class="flex items-center gap-2 sm:gap-3">
+        <nav class="hidden sm:flex items-center gap-1.5" aria-label="Điều hướng chính">
+          <a href="./index.html" class="ios-btn px-3 py-1.5 text-xs" style="background: var(--accent-soft); color: var(--accent); border-color: transparent;">Trang chủ</a>
+          <a href="./mindset-os.html" class="ios-btn px-3 py-1.5 text-xs">Mindset OS</a>
+          <a href="./mindset-flashcards.html" class="ios-btn px-3 py-1.5 text-xs">Flashcards</a>
+          <a href="./studio.html" class="ios-btn px-3 py-1.5 text-xs">AI Studio</a>
+        </nav>
+        <button id="themeToggle" class="ios-btn px-3 py-2 text-xs" aria-label="Đổi giao diện Sáng / Tối">Đổi giao diện</button>
       </div>
     </div>
+    <nav class="sm:hidden max-w-5xl mx-auto px-4 pb-3 flex items-center gap-2 overflow-x-auto" aria-label="Điều hướng di động">
+      <a href="./index.html" class="ios-btn px-3 py-1.5 text-xs" style="background: var(--accent-soft); color: var(--accent); border-color: transparent;">Trang chủ</a>
+      <a href="./mindset-os.html" class="ios-btn px-3 py-1.5 text-xs">Mindset OS</a>
+      <a href="./mindset-flashcards.html" class="ios-btn px-3 py-1.5 text-xs">Flashcards</a>
+      <a href="./studio.html" class="ios-btn px-3 py-1.5 text-xs">AI Studio</a>
+    </nav>
   </header>
 
-  <main class="container">
-    <div class="controls-strip">
-      <div id="osSwitcher" class="os-switcher" role="tablist" aria-label="Chọn bộ Mindset OS"></div>
-
-      <div id="viewTabs" class="segmented" role="tablist" aria-label="Chọn góc nhìn">
-        <button class="seg-btn active" data-view="worldview" type="button">Thế giới quan</button>
-        <button class="seg-btn" data-view="journey" type="button">Hành trình 4 chặng</button>
-        <button class="seg-btn" data-view="monologue" type="button">Độc thoại</button>
-        <button class="seg-btn" data-view="simulator" type="button">Tập dượt ma sát</button>
-        <button class="seg-btn" data-view="protocol" type="button">Cài đặt 7 ngày</button>
-      </div>
-    </div>
-
-    <section class="ai-bar" id="aiBar" aria-label="Tạo bộ Mindset OS bằng AI">
-      <div class="ai-bar-head">
-        <div>
-          <span id="aiBarSubtitle" class="micro-label">OpenCode Go · DeepSeek v4.1 Flash</span>
-          <div id="aiBarHeadline" style="font-size: 14.5px; font-weight: 600;">Bóc tách bất kỳ mục tiêu nào thành Hệ điều hành tư duy 5 lớp</div>
-        </div>
-        <span id="aiStatusPill" class="ai-status-pill">
-          <span class="ai-status-dot"></span>
-          <span id="aiStatusText">Đang kiểm tra kết nối AI...</span>
-        </span>
-      </div>
-
-      <div id="offlineActions" class="offline-actions hidden">
-        <button id="quickJsonBtn" class="pill-btn primary" type="button">Nạp / Xuất JSON</button>
-        <button id="quickPromptBtn" class="pill-btn" type="button">Lấy Prompt tạo bộ mới</button>
-      </div>
-
-      <div class="ai-input-row">
-        <input
-          id="aiTopicInput"
-          class="ai-topic-input"
-          type="text"
-          maxlength="300"
-          placeholder="Nhập mục tiêu, thói quen hoặc hình mẫu... VD: Người làm việc tập trung sâu (Deep Work)"
-          aria-label="Mục tiêu cần bóc tách bằng AI"
-        />
-        <button id="aiGenerateBtn" class="pill-btn primary" type="button">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 3l1.9 5.8L20 10.7l-6.1 1.9L12 18.5l-1.9-5.9L4 10.7l6.1-1.9L12 3z"></path>
-          </svg>
-          <span id="aiGenerateBtnLabel">Tạo bằng DeepSeek AI</span>
-        </button>
-      </div>
-
-      <div class="ai-suggestions" aria-label="Gợi ý mục tiêu nhanh">
-        <button class="suggest-chip" type="button" data-suggest="Người giao tiếp bình tĩnh khi bị phản bác">Người giao tiếp bình tĩnh khi bị phản bác</button>
-        <button class="suggest-chip" type="button" data-suggest="Người làm việc tập trung sâu (Deep Work)">Người làm việc tập trung sâu</button>
-        <button class="suggest-chip" type="button" data-suggest="Người học tiếng Anh đều đặn 20 phút mỗi ngày">Người học tiếng Anh đều đặn</button>
-      </div>
-
-      <div id="aiBarStatus" class="status-banner"></div>
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-10 space-y-8">
+    <section class="ios-card p-7 sm:p-10 space-y-4">
+      <span class="inline-block text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full" style="background: var(--accent-soft); color: var(--accent);">Identity Kernel</span>
+      <h2 class="text-2xl sm:text-3xl font-bold tracking-tight leading-snug">
+        Phát Triển Bản Thân Liên Tục &times; Gym 4h Sáng &times; Độc Lập Trước Tin Nhắn
+      </h2>
+      <p class="text-base leading-relaxed max-w-3xl" style="color: var(--text-secondary);">
+        "Tôi là một hệ thống đang tự nâng cấp liên tục mỗi ngày. 4h sáng là giờ tôi nạp năng lượng gốc cho cơ thể và ý chí; còn tin nhắn đến chỉ là dữ liệu bất đồng bộ nằm trong hàng đợi, không phải mệnh lệnh điều khiển cuộc đời tôi."
+      </p>
     </section>
 
-    <section class="hero-card" id="heroCard"></section>
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <article class="ios-card module-card p-6 sm:p-7 flex flex-col justify-between gap-6">
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full" style="background: var(--accent-soft); color: var(--accent);">Phân hệ 01</span>
+            <span id="osProgressBadge" class="text-xs font-semibold" style="color: var(--green-text);">0 / 7 ngày</span>
+          </div>
+          <h3 class="text-xl font-bold">Mindset OS — 5 Tầng Tư Duy</h3>
+          <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">
+            Bản đồ toàn diện từ Thế giới quan, Hành trình 4 chặng 24h, Bộ giải mã 6 Độc thoại nội tâm, Phòng tập dượt Ma sát chấm điểm đến Giao thức Cài đặt 7 ngày.
+          </p>
+        </div>
+        <a href="./mindset-os.html" class="ios-btn ios-btn-primary w-full">Mở Mindset OS 5 Phân Hệ</a>
+      </article>
 
-    <section id="mainStage"></section>
+      <article class="ios-card module-card p-6 sm:p-7 flex flex-col justify-between gap-6">
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full" style="background: var(--green-soft); color: var(--green-text);">Phân hệ 02</span>
+            <span id="fcProgressBadge" class="text-xs font-semibold" style="color: var(--accent);">0 / 18 đã thấm</span>
+          </div>
+          <h3 class="text-xl font-bold">Flashcards 2 Mặt Kích Hoạt Hành Động</h3>
+          <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">
+            18 thẻ tư duy lật 3D theo 3 trụ cột, Chế độ Toàn màn hình tràn viền 100%, hộp Cơ chế tâm lý tự mở sẵn, Auto-Flow 4s/6s/10s và tùy chỉnh thêm thẻ.
+          </p>
+        </div>
+        <a href="./mindset-flashcards.html" class="ios-btn ios-btn-primary w-full">Mở Bộ Thẻ Flashcards</a>
+      </article>
+
+      <article class="ios-card module-card p-6 sm:p-7 md:col-span-2 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+        <div class="space-y-2">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full" style="background: var(--accent-soft); color: var(--accent);">Phân hệ 03 · AI Studio</span>
+            <span class="text-xs font-semibold" style="color: var(--green-text);">OpenCode Go · DeepSeek v4.1 Flash</span>
+          </div>
+          <h3 class="text-xl font-bold">Mindset OS Studio — Bóc Tách Mục Tiêu 5 Lớp Bằng AI</h3>
+          <p class="text-sm leading-relaxed max-w-2xl" style="color: var(--text-secondary);">
+            Sinh bộ Mindset OS riêng cho bất kỳ mục tiêu hoặc hình mẫu nào bằng DeepSeek v4.1 Flash, kết hợp nút Trợ lý AI Mini đọc trực tiếp ngữ cảnh trang hiện tại ở góc dưới bên phải.
+          </p>
+        </div>
+        <a href="./studio.html" class="ios-btn ios-btn-primary whitespace-nowrap">Mở AI Studio</a>
+      </article>
+    </section>
   </main>
 
-  <!-- OpenCode & AI Bridge Sheet Modal -->
-  <div id="bridgeModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="bridgeTitle">
-    <div class="sheet-modal">
-      <div class="sheet-header">
-        <div>
-          <span class="micro-label">OpenCode Integration Hub</span>
-          <h2 id="bridgeTitle" class="sheet-title">Kết nối OpenCode &amp; Kích hoạt AI</h2>
-        </div>
-        <button id="closeBridgeBtn" class="icon-btn" type="button" aria-label="Đóng">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="18" y1="6" x2="6" y2="18"></line>
-            <line x1="6" y1="6" x2="18" y2="18"></line>
-          </svg>
-        </button>
-      </div>
+  <script>
+    const THEME_KEY = "mindset_os_theme_v1";
+    function applyTheme(t) {
+      document.documentElement.setAttribute("data-theme", t);
+      localStorage.setItem(THEME_KEY, t);
+      localStorage.setItem("mindset_flashcards_theme_v2", t);
+    }
+    applyTheme(localStorage.getItem(THEME_KEY) || "light");
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      applyTheme(next);
+    });
 
-      <div id="modalTabs" class="segmented" style="margin-bottom: 18px;">
-        <button class="seg-btn active" data-mtab="deepseek" type="button">OpenCode DeepSeek AI</button>
-        <button class="seg-btn" data-mtab="json" type="button">Nạp / Xuất JSON</button>
-        <button class="seg-btn" data-mtab="opencode" type="button">Prompt &amp; Hook</button>
-      </div>
+    try {
+      const p7 = JSON.parse(localStorage.getItem("mindset_os_7day_progress_v1") || "{}");
+      const doneDays = Object.values(p7).filter(Boolean).length;
+      document.getElementById("osProgressBadge").textContent = doneDays + " / 7 ngày";
+    } catch (e) {}
 
-      <!-- Modal Tab 1: OpenCode Go DeepSeek v4.1 Flash -->
-      <div id="mtab-deepseek">
-        <p class="modal-desc">
-          Kết nối trực tiếp tới <strong>OpenCode Go · DeepSeek v4.1 Flash</strong> qua máy chủ cục bộ an toàn (tự động đọc cấu hình từ <code>~/.config/opencode-deepseek.env</code> hoặc file <code>.env</code>, có dự phòng <code>agy-byom</code>). Khóa API không bao giờ được gửi xuống trình duyệt hay ghi vào mã nguồn.
-        </p>
-
-        <div id="modalProviderCard" class="provider-card">
-          <span>Model: <strong>deepseek-v4.1-flash</strong></span>
-          <span>Provider: <strong id="modalProviderName">Đang kiểm tra...</strong></span>
-          <span>Nguồn cấu hình: <strong id="modalConfigSource">-</strong></span>
-        </div>
-
-        <div class="field-group">
-          <label class="field-label" for="dsTopicInput">Mục tiêu / Hình mẫu tư duy cần bóc tách</label>
-          <input id="dsTopicInput" class="text-input" type="text" maxlength="300" placeholder="Ví dụ: Người bán hàng B2B tự tin, Người đọc sách 30 phút mỗi ngày..." />
-        </div>
-
-        <div class="field-group">
-          <label class="field-label" for="dsContextInput">Bối cảnh cá nhân hóa (tùy chọn)</label>
-          <textarea id="dsContextInput" class="text-area" style="min-height: 84px; font-family: inherit; font-size: 14px;" maxlength="1000" placeholder="Ví dụ: Tôi hay mệt lúc 18h, dễ bị cuốn vào điện thoại, cần cắt vòng lặp thương lượng..."></textarea>
-        </div>
-
-        <button id="runDeepSeekBtn" class="pill-btn primary" type="button">Kích hoạt DeepSeek sinh Mindset OS</button>
-        <div id="deepSeekStatus" class="status-banner"></div>
-      </div>
-
-      <!-- Modal Tab 2: Import / Export JSON -->
-      <div id="mtab-json" class="hidden">
-        <p class="modal-desc">
-          Dán mã JSON hoặc chọn tệp <code>.json</code> để nạp ngay thành một bộ Mindset OS mới (lưu vào trình duyệt và máy chủ cục bộ), hoặc xuất bộ hiện tại để chỉnh sửa.
-        </p>
-        <div class="field-group">
-          <label class="field-label" for="jsonInput">Dữ liệu JSON của Mindset OS</label>
-          <textarea id="jsonInput" class="text-area" placeholder='{"id": "deep-work", "title": "...", ...}'></textarea>
-        </div>
-        <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
-          <button id="importJsonBtn" class="pill-btn primary" type="button">Nạp vào Studio</button>
-          <button id="loadCurrentJsonBtn" class="pill-btn" type="button">Đổ JSON bộ hiện tại ra khung</button>
-          <button id="downloadJsonBtn" class="pill-btn" type="button">Tải file .json</button>
-          <label class="pill-btn file-label">
-            <span>Tải file .json lên</span>
-            <input id="uploadJsonFile" type="file" accept=".json,application/json" />
-          </label>
-        </div>
-        <div id="jsonStatus" class="status-banner"></div>
-      </div>
-
-      <!-- Modal Tab 3: OpenCode Blueprint Prompt & Hook -->
-      <div id="mtab-opencode" class="hidden">
-        <p class="modal-desc">
-          Giao diện này mở sẵn <code>window.MINDSET_OS_ENGINE</code> và đã tự động nối DeepSeek AI khi chạy qua <code>npm start</code>. Bạn cũng có thể sao chép Prompt chuẩn dưới đây để đưa cho OpenCode hoặc CLI bất kỳ sinh JSON cho mục tiêu mong muốn.
-        </p>
-
-        <div class="field-group">
-          <label class="field-label" for="opencodeTopicInput">Mục tiêu muốn OpenCode bóc tách</label>
-          <input id="opencodeTopicInput" class="text-input" type="text" value="Người giao tiếp bình tĩnh khi bị phản bác" placeholder="Ví dụ: Người bán hàng B2B tự tin, Người học tiếng Anh 30 phút mỗi ngày..." />
-        </div>
-
-        <div class="field-group">
-          <label class="field-label">Prompt chuẩn + JSON Schema gửi cho OpenCode</label>
-          <div id="opencodePromptPreview" class="code-box"></div>
-        </div>
-
-        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-          <button id="copyOpenCodePromptBtn" class="pill-btn primary" type="button">Sao chép Prompt cho OpenCode</button>
-          <button id="copyEngineHookBtn" class="pill-btn" type="button">Sao chép đoạn code Hook JS</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
-
-  <script src="./default-blueprints.js"></script>
-  <script src="./app.js"></script>
+    try {
+      const fcDeck = JSON.parse(localStorage.getItem("mindset_flashcards_deck_v2") || "null");
+      const totalCards = Array.isArray(fcDeck) ? fcDeck.length : 18;
+      const mastered = JSON.parse(localStorage.getItem("mindset_flashcards_mastered_v2") || "{}");
+      const masteredCount = Object.values(mastered).filter(Boolean).length;
+      document.getElementById("fcProgressBadge").textContent = masteredCount + " / " + totalCards + " đã thấm";
+    } catch (e) {}
+  </script>
+  <script defer src="./ai-mini.js"></script>
 </body>
 </html>

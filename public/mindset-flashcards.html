@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="theme-color" content="#007AFF" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./ai-mini.css" />
+  <title>Mindset OS — Flashcard 2 Mặt Kích Hoạt Hành Động</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --bg-app: #F5F5F7; --bg-card: #FFFFFF; --bg-card-subtle: #F9F9FB;
+      --bg-glass: rgba(245, 245, 247, 0.82); --bg-dock: rgba(255, 255, 255, 0.78);
+      --bg-segment: rgba(118, 118, 128, 0.12); --bg-segment-active: #FFFFFF;
+      --text-primary: #1D1D1F; --text-secondary: #6E6E73; --text-tertiary: #86868B;
+      --border-subtle: rgba(0, 0, 0, 0.06); --border-strong: rgba(0, 0, 0, 0.12);
+      --accent: #007AFF; --accent-soft: rgba(0, 122, 255, 0.10);
+      --green: #34C759; --green-text: #1F8A3A; --green-soft: rgba(52, 199, 89, 0.12);
+      --red: #FF3B30; --shadow-card: 0 6px 28px rgba(0, 0, 0, 0.05);
+      --shadow-dock: 0 12px 36px rgba(0, 0, 0, 0.12); --shadow-segment: 0 2px 8px rgba(0, 0, 0, 0.08);
+      --radius-card: 24px; --radius-inner: 14px;
+    }
+    [data-theme="dark"] {
+      --bg-app: #000000; --bg-card: #1C1C1E; --bg-card-subtle: #2C2C2E;
+      --bg-glass: rgba(0, 0, 0, 0.82); --bg-dock: rgba(28, 28, 30, 0.78);
+      --bg-segment: rgba(118, 118, 128, 0.24); --bg-segment-active: #3A3A3C;
+      --text-primary: #F5F5F7; --text-secondary: #A1A1A6; --text-tertiary: #8E8E93;
+      --border-subtle: rgba(255, 255, 255, 0.09); --border-strong: rgba(255, 255, 255, 0.16);
+      --accent: #0A84FF; --accent-soft: rgba(10, 132, 255, 0.18);
+      --green: #30D158; --green-text: #30D158; --green-soft: rgba(48, 209, 88, 0.16);
+      --red: #FF453A; --shadow-card: 0 10px 36px rgba(0, 0, 0, 0.50);
+      --shadow-dock: 0 14px 40px rgba(0, 0, 0, 0.65); --shadow-segment: 0 2px 8px rgba(0, 0, 0, 0.45);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0; background-color: var(--bg-app); color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased; transition: background-color 0.28s ease, color 0.28s ease; overflow-x: hidden;
+    }
+    .ios-topbar { position: sticky; top: 0; z-index: 40; background: var(--bg-glass); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid var(--border-subtle); }
+    .ios-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-card); box-shadow: var(--shadow-card); }
+    .ios-subcard { background: var(--bg-card-subtle); border: 1px solid var(--border-subtle); border-radius: var(--radius-inner); }
+    .segmented-wrapper { background: var(--bg-segment); border-radius: 14px; padding: 4px; display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; }
+    .segmented-wrapper::-webkit-scrollbar { display: none; }
+    .segment-btn { flex: 1 0 auto; padding: 7px 13px; border-radius: 10px; font-size: 13px; font-weight: 500; color: var(--text-secondary); border: none; background: transparent; cursor: pointer; white-space: nowrap; }
+    .segment-btn.active { background: var(--bg-segment-active); color: var(--text-primary); font-weight: 600; box-shadow: var(--shadow-segment); }
+    .ios-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 13px; border-radius: 12px; font-size: 13.5px; font-weight: 600; cursor: pointer; border: 1px solid var(--border-subtle); background: var(--bg-card); color: var(--text-primary); text-decoration: none; transition: all 0.18s ease; user-select: none; }
+    .ios-btn-primary { background: var(--accent); color: #FFFFFF; border-color: transparent; }
+    .ios-btn-active { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+    .flashcard-scene { perspective: 1600px; width: 100%; }
+    .flashcard-inner { position: relative; width: 100%; min-height: 440px; transform-style: preserve-3d; transition: transform 0.56s cubic-bezier(0.22, 1, 0.36, 1); cursor: pointer; }
+    .flashcard-inner.is-flipped { transform: rotateY(180deg); }
+    .flashcard-face { position: absolute; inset: 0; width: 100%; min-height: 440px; backface-visibility: hidden; -webkit-backface-visibility: hidden; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-card); box-shadow: var(--shadow-card); display: flex; flex-direction: column; justify-content: space-between; padding: 28px; overflow-y: auto; }
+    .flashcard-back { transform: rotateY(180deg); }
+    .psych-box { background: var(--accent-soft); border: 1px solid rgba(0, 122, 255, 0.28); border-radius: 14px; padding: 10px 14px; font-size: 13.5px; line-height: 1.5; }
+    .psych-box .psych-header { font-weight: 600; color: var(--accent); display: flex; align-items: center; gap: 7px; }
+    .psych-box .psych-body { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--border-subtle); color: var(--text-primary); }
+    body.focus-mode-open { overflow: hidden; }
+    #focusModeOverlay { position: fixed; inset: 0; width: 100vw; height: 100dvh; z-index: 1000; background: var(--bg-card); display: none; overflow: hidden; }
+    #focusModeOverlay.open { display: block; }
+    .fs-progress-track { position: fixed; top: 0; left: 0; right: 0; height: 3px; background: var(--bg-segment); z-index: 1030; }
+    .fs-progress-fill { height: 100%; background: var(--accent); transition: width 0.3s ease; }
+    .fs-hud-top { position: fixed; top: 14px; left: 0; right: 0; z-index: 1025; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; pointer-events: none; }
+    .fs-hud-top > * { pointer-events: auto; }
+    #fsCardStage, #fsCardContainer { position: fixed; inset: 0; width: 100vw; height: 100dvh; overflow: hidden; }
+    #focusModeOverlay .flashcard-scene, #focusModeOverlay .flashcard-inner { width: 100%; height: 100%; min-height: 100%; perspective: 2600px; }
+    #focusModeOverlay .flashcard-face { border-radius: 0; border: none; box-shadow: none; justify-content: center; align-items: center; padding: 72px 0 110px 0; overflow: hidden; }
+    .fs-reading-col { width: 90%; max-width: 980px; margin: 0 auto; display: flex; flex-direction: column; gap: clamp(16px, 2.6vh, 28px); }
+    .fs-title-clamp { font-size: clamp(1.5rem, 3.2vw, 2.65rem); line-height: 1.24; }
+    .fs-switch-clamp { font-size: clamp(1.45rem, 3vw, 2.45rem); line-height: 1.26; }
+    .fs-body-clamp { font-size: clamp(1rem, 1.55vw, 1.32rem); line-height: 1.55; }
+    .fs-dock-wrap { position: fixed; bottom: 22px; left: 0; right: 0; z-index: 1025; padding: 0 16px; display: flex; justify-content: center; pointer-events: none; transition: opacity 0.4s ease; }
+    .fs-dock-wrap > * { pointer-events: auto; }
+    .fs-dock-wrap.dock-idle { opacity: 0.28; }
+    .fs-dock-wrap.dock-idle:hover { opacity: 1; }
+    .floating-dock { background: var(--bg-dock); backdrop-filter: saturate(180%) blur(24px); -webkit-backdrop-filter: saturate(180%) blur(24px); border: 1px solid var(--border-strong); border-radius: 22px; box-shadow: var(--shadow-dock); padding: 8px 12px; }
+    .dock-btn { display: inline-flex; align-items: center; gap: 6px; padding: 9px 13px; border-radius: 14px; font-size: 13.5px; font-weight: 600; color: var(--text-primary); background: transparent; border: 1px solid transparent; cursor: pointer; }
+    .dock-btn.dock-active-green { background: var(--green-soft); color: var(--green-text); }
+    .dock-btn.dock-active-accent { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+    .t-primary { color: var(--text-primary); } .t-secondary { color: var(--text-secondary); } .t-tertiary { color: var(--text-tertiary); } .t-accent { color: var(--accent); } .t-green { color: var(--green-text); } .t-red { color: var(--red); }
+    #toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(80px); background: var(--text-primary); color: var(--bg-app); padding: 10px 18px; border-radius: 999px; font-size: 13.5px; z-index: 1200; opacity: 0; pointer-events: none; transition: all 0.28s ease; }
+    #toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+  </style>
+</head>
+<body>
+  <header class="ios-topbar">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3">
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <a href="./index.html" class="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0" style="background: var(--accent-soft); color: var(--accent);" title="Về trang chủ">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="3"></rect><path d="M12 8v8M8 12h8"></path></svg>
+          </a>
+          <div class="min-w-0">
+            <h1 class="text-base sm:text-lg font-semibold t-primary truncate">Mindset OS Flashcards</h1>
+            <p class="text-xs t-secondary truncate">18 thẻ 2 mặt kích hoạt hành động</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <a href="./index.html" class="ios-btn text-xs sm:text-sm">Trang chủ</a>
+          <a href="./mindset-os.html" class="ios-btn text-xs sm:text-sm">Mindset OS</a>
+          <a href="./studio.html" class="ios-btn hidden sm:inline-flex text-xs sm:text-sm">AI Studio</a>
+          <button id="enterFocusModeBtn" class="ios-btn ios-btn-primary text-xs sm:text-sm">Toàn màn hình</button>
+          <button id="themeToggle" class="ios-btn px-2.5 py-2 text-xs">Đổi màu</button>
+        </div>
+      </div>
+      <nav class="segmented-wrapper" id="filterBar"></nav>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-4 sm:px-6 py-6 pb-16 space-y-5">
+    <section class="ios-card p-4 space-y-2">
+      <div class="flex items-center justify-between text-xs sm:text-sm">
+        <span id="masteryCountText" class="t-secondary font-medium">0 / 18 đã thấm</span>
+        <span id="masteryPercentText" class="t-accent font-semibold">0%</span>
+      </div>
+      <div class="w-full h-2 rounded-full overflow-hidden" style="background: var(--bg-segment);">
+        <div id="masteryProgressBar" class="h-full rounded-full transition-all duration-300" style="width: 0%; background: var(--accent);"></div>
+      </div>
+    </section>
+
+    <section id="normalCardContainer"></section>
+
+    <section class="ios-card p-4 space-y-3">
+      <div class="flex items-center justify-between gap-2">
+        <button id="prevBtn" class="ios-btn flex-1 sm:flex-none">Trước</button>
+        <div class="flex items-center gap-2">
+          <span id="deckCounter" class="text-sm font-semibold t-secondary px-2">1 / 18</span>
+          <button id="flipBtn" class="ios-btn ios-btn-primary">Lật thẻ</button>
+        </div>
+        <button id="nextBtn" class="ios-btn flex-1 sm:flex-none">Sau</button>
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t" style="border-color: var(--border-subtle);">
+        <div class="flex items-center gap-2">
+          <button id="markMasteredBtn" class="ios-btn text-xs"><span id="markMasteredLabel">Đánh dấu thấm</span></button>
+          <button id="shuffleBtn" class="ios-btn text-xs">Trộn thẻ</button>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="autoFlowBtn" class="ios-btn text-xs"><span id="autoFlowBtnLabel">Auto-Flow</span></button>
+          <div class="inline-flex rounded-xl p-0.5" style="background: var(--bg-segment);">
+            <button class="speed-btn px-2 py-1 rounded-lg text-xs font-semibold" data-speed="4000">4s</button>
+            <button class="speed-btn px-2 py-1 rounded-lg text-xs font-semibold" data-speed="6000">6s</button>
+            <button class="speed-btn px-2 py-1 rounded-lg text-xs font-semibold" data-speed="10000">10s</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="focusModeOverlay">
+    <div class="fs-progress-track"><div id="fsProgressBar" class="fs-progress-fill" style="width: 0%;"></div></div>
+    <div class="fs-hud-top">
+      <div class="flex items-center gap-2">
+        <span id="fsCounterText" class="text-sm font-semibold t-secondary">1 / 18</span>
+        <span id="fsCategoryBadge" class="text-xs font-bold uppercase px-2.5 py-1 rounded-full" style="background: var(--accent-soft); color: var(--accent);">GYM 4H SÁNG</span>
+      </div>
+      <button id="exitFocusModeBtn" class="ios-btn text-xs sm:text-sm">Thoát (Esc)</button>
+    </div>
+    <div id="fsCardStage"><div id="fsCardContainer"></div></div>
+    <div id="fsDockWrap" class="fs-dock-wrap">
+      <div class="floating-dock w-full max-w-2xl flex flex-wrap items-center justify-between gap-1">
+        <button id="fsPrevBtn" class="dock-btn">Trước</button>
+        <button id="fsFlipBtn" class="dock-btn">Lật</button>
+        <button id="fsMasteredBtn" class="dock-btn">Đã thấm</button>
+        <button id="fsAutoFlowBtn" class="dock-btn">Auto</button>
+        <button id="fsNextBtn" class="dock-btn">Sau</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+
+  <script>
+    const CATEGORY_META = { gym: "GYM 4H SÁNG", message: "ĐỘC LẬP TIN NHẮN", growth: "PHÁT TRIỂN LIÊN TỤC" };
+    const DEFAULT_DECK = [
+  {
+    "id": "gym-1",
+    "category": "gym",
+    "trigger": "Ma sát chuông báo thức lúc 3h50 sáng: Chuông vừa reo, cơ thể nặng trĩu như dính chặt vào nệm.",
+    "defaultBrain": "Tắt chuông nằm mở mắt tỉnh táo 2 phút rồi hãy dậy, dậy đột ngột mệt lắm.",
+    "mentalSwitch": "Không đàm phán lúc mới mở mắt. Quyết định dậy đã được chốt từ 21h30 tối qua — giờ chỉ có lệnh thực thi.",
+    "microAction": "Đếm ngược 3-2-1, tung chăn đặt cả 2 bàn chân chạm sàn lạnh và đứng thẳng dậy trong 5 giây.",
+    "identityLock": "Tôi là người làm chủ 5 giây đầu tiên của ngày mới.",
+    "psychTerm": "Quán tính giấc ngủ (Sleep Inertia)",
+    "psychExplain": "Khi mới thức dậy, vùng não ra quyết định chưa bật hoàn toàn nên mọi suy nghĩ lúc này đều thiên về lười biếng. Hành động cơ thể phải đi trước suy nghĩ."
+  },
+  {
+    "id": "gym-2",
+    "category": "gym",
+    "trigger": "Trời lạnh, mưa rả rích và buồn ngủ rũ rượi lúc 4h00 sáng.",
+    "defaultBrain": "Trời này ra đường dễ cảm lắm, ở nhà ngủ thêm giữ sức hôm khác tập bù.",
+    "mentalSwitch": "Thời tiết xấu là bộ lọc tự nhiên loại bỏ đám đông. Tập trong điều kiện bất lợi mới thực sự rèn được thần kinh thép.",
+    "microAction": "Mặc ngay bộ đồ tập đã soạn sẵn cạnh cửa và uống một cốc nước ấm lớn trong 30 giây.",
+    "identityLock": "Kỷ luật của tôi không phụ thuộc vào dự báo thời tiết.",
+    "psychTerm": "Thiên kiến thoải mái (Comfort Bias)",
+    "psychExplain": "Não bộ luôn tìm lý do hợp lý (như sợ cảm lạnh) để giữ bạn ở trong vùng an toàn ấm áp, dù thực tế chỉ cần mặc thêm áo khoác là đủ."
+  },
+  {
+    "id": "gym-3",
+    "category": "gym",
+    "trigger": "Thương lượng '5 phút nữa thôi' — tay đã đặt sẵn lên nút Snooze.",
+    "defaultBrain": "Chỉ 5 phút nữa thôi không ảnh hưởng gì đâu, chợp mắt xíu cho đỡ nhức đầu.",
+    "mentalSwitch": "Nút Snooze là nút xác nhận thất bại đầu tiên trong ngày. 5 phút ngủ chập chờn chỉ làm não càng thêm mụ mị.",
+    "microAction": "Bấm Tắt hẳn báo thức (không Snooze), bật đèn phòng sáng trưng và đi thẳng vào nhà vệ sinh rửa mặt nước lạnh.",
+    "identityLock": "Tôi không mặc cả với bản ngã yếu đuối của chính mình.",
+    "psychTerm": "Chiết khấu quá mức (Hyperbolic Discounting)",
+    "psychExplain": "Não đánh giá 5 phút ấm áp ngay trước mắt cao hơn cả một cơ thể khỏe mạnh và tinh thần sắc bén suốt 16 tiếng còn lại trong ngày."
+  },
+  {
+    "id": "gym-4",
+    "category": "gym",
+    "trigger": "Cảm giác mệt rã rời giữa hiệp tạ lúc 4h35 sáng, muốn cắt bớt 2 hiệp cuối.",
+    "defaultBrain": "Hôm nay tập thế là ra mồ hôi rồi, bỏ 2 hiệp cuối về sớm tắm cho khỏe.",
+    "mentalSwitch": "Những hiệp đầu chỉ là khởi động. Cơ bắp và ý chí chỉ thực sự nâng cấp ở đúng 2 hiệp cuối khi cơ thể đòi dừng lại.",
+    "microAction": "Hít sâu 4 giây, thở ra chậm, bước tới đặt tay lên thanh đòn và hoàn thành trọn vẹn hiệp tiếp theo.",
+    "identityLock": "Tôi chỉ dừng lại khi hoàn thành bài tập, không dừng lại khi thấy mệt.",
+    "psychTerm": "Tiêm chủng áp lực (Stress Inoculation)",
+    "psychExplain": "Chủ động chịu đựng sự khó chịu có kiểm soát ở phòng gym giúp hệ thần kinh quen với áp lực, từ đó bình tĩnh hơn trước mọi biến cố ban ngày."
+  },
+  {
+    "id": "gym-5",
+    "category": "gym",
+    "trigger": "Ngày lười cực độ, người ê ẩm sau mấy hôm tập liên tục, không muốn bước chân ra khỏi nhà.",
+    "defaultBrain": "Hôm nay không có hứng chút nào, tập cũng chẳng chất lượng, nghỉ hẳn một bữa đi.",
+    "mentalSwitch": "Một buổi tập ngắn 20 phút cường độ nhẹ vẫn thắng tuyệt đối một kế hoạch hoàn hảo nhưng bỏ tập. Luật là không đứt chuỗi.",
+    "microAction": "Chốt thỏa thuận tối thiểu: Chỉ cần đến phòng gym khởi động 10 phút — nếu vẫn muốn về thì về.",
+    "identityLock": "Tôi xuất hiện đều đặn ngay cả những ngày không có cảm hứng.",
+    "psychTerm": "Ngụy biện được ăn cả ngã về không",
+    "psychExplain": "Não hay lấy cớ 'không làm được 100% thì thôi bỏ luôn' để hợp thức hóa việc nằm nhà. Chỉ cần bước qua cửa phòng gym, bạn đã thắng 80% trận đấu."
+  },
+  {
+    "id": "gym-6",
+    "category": "gym",
+    "trigger": "Định nghĩa lại buổi tập khi thấy gym giống như một nghĩa vụ hành xác mỗi sáng.",
+    "defaultBrain": "Sao ngày nào cũng phải dậy sớm cực khổ thế này trong khi người khác đang ngủ ngon?",
+    "mentalSwitch": "4h sáng không phải giờ hành xác — đó là khung giờ VIP không nhiễu sóng để tôi nạp năng lượng gốc và khóa quyền làm chủ cả ngày.",
+    "microAction": "Mỉm cười nhẹ khi bước vào phòng gym vắng lặng, hít một hơi thật sâu và bắt đầu hiệp khởi động đầu tiên.",
+    "identityLock": "Buổi tập 4h sáng là đặc quyền của người làm chủ cuộc đời.",
+    "psychTerm": "Tái định khung nhận thức (Cognitive Reframing)",
+    "psychExplain": "Đổi từ 'Tôi phải đi tập' sang 'Tôi được nạp năng lượng lúc 4h sáng' sẽ chuyển trạng thái não từ bị ép buộc sang chủ động làm chủ."
+  },
+  {
+    "id": "msg-1",
+    "category": "message",
+    "trigger": "Điện thoại rung nhẹ và sáng màn hình báo có tin nhắn mới khi đang làm việc sâu.",
+    "defaultBrain": "Liếc nhanh 5 giây xem ai nhắn gì thôi, không trả lời đâu nên không sao.",
+    "mentalSwitch": "Không có cái gì gọi là 'liếc 5 giây'. Một cú nhìn lướt sẽ để lại rác suy nghĩ phá nát 20 phút tập trung tiếp theo.",
+    "microAction": "Úp ngược điện thoại xuống bàn hoặc cất vào ngăn kéo, hít 1 nhịp sâu và quay lại đúng dòng việc đang làm.",
+    "identityLock": "Sự tập trung của tôi đắt giá hơn mọi tiếng rung màn hình.",
+    "psychTerm": "Dư chấn chú ý (Attention Residue)",
+    "psychExplain": "Khi bạn liếc sang tin nhắn rồi quay lại làm việc, một phần não vẫn bị dính lại ở nội dung tin nhắn đó, khiến bạn mất 15–23 phút mới tập trung sâu lại được."
+  },
+  {
+    "id": "msg-2",
+    "category": "message",
+    "trigger": "Cảm giác áy náy, bứt rứt khi đã để tin nhắn của người quen hơn 2 tiếng chưa trả lời.",
+    "defaultBrain": "Để lâu quá sợ họ nghĩ mình chảnh, thiếu tôn trọng hoặc giận mình mất.",
+    "mentalSwitch": "Sự tôn trọng đến từ chất lượng khi tôi xuất hiện, không phải từ việc tôi trực chiến như tổng đài 24/7.",
+    "microAction": "Nhắc lại khung giờ cố định (11h30 / 17h30) và tiếp tục hoàn thành khối công việc hiện tại mà không mở app chat.",
+    "identityLock": "Tôi là người có mục tiêu rõ ràng, không phải tổng đài trực tuyến.",
+    "psychTerm": "Phản xạ chiều lòng (People-Pleasing)",
+    "psychExplain": "Não người sợ bị đánh giá tiêu cực nên thôi thúc bạn phản hồi ngay để lấy lòng người khác, nhưng điều đó âm thầm đánh đổi bằng tương lai của chính bạn."
+  },
+  {
+    "id": "msg-3",
+    "category": "message",
+    "trigger": "FOMO khi thấy nhóm chat công việc hoặc bạn bè nổ liên tục 20 tin nhắn mới.",
+    "defaultBrain": "Phải vào lướt xem nhóm đang bàn chuyện gì nóng, lỡ có việc liên quan đến mình thì sao?",
+    "mentalSwitch": "95% nội dung nhóm chat là nhiễu sóng. Nếu thực sự cháy nhà hoặc cần tôi gấp, họ sẽ gọi điện trực tiếp.",
+    "microAction": "Bấm tắt thông báo (Mute) nhóm chat trong 8 tiếng và ghi 1 dòng ra giấy nháp: 'Check nhóm lúc 11h30'.",
+    "identityLock": "Tôi tiêu thụ tín hiệu giá trị, không chạy theo tiếng ồn đám đông.",
+    "psychTerm": "Hiệu ứng dang dở (Zeigarnik Effect)",
+    "psychExplain": "Não cực kỳ khó chịu với các dấu chấm đỏ chưa đọc. Ghi ra giấy nháp '11h30 kiểm tra' giúp não yên tâm đóng vòng lặp đó lại ngay lập tức."
+  },
+  {
+    "id": "msg-4",
+    "category": "message",
+    "trigger": "Người khác nhắn tin giục giã: 'Ê sao nãy giờ không thấy rep?', đòi hỏi sự chú ý ngay lập tức.",
+    "defaultBrain": "Chết rồi họ khó chịu rồi, phải xin lỗi rối rít và dừng việc mình lại để lo cho họ ngay.",
+    "mentalSwitch": "Sự vội vàng của người khác không đồng nghĩa với tình huống khẩn cấp của tôi. Không cần xin lỗi vì đang làm việc nghiêm túc.",
+    "microAction": "Đến đúng khung giờ xử lý theo lô, trả lời bình tĩnh 2 câu: 'Mình vừa trong ca tập trung không mở máy. Về việc bạn hỏi thì...'",
+    "identityLock": "Tôi giữ ranh giới bình thản và dạy người khác cách tôn trọng thời gian của tôi.",
+    "psychTerm": "Lịch trình của người khác (Other People's Agenda)",
+    "psychExplain": "Hộp thư đến thực chất là danh sách việc người khác muốn bạn làm. Nếu bạn luôn bỏ việc của mình để đáp ứng ngay, bạn đang sống thay cuộc đời họ."
+  },
+  {
+    "id": "msg-5",
+    "category": "message",
+    "trigger": "Thói quen check điện thoại vô thức mỗi khi vừa nghỉ giữa hiệp gym hoặc vừa xong một đầu việc.",
+    "defaultBrain": "Nghỉ 2 phút chẳng biết làm gì, mở máy lướt tin nhắn một xíu cho đỡ trống trải.",
+    "mentalSwitch": "Khoảng nghỉ là lúc não tổng hợp kiến thức và hồi phục năng lượng, không phải lúc đổ thêm thông tin rác vào đầu.",
+    "microAction": "Để nguyên điện thoại trong túi, đứng dậy vươn vai, nhìn ra xa và hít thở chậm 5 nhịp.",
+    "identityLock": "Tôi làm chủ cả những khoảng trống nhỏ nhất trong ngày.",
+    "psychTerm": "Củng cố ngắt quãng (Intermittent Reinforcement)",
+    "psychExplain": "Cơ chế giống hệt máy đánh bạc: vì thỉnh thoảng mở máy có tin nhắn thú vị, não tạo ra phản xạ tự động móc điện thoại ra kiểm tra liên tục."
+  },
+  {
+    "id": "msg-6",
+    "category": "message",
+    "trigger": "21h30 tối, vẫn còn vài tin nhắn lặt vặt chưa trả lời và muốn rep nốt cho 'xong việc' trước khi ngủ.",
+    "defaultBrain": "Trả lời nốt 3 tin này cho gọn hộp thư rồi ngủ cho thanh thản.",
+    "mentalSwitch": "Trả lời tin nhắn lúc 21h30 chỉ sinh thêm 3 tin nhắn mới lúc 21h35. Hộp thư không bao giờ thực sự trống — giấc ngủ mới là ưu tiên tuyệt đối.",
+    "microAction": "Bật chế độ Không làm phiền (Focus), cắm sạc điện thoại ngoài tầm với của giường và đóng ngày hôm nay lại.",
+    "identityLock": "Tôi khóa ranh giới thời gian để bảo vệ năng lượng cho 4h sáng mai.",
+    "psychTerm": "Trì hoãn giờ ngủ (Bedtime Procrastination)",
+    "psychExplain": "Tương tác tin nhắn muộn kích hoạt hệ thần kinh giao cảm và ánh sáng xanh ức chế melatonin, phá hủy trực tiếp chất lượng giấc ngủ sâu."
+  },
+  {
+    "id": "grow-1",
+    "category": "growth",
+    "trigger": "Cảm giác nhàm chán khi phải lặp đi lặp lại việc đọc sách, học kỹ năng và tập luyện mỗi ngày.",
+    "defaultBrain": "Ngày nào cũng lặp lại y hệt nhau chán quá, chẳng thấy đột phá gì rõ rệt cả.",
+    "mentalSwitch": "Sự nhàm chán là cái giá bắt buộc của lãi kép. Người nghiệp dư tìm kiếm sự phấn khích, người chuyên nghiệp yêu sự lặp lại chuẩn xác.",
+    "microAction": "Đặt đồng hồ 20 phút, mở đúng tài liệu đang học dở và tập trung cải thiện 1 chi tiết nhỏ nhất.",
+    "identityLock": "Tôi là cỗ máy lãi kép kiên trì vượt qua sự nhàm chán.",
+    "psychTerm": "Thung lũng thất vọng (Plateau of Latent Potential)",
+    "psychExplain": "Kết quả phát triển bản thân không tăng tuyến tính mà tích tụ ngầm rất lâu trước khi bùng nổ. Hầu hết mọi người bỏ cuộc ngay trước ngưỡng bùng nổ."
+  },
+  {
+    "id": "grow-2",
+    "category": "growth",
+    "trigger": "Trì hoãn một việc khó, quan trọng (học kỹ năng lõi, viết lách, làm dự án) bằng cách đi dọn dẹp hoặc làm việc vặt.",
+    "defaultBrain": "Để mình dọn bàn, trả lời vài tin nhắn cho gọn gàng rồi mới vào làm việc lớn cho tập trung.",
+    "mentalSwitch": "Làm việc vặt để né việc khó là sự trì hoãn trá hình. Cảm giác ngại bắt đầu sẽ biến mất sau đúng 2 phút chạm tay vào việc.",
+    "microAction": "Đóng mọi tab thừa, đặt hẹn giờ đúng 10 phút và chỉ cam kết viết/làm những dòng đầu tiên thật xấu cũng được.",
+    "identityLock": "Tôi tấn công việc khó nhất trước khi làm bất kỳ việc vặt nào.",
+    "psychTerm": "Năng lượng kích hoạt (Activation Energy)",
+    "psychExplain": "Phần tốn sức nhất của mọi việc khó là giây phút khởi động. Chia nhỏ mục tiêu xuống còn 10 phút giúp giảm mạnh sức ỳ của não bộ."
+  },
+  {
+    "id": "grow-3",
+    "category": "growth",
+    "trigger": "So sánh bản thân với người khác khi thấy họ khoe thành tích nhanh trên mạng xã hội.",
+    "defaultBrain": "Người ta giỏi và đi nhanh quá, còn mình cứ cặm cụi từng bước nhỏ thế này bao giờ mới bằng?",
+    "mentalSwitch": "Tôi đang xây nền móng dài hạn, không chạy đua tiếng ồn. Phép so sánh duy nhất có nghĩa là tôi hôm nay so với tôi 30 ngày trước.",
+    "microAction": "Đóng ngay ứng dụng mạng xã hội, mở sổ ghi lại 1 kỹ năng cụ thể mình đã tiến bộ hơn tháng trước.",
+    "identityLock": "Tôi chỉ cạnh tranh với phiên bản hôm qua của chính mình.",
+    "psychTerm": "Thiên kiến so sánh xã hội (Social Comparison)",
+    "psychExplain": "Bạn đang lấy 'hậu trường vất vả' của bản thân đi so với 'sân khấu đã qua chỉnh sửa' của người khác, gây ra mất tập trung và tự ti vô ích."
+  },
+  {
+    "id": "grow-4",
+    "category": "growth",
+    "trigger": "Mất đà sau một ngày lỡ bỏ tập hoặc bỏ học, nảy sinh tâm lý muốn buông luôn cả tuần.",
+    "defaultBrain": "Đứt chuỗi rồi, tuần này coi như hỏng. Đợi thứ Hai tuần sau bắt đầu lại cho tròn trịa.",
+    "mentalSwitch": "Bỏ lỡ 1 ngày là tai nạn, bỏ lỡ 2 ngày liên tiếp là bắt đầu một thói quen xấu mới. Luật tối thượng: Không bao giờ bỏ lỡ 2 lần liền.",
+    "microAction": "Làm ngay 1 hành động nối mạch kéo dài 5 phút ngay lúc này để chứng minh hệ thống vẫn đang chạy.",
+    "identityLock": "Tôi phục hồi ngay lập tức sau mỗi lần trượt nhịp.",
+    "psychTerm": "Hiệu ứng mặc kệ (What-the-Hell Effect)",
+    "psychExplain": "Khi lỡ vi phạm kỷ luật một lần, cảm giác thất vọng khiến não muốn buông xuôi hoàn toàn. Cắt đứt nó bằng cách quay lại ngay ở nhịp kế tiếp."
+  },
+  {
+    "id": "grow-5",
+    "category": "growth",
+    "trigger": "Hoàn hảo hóa quá mức trước khi làm: đọc thêm tài liệu, chỉnh sửa kế hoạch mãi mà chưa bắt tay thực hành.",
+    "defaultBrain": "Mình chưa đủ kiến thức và công cụ chuẩn, đợi chuẩn bị kỹ hơn chút nữa rồi làm một lần cho hoàn hảo.",
+    "mentalSwitch": "Hoàn hảo hóa là nỗi sợ thất bại đội lốt sự chỉn chu. Phiên bản nháp được tung ra hôm nay luôn thắng phiên bản hoàn hảo nằm trong đầu.",
+    "microAction": "Dừng tìm hiểu thêm. Dành 15 phút tới tạo ra bản nháp đầu tiên (Version 0.1) và xuất bản/thực hành ngay.",
+    "identityLock": "Tôi học nhanh nhất thông qua hành động thực tế, không phải qua tưởng tượng.",
+    "psychTerm": "Tê liệt phân tích (Analysis Paralysis)",
+    "psychExplain": "Nghiên cứu quá mức tạo cảm giác 'đang làm việc chăm chỉ' nhưng thực chất chỉ giúp bạn né tránh rủi ro bị sai hoặc bị đánh giá."
+  },
+  {
+    "id": "grow-6",
+    "category": "growth",
+    "trigger": "Cuối ngày mệt mỏi, muốn bỏ qua 3 phút phản tư để lên giường ngủ luôn cho nhanh.",
+    "defaultBrain": "Hôm nay chạy đủ việc rồi, tổng kết làm gì cho rườm rà, mai tính tiếp.",
+    "mentalSwitch": "Trải nghiệm không được phản tư sẽ không biến thành trí tuệ. 3 phút nhìn lại là cách tôi nâng cấp phiên bản mới cho Mindset OS mỗi đêm.",
+    "microAction": "Tự hỏi và trả lời nhanh 2 câu: 'Hôm nay tôi đã thắng ở điểm ma sát nào?' và 'Ngày mai tôi tối ưu thêm 1% gì?'.",
+    "identityLock": "Mỗi ngày kết thúc đều để lại một bản nâng cấp cho ngày mai.",
+    "psychTerm": "Vòng lặp siêu nhận thức (Metacognitive Loop)",
+    "psychExplain": "Khả năng lùi lại quan sát chính suy nghĩ và hành vi của mình giúp bạn sửa lỗi hệ thống nhanh gấp nhiều lần so với việc chỉ lặp lại theo quán tính."
+  }
+];
+    const STORAGE_DECK = "mindset_flashcards_deck_v2";
+    const STORAGE_MASTERED = "mindset_flashcards_mastered_v2";
+    const STORAGE_THEME = "mindset_flashcards_theme_v2";
+
+    let deck = (() => { try { const r = JSON.parse(localStorage.getItem(STORAGE_DECK) || "null"); return Array.isArray(r) && r.length ? r : JSON.parse(JSON.stringify(DEFAULT_DECK)); } catch (e) { return JSON.parse(JSON.stringify(DEFAULT_DECK)); } })();
+    let masteredMap = (() => { try { return JSON.parse(localStorage.getItem(STORAGE_MASTERED) || "{}"); } catch (e) { return {}; } })();
+    let activeFilter = "all", currentIndex = 0, isFlipped = false, filteredDeck = [], isFocusMode = false;
+    let autoFlowActive = false, autoFlowInterval = null, autoFlowPhase = "front", autoFlowElapsed = 0, autoFlowSpeed = 6000;
+
+    function esc(s) { return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+    function toast(m) { const t = document.getElementById("toast"); t.textContent = m; t.classList.add("show"); clearTimeout(window.__tt); window.__tt = setTimeout(() => t.classList.remove("show"), 2200); }
+
+    function computeDeck() {
+      filteredDeck = activeFilter === "all" ? [...deck] : activeFilter === "unmastered" ? deck.filter((c) => !masteredMap[c.id]) : deck.filter((c) => c.category === activeFilter);
+      if (currentIndex >= filteredDeck.length) currentIndex = Math.max(0, filteredDeck.length - 1);
+    }
+
+    function renderFilterBar() {
+      const tabs = [
+        ["all", "Tất cả (" + deck.length + ")"],
+        ["gym", "Gym 4h (" + deck.filter((c) => c.category === "gym").length + ")"],
+        ["message", "Tin nhắn (" + deck.filter((c) => c.category === "message").length + ")"],
+        ["growth", "Phát triển (" + deck.filter((c) => c.category === "growth").length + ")"],
+        ["unmastered", "Chưa thấm (" + deck.filter((c) => !masteredMap[c.id]).length + ")"]
+      ];
+      const bar = document.getElementById("filterBar");
+      bar.innerHTML = tabs.map(([id, label]) => '<button class="segment-btn ' + (activeFilter === id ? "active" : "") + '" data-f="' + id + '">' + label + '</button>').join("");
+      bar.querySelectorAll(".segment-btn").forEach((b) => b.addEventListener("click", () => { activeFilter = b.dataset.f; currentIndex = 0; isFlipped = false; renderAll(); }));
+    }
+
+    function buildCard(card, fs) {
+      const psych = card.psychTerm && card.psychExplain ? '<div class="psych-box"><div class="psych-header">Cơ chế tâm lý: ' + esc(card.psychTerm) + '</div><div class="psych-body">' + esc(card.psychExplain) + '</div></div>' : "";
+      if (fs) {
+        return '<div class="flashcard-scene"><div class="flashcard-inner ' + (isFlipped ? "is-flipped" : "") + '" data-flip="1">' +
+          '<div class="flashcard-face flashcard-front"><div class="fs-reading-col"><div class="text-xs font-semibold uppercase tracking-widest t-tertiary">Tình huống kích hoạt</div><h2 class="fs-title-clamp font-bold t-primary">' + esc(card.trigger) + '</h2><div class="ios-subcard p-5" style="border-left:4px solid var(--red);"><div class="text-xs font-semibold uppercase t-red mb-1">Độc thoại mặc định</div><p class="fs-body-clamp t-secondary italic">"' + esc(card.defaultBrain) + '"</p></div>' + psych + '</div></div>' +
+          '<div class="flashcard-face flashcard-back"><div class="fs-reading-col"><span class="text-xs font-bold uppercase t-green">CÔNG TẮC TƯ DUY &middot; MENTAL SWITCH</span><p class="fs-switch-clamp font-bold t-primary">"' + esc(card.mentalSwitch) + '"</p><div class="ios-subcard p-5" style="background:var(--green-soft);"><div class="text-xs font-semibold uppercase t-green mb-1">Hành động vi mô 30 giây</div><p class="fs-body-clamp font-medium t-primary">' + esc(card.microAction) + '</p></div><div class="ios-subcard p-4" style="border-left:4px solid var(--accent);"><div class="text-xs font-semibold uppercase t-accent">Câu neo Bản sắc</div><p class="fs-body-clamp font-semibold t-primary">"' + esc(card.identityLock) + '"</p></div></div></div>' +
+        '</div></div>';
+      }
+      return '<div class="flashcard-scene"><div class="flashcard-inner ' + (isFlipped ? "is-flipped" : "") + '" data-flip="1">' +
+        '<div class="flashcard-face flashcard-front"><div class="flex justify-between"><span class="text-xs font-bold uppercase t-accent">' + esc(CATEGORY_META[card.category] || "TƯ DUY") + '</span><span class="text-xs t-tertiary">#' + (currentIndex + 1) + '</span></div><div class="space-y-4 my-4"><h2 class="text-lg sm:text-xl font-semibold t-primary">' + esc(card.trigger) + '</h2><div class="ios-subcard p-4" style="border-left:3px solid var(--red);"><div class="text-xs font-semibold uppercase t-red mb-1">Độc thoại mặc định</div><p class="text-sm sm:text-base t-secondary italic">"' + esc(card.defaultBrain) + '"</p></div>' + psych + '</div><div class="text-center text-xs t-tertiary">Chạm hoặc nhấn Space để lật</div></div>' +
+        '<div class="flashcard-face flashcard-back"><div class="text-xs font-bold uppercase t-green">CÔNG TẮC TƯ DUY</div><div class="space-y-4 my-4"><p class="text-base sm:text-lg font-bold t-primary">"' + esc(card.mentalSwitch) + '"</p><div class="ios-subcard p-4" style="background:var(--green-soft);"><div class="text-xs font-semibold uppercase t-green mb-1">Hành động 30 giây</div><p class="text-sm sm:text-base t-primary">' + esc(card.microAction) + '</p></div><div class="ios-subcard p-3.5" style="border-left:3px solid var(--accent);"><div class="text-xs font-semibold uppercase t-accent">Câu neo Bản sắc</div><p class="text-sm font-semibold t-primary">"' + esc(card.identityLock) + '"</p></div></div><div class="text-center text-xs t-tertiary">Chạm để lật lại</div></div>' +
+      '</div></div>';
+    }
+
+    function renderCard() {
+      const mCount = deck.filter((c) => masteredMap[c.id]).length;
+      const pct = deck.length ? Math.round((mCount / deck.length) * 100) : 0;
+      document.getElementById("masteryCountText").textContent = mCount + " / " + deck.length + " đã thấm";
+      document.getElementById("masteryPercentText").textContent = pct + "%";
+      document.getElementById("masteryProgressBar").style.width = pct + "%";
+      const target = document.getElementById(isFocusMode ? "fsCardContainer" : "normalCardContainer");
+      if (!filteredDeck.length) { target.innerHTML = '<div class="ios-card p-8 text-center t-secondary">Không còn thẻ nào trong mục này.</div>'; return; }
+      const card = filteredDeck[currentIndex];
+      const str = (currentIndex + 1) + " / " + filteredDeck.length;
+      document.getElementById("deckCounter").textContent = str;
+      document.getElementById("fsCounterText").textContent = str;
+      document.getElementById("fsCategoryBadge").textContent = CATEGORY_META[card.category] || "TƯ DUY";
+      document.getElementById("fsProgressBar").style.width = (((currentIndex + 1) / filteredDeck.length) * 100) + "%";
+      target.innerHTML = buildCard(card, isFocusMode);
+      target.querySelector('[data-flip="1"]').addEventListener("click", toggleFlip);
+      const isM = Boolean(masteredMap[card.id]);
+      document.getElementById("markMasteredLabel").textContent = isM ? "Đã thấm" : "Đánh dấu thấm";
+      document.getElementById("fsMasteredBtn").classList.toggle("dock-active-green", isM);
+    }
+
+    function toggleFlip() {
+      if (!filteredDeck.length) return;
+      isFlipped = !isFlipped;
+      const el = document.querySelector((isFocusMode ? "#fsCardContainer" : "#normalCardContainer") + ' [data-flip="1"]');
+      if (el) el.classList.toggle("is-flipped", isFlipped);
+    }
+    function goNext() { if (!filteredDeck.length) return; currentIndex = (currentIndex + 1) % filteredDeck.length; isFlipped = false; renderCard(); }
+    function goPrev() { if (!filteredDeck.length) return; currentIndex = (currentIndex - 1 + filteredDeck.length) % filteredDeck.length; isFlipped = false; renderCard(); }
+    function toggleMastered() {
+      if (!filteredDeck.length) return;
+      const id = filteredDeck[currentIndex].id;
+      if (masteredMap[id]) delete masteredMap[id]; else masteredMap[id] = true;
+      localStorage.setItem(STORAGE_MASTERED, JSON.stringify(masteredMap));
+      renderAll();
+    }
+    function toggleAutoFlow() {
+      autoFlowActive = !autoFlowActive;
+      clearInterval(autoFlowInterval);
+      document.getElementById("autoFlowBtn").classList.toggle("ios-btn-active", autoFlowActive);
+      document.getElementById("fsAutoFlowBtn").classList.toggle("dock-active-accent", autoFlowActive);
+      if (autoFlowActive) {
+        autoFlowPhase = isFlipped ? "back" : "front"; autoFlowElapsed = 0;
+        autoFlowInterval = setInterval(() => {
+          autoFlowElapsed += 100;
+          if (autoFlowElapsed >= autoFlowSpeed) {
+            autoFlowElapsed = 0;
+            if (autoFlowPhase === "front") { autoFlowPhase = "back"; if (!isFlipped) toggleFlip(); }
+            else { autoFlowPhase = "front"; goNext(); }
+          }
+        }, 100);
+      }
+    }
+    function enterFs() { isFocusMode = true; document.body.classList.add("focus-mode-open"); document.getElementById("focusModeOverlay").classList.add("open"); try { document.documentElement.requestFullscreen().catch(() => {}); } catch (e) {} renderCard(); }
+    function exitFs() { isFocusMode = false; document.body.classList.remove("focus-mode-open"); document.getElementById("focusModeOverlay").classList.remove("open"); try { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); } catch (e) {} renderCard(); }
+    function renderAll() { computeDeck(); renderFilterBar(); renderCard(); }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      document.documentElement.setAttribute("data-theme", localStorage.getItem(STORAGE_THEME) || "light");
+      document.getElementById("themeToggle").addEventListener("click", () => {
+        const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", next); localStorage.setItem(STORAGE_THEME, next);
+      });
+      document.getElementById("prevBtn").addEventListener("click", goPrev);
+      document.getElementById("nextBtn").addEventListener("click", goNext);
+      document.getElementById("flipBtn").addEventListener("click", toggleFlip);
+      document.getElementById("markMasteredBtn").addEventListener("click", toggleMastered);
+      document.getElementById("shuffleBtn").addEventListener("click", () => { filteredDeck.sort(() => Math.random() - 0.5); currentIndex = 0; isFlipped = false; renderCard(); toast("Đã trộn thẻ"); });
+      document.getElementById("autoFlowBtn").addEventListener("click", toggleAutoFlow);
+      document.getElementById("enterFocusModeBtn").addEventListener("click", enterFs);
+      document.getElementById("exitFocusModeBtn").addEventListener("click", exitFs);
+      document.getElementById("fsPrevBtn").addEventListener("click", goPrev);
+      document.getElementById("fsNextBtn").addEventListener("click", goNext);
+      document.getElementById("fsFlipBtn").addEventListener("click", toggleFlip);
+      document.getElementById("fsMasteredBtn").addEventListener("click", toggleMastered);
+      document.getElementById("fsAutoFlowBtn").addEventListener("click", toggleAutoFlow);
+      document.querySelectorAll(".speed-btn").forEach((b) => b.addEventListener("click", () => { autoFlowSpeed = parseInt(b.dataset.speed, 10); toast("Tốc độ: " + (autoFlowSpeed / 1000) + "s"); }));
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && isFocusMode) exitFs();
+        else if (e.code === "Space") { e.preventDefault(); toggleFlip(); }
+        else if (e.code === "ArrowRight") goNext();
+        else if (e.code === "ArrowLeft") goPrev();
+        else if (e.key === "f" || e.key === "F") { isFocusMode ? exitFs() : enterFs(); }
+        else if (e.key === "m" || e.key === "M") toggleMastered();
+        else if (e.key === "a" || e.key === "A") toggleAutoFlow();
+      });
+      renderAll();
+    });
+  </script>
+  <script defer src="./ai-mini.js"></script>
+</body>
+</html>

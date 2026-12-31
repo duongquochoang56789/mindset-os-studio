@@ -3,7 +3,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { ALLOWED_MODEL, loadConfig } from "./lib/env.mjs";
-import { generateMindsetBlueprint, normalizeBlueprintObject } from "./lib/deepseek.mjs";
+import { askPageAssistant, generateMindsetBlueprint, normalizeBlueprintObject } from "./lib/deepseek.mjs";
 import { deleteBlueprint, listBlueprints, saveBlueprint } from "./lib/storage.mjs";
 
 const DEFAULT_ROOT_DIR = path.dirname(fileURLToPath(import.meta.url));
@@ -15,11 +15,35 @@ const MIME_TYPES = {
   ".js": "application/javascript; charset=utf-8",
   ".mjs": "application/javascript; charset=utf-8",
   ".json": "application/json; charset=utf-8",
+  ".webmanifest": "application/manifest+json; charset=utf-8",
   ".svg": "image/svg+xml",
   ".png": "image/png",
+  ".webp": "image/webp",
   ".ico": "image/x-icon",
+  ".woff2": "font/woff2",
   ".txt": "text/plain; charset=utf-8"
 };
+
+const ALLOWED_EXACT_ORIGINS = new Set([
+  "https://mindset.brand.io.vn",
+  "https://duongquochoang56789.github.io"
+]);
+
+function isAllowedCorsOrigin(origin) {
+  if (!origin || typeof origin !== "string") return false;
+  if (ALLOWED_EXACT_ORIGINS.has(origin)) return true;
+  return /^https?:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/i.test(origin);
+}
+
+function applyCorsHeaders(req, res) {
+  const origin = req.headers?.origin;
+  if (isAllowedCorsOrigin(origin)) {
+    res.setHeader("Access-Control-Allow-Origin", origin);
+    res.setHeader("Vary", "Origin");
+    res.setHeader("Access-Control-Allow-Methods", "GET, POST, DELETE, OPTIONS");
+    res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+  }
+}
 
 function sendJson(res, status, payload) {
   const body = JSON.stringify(payload);
@@ -115,6 +139,15 @@ export function createServer({ rootDir = DEFAULT_ROOT_DIR, config, fetchImpl = g
       const pathname = url.pathname;
       const method = (req.method || "GET").toUpperCase();
 
+      if (pathname.startsWith("/api/")) {
+        applyCorsHeaders(req, res);
+        if (method === "OPTIONS") {
+          res.writeHead(204);
+          res.end();
+          return;
+        }
+      }
+
       if (pathname === "/api/health" && method === "GET") {
         return sendJson(res, 200, {
           ok: true,
@@ -124,6 +157,40 @@ export function createServer({ rootDir = DEFAULT_ROOT_DIR, config, fetchImpl = g
           hasApiKey: Boolean(runtimeConfig.apiKey),
           configSource: runtimeConfig.configSource || "none"
         });
+      }
+
+      if (pathname === "/api/ask" && method === "POST") {
+        const body = await readJsonBody(req);
+        const question = String(body?.question || "").trim();
+        const pageContext = body?.pageContext && typeof body.pageContext === "object" ? body.pageContext : {};
+        const history = Array.isArray(body?.history) ? body.history : [];
+
+        if (!question || question.length > 1500) {
+          return sendJson(res, 400, {
+            ok: false,
+            error: "Câu hỏi phải từ 1 đến 1500 ký tự."
+          });
+        }
+
+        try {
+          const result = await askPageAssistant({
+            question,
+            pageContext,
+            history,
+            config: runtimeConfig,
+            fetchImpl
+          });
+          return sendJson(res, 200, {
+            ok: true,
+            answer: result.answer,
+            meta: result.meta
+          });
+        } catch (askErr) {
+          return sendJson(res, 502, {
+            ok: false,
+            error: askErr?.message || "Không thể gọi trợ lý AI Mini."
+          });
+        }
       }
 
       if (pathname === "/api/blueprints" && method === "GET") {

@@ -12,7 +12,9 @@ import {
   stripCodeFences,
   repairTruncatedJson,
   parseAndNormalizeBlueprint,
-  generateMindsetBlueprint
+  generateMindsetBlueprint,
+  askPageAssistant,
+  sanitizeContextText
 } from "../lib/deepseek.mjs";
 import { createServer } from "../server.mjs";
 
@@ -353,6 +355,202 @@ test("HTTP server serves static UI, enforces traversal block, and handles bluepr
 
     const delMissing = await fetch(`${base}/api/blueprints/khong-ton-tai`, { method: "DELETE" });
     assert.equal(delMissing.status, 404);
+  } finally {
+    await new Promise((resolve) => server.close(resolve));
+  }
+});
+
+test("askPageAssistant sends required headers, drops reasoning_content, sanitizes secrets, and falls back on error", async () => {
+  const calls = [];
+  const fetchMock = async (url, options) => {
+    calls.push({ url: String(url), options });
+    if (String(url).includes("/chat/completions")) {
+      return {
+        ok: true,
+        status: 200,
+        json: async () => ({
+          choices: [
+            {
+              message: {
+                reasoning_content: "Secret English reasoning that must never reach UI",
+                content: "Hành động 1: Đứng dậy trong 5 giây rồi bật đèn phòng."
+              }
+            }
+          ]
+        })
+      };
+    }
+    return {
+      ok: true,
+      status: 200,
+      json: async () => ({
+        candidates: [
+          {
+            content: {
+              parts: [
+                { thought: true, text: "English chain of thought" },
+                { text: "Fallback tiếng Việt sạch." }
+              ]
+            }
+          }
+        ]
+      })
+    };
+  };
+
+  const result = await askPageAssistant({
+    question: "Làm sao phá ma sát lúc 4h?",
+    pageContext: {
+      title: "Mindset OS Flashcards",
+      pageType: "Flashcards 3D",
+      activeSection: "Gym 4h Sáng · Thẻ 1 / 18",
+      text: "Ma sát chuông báo thức Bearer super_secret_token_123456789"
+    },
+    history: [{ role: "assistant", content: "Trước đó nói gì" }],
+    config: {
+      apiKey: "test_key_ask",
+      apiBase: "https://opencode.example/v1",
+      model: ALLOWED_MODEL,
+      session: "ses_ask_test",
+      byomUrl: "http://127.0.0.1:24180"
+    },
+    fetchImpl: fetchMock
+  });
+
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0].options.headers["User-Agent"], BROWSER_USER_AGENT);
+  assert.equal(calls[0].options.headers["x-opencode-session"], "ses_ask_test");
+  const sentBody = JSON.parse(calls[0].options.body);
+  assert.equal(sentBody.model, ALLOWED_MODEL);
+  assert.ok(sentBody.max_tokens >= 2400);
+  assert.equal(sentBody.messages[1].content.includes("super_secret_token"), false);
+  assert.equal(result.answer, "Hành động 1: Đứng dậy trong 5 giây rồi bật đèn phòng.");
+  assert.equal(result.answer.includes("Secret English reasoning"), false);
+  assert.equal(result.meta.provider, "opencode-go");
+
+  assert.equal(sanitizeContextText("sk-abcdefghijklmnop1234567890"), "[REDACTED_KEY]");
+
+  // Test fallback to agy-byom when OpenCode returns 403
+  const fallbackResult = await askPageAssistant({
+    question: "Test fallback",
+    pageContext: { title: "Test", text: "nội dung" },
+    config: {
+      apiKey: "test_key_ask",
+      apiBase: "https://opencode.example/v1",
+      model: ALLOWED_MODEL,
+      session: "ses_ask_test",
+      byomUrl: "http://127.0.0.1:24180"
+    },
+    fetchImpl: async (url) => {
+      if (String(url).includes("/chat/completions")) {
+        return { ok: false, status: 403, text: async () => "error code: 1010" };
+      }
+      return {
+        ok: true,
+        status: 200,
+        json: async () => ({
+          candidates: [{ content: { parts: [{ thought: true, text: "drop" }, { text: "Fallback tiếng Việt sạch." }] } }]
+        })
+      };
+    }
+  });
+  assert.equal(fallbackResult.meta.provider, "agy-byom-fallback");
+  assert.equal(fallbackResult.answer, "Fallback tiếng Việt sạch.");
+
+  // Block forbidden model
+  await assert.rejects(
+    () =>
+      askPageAssistant({
+        question: "X",
+        config: { apiKey: "k", model: "deepseek-v4-pro" },
+        fetchImpl: fetchMock
+      }),
+    /bị cấm sử dụng/
+  );
+});
+
+test("HTTP server exposes /api/ask with strict CORS allowlist and serves new suite static routes", async () => {
+  const tmpRoot = await fs.mkdtemp(path.join(os.tmpdir(), "mos-ask-"));
+  await fs.mkdir(path.join(tmpRoot, "public", "data"), { recursive: true });
+  for (const file of ["index.html", "mindset-os.html", "mindset-flashcards.html", "studio.html", "ai-mini.js", "manifest.json"]) {
+    await fs.writeFile(path.join(tmpRoot, "public", file), `content:${file}`, "utf8");
+  }
+  await fs.writeFile(path.join(tmpRoot, "public", "data", "flashcards-deck.json"), "[]", "utf8");
+  await fs.mkdir(path.join(tmpRoot, "data", "blueprints"), { recursive: true });
+
+  const server = createServer({
+    rootDir: tmpRoot,
+    config: {
+      apiKey: "mock_ask_key",
+      apiBase: "https://opencode.test/v1",
+      model: ALLOWED_MODEL,
+      session: "ses_ask_http",
+      byomUrl: "http://127.0.0.1:24180",
+      configSource: "test"
+    },
+    fetchImpl: async () => ({
+      ok: true,
+      status: 200,
+      json: async () => ({
+        choices: [{ message: { reasoning_content: "drop", content: "Trả lời ngắn theo ngữ cảnh trang." } }]
+      })
+    })
+  });
+
+  await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+  const { port } = server.address();
+  const base = `http://127.0.0.1:${port}`;
+
+  try {
+    // Static imports of zip package files & widget
+    for (const p of ["/index.html", "/mindset-os.html", "/mindset-flashcards.html", "/studio.html", "/ai-mini.js", "/manifest.json", "/data/flashcards-deck.json"]) {
+      const r = await fetch(`${base}${p}`);
+      assert.equal(r.status, 200, `Expected 200 for ${p}`);
+    }
+
+    // CORS preflight allowed origin
+    const preflightOk = await fetch(`${base}/api/ask`, {
+      method: "OPTIONS",
+      headers: { Origin: "https://mindset.brand.io.vn" }
+    });
+    assert.equal(preflightOk.status, 204);
+    assert.equal(preflightOk.headers.get("access-control-allow-origin"), "https://mindset.brand.io.vn");
+
+    // CORS preflight disallowed origin does NOT receive ACAO
+    const preflightBad = await fetch(`${base}/api/ask`, {
+      method: "OPTIONS",
+      headers: { Origin: "https://evil.example.com" }
+    });
+    assert.equal(preflightBad.status, 204);
+    assert.equal(preflightBad.headers.get("access-control-allow-origin"), null);
+
+    // POST /api/ask success
+    const askRes = await fetch(`${base}/api/ask`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Origin: "https://mindset.brand.io.vn"
+      },
+      body: JSON.stringify({
+        question: "Tóm tắt thẻ này",
+        pageContext: { title: "Flashcards", activeSection: "Thẻ 1", text: "Nội dung thẻ" }
+      })
+    });
+    assert.equal(askRes.status, 200);
+    assert.equal(askRes.headers.get("access-control-allow-origin"), "https://mindset.brand.io.vn");
+    const askJson = await askRes.json();
+    assert.equal(askJson.ok, true);
+    assert.equal(askJson.answer, "Trả lời ngắn theo ngữ cảnh trang.");
+    assert.equal(askJson.meta.model, ALLOWED_MODEL);
+    assert.equal(JSON.stringify(askJson).includes("mock_ask_key"), false);
+
+    // Empty question rejected with 400
+    const emptyAsk = await fetch(`${base}/api/ask`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ question: "   " })
+    });
+    assert.equal(emptyAsk.status, 400);
   } finally {
     await new Promise((resolve) => server.close(resolve));
   }

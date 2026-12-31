@@ -1,0 +1,19 @@
+{
+  "name": "Mindset OS Suite",
+  "short_name": "Mindset OS",
+  "description": "Hệ điều hành Tư duy & Hành động: Mindset OS 5 Phân Hệ, Flashcards 3D Toàn Màn Hình và Trợ lý AI Mini.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F5F5F7",
+  "theme_color": "#007AFF",
+  "lang": "vi",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
