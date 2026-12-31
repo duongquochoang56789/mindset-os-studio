@@ -10,6 +10,8 @@
   }
 
   const PROXY_KEY = "mindset_ai_proxy_url";
+  const PIN_KEY = "mindset_ai_gateway_pin";
+  const DEFAULT_WORKER_URL = "https://brand-ai-gateway.brand-io-vn.workers.dev";
   const PAGE_META = detectPageMeta();
 
   function detectPageMeta() {
@@ -24,6 +26,14 @@
     try {
       const v = localStorage.getItem(PROXY_KEY);
       return v ? v.replace(/\/+$/, "") : "";
+    } catch {
+      return "";
+    }
+  }
+
+  function getSavedGatewayPin() {
+    try {
+      return localStorage.getItem(PIN_KEY) || "";
     } catch {
       return "";
     }
@@ -47,12 +57,11 @@
       } catch {}
     }
 
-    // Probe local Mindset OS server running on Mac (CORS-enabled) or custom proxy URL
-    const candidates = [];
     const saved = getSavedProxyUrl();
+    const candidates = [];
     if (saved) candidates.push(saved);
-    if (location.protocol === "https:") {
-      candidates.push("http://127.0.0.1:3456"); // browsers allow localhost fetch from HTTPS? Note mixed content may block; handled gracefully
+    if (!candidates.includes(DEFAULT_WORKER_URL)) {
+      candidates.push(DEFAULT_WORKER_URL);
     }
 
     for (const base of candidates) {
@@ -68,7 +77,7 @@
       } catch {}
     }
 
-    resolvedApiBase = saved || "__offline__";
+    resolvedApiBase = saved || DEFAULT_WORKER_URL;
     return resolvedApiBase;
   }
 
@@ -149,10 +158,15 @@
           '</div>' +
         '</div>' +
         '<div class="aim-settings" id="aimSettings">' +
-          '<div>Proxy URL (Cloudflare Worker hoặc server local có `/api/ask`):</div>' +
+          '<div>Cloudflare Worker URL (mặc định dùng chung cho *.brand.io.vn):</div>' +
           '<div class="aim-settings-row">' +
-            '<input id="aimProxyInput" type="url" placeholder="https://mindset-os-proxy.xxx.workers.dev" />' +
+            '<input id="aimProxyInput" type="url" placeholder="https://brand-ai-gateway.brand-io-vn.workers.dev" />' +
             '<button id="aimProxySave" type="button">Lưu</button>' +
+          '</div>' +
+          '<div style="margin-top:6px;">Mã PIN Gateway (nếu có bật biến GATEWAY_PIN):</div>' +
+          '<div class="aim-settings-row">' +
+            '<input id="aimPinInput" type="password" placeholder="Để trống nếu không dùng PIN" />' +
+            '<button id="aimPinSave" type="button">Lưu PIN</button>' +
           '</div>' +
         '</div>' +
         '<div class="aim-context-pill" id="aimContextPill">Ngữ cảnh: <strong>Đang đọc trang...</strong></div>' +
@@ -180,6 +194,8 @@
     const settingsBox = root.querySelector("#aimSettings");
     const proxyInput = root.querySelector("#aimProxyInput");
     const proxySave = root.querySelector("#aimProxySave");
+    const pinInput = root.querySelector("#aimPinInput");
+    const pinSave = root.querySelector("#aimPinSave");
     const contextPill = root.querySelector("#aimContextPill");
     const messagesEl = root.querySelector("#aimMessages");
     const chipsEl = root.querySelector("#aimChips");
@@ -238,8 +254,13 @@
         const r = await fetch(base + "/api/health", { cache: "no-store" });
         if (r.ok) {
           const j = await r.json();
+          if (j.provider === "cloudflare-worker" && j.hasApiKey === false) {
+            dot.classList.add("offline");
+            statusLabel.textContent = "Worker đã bật · cần nạp OPENCODE_API_KEY";
+            return;
+          }
           dot.classList.remove("offline");
-          statusLabel.textContent = (j.provider === "cloudflare-worker" ? "Worker Proxy" : "OpenCode Go") + " · " + (j.model || "deepseek-v4.1-flash");
+          statusLabel.textContent = (j.provider === "cloudflare-worker" ? "Cloudflare Worker" : "OpenCode Go") + " · " + (j.model || "deepseek-v4.1-flash") + (j.pinRequired ? " · PIN" : "");
           return;
         }
       } catch {}
@@ -262,6 +283,7 @@
     settingsBtn.addEventListener("click", () => {
       settingsBox.classList.toggle("open");
       proxyInput.value = getSavedProxyUrl();
+      pinInput.value = getSavedGatewayPin();
     });
     proxySave.addEventListener("click", async () => {
       const val = proxyInput.value.trim().replace(/\/+$/, "");
@@ -273,6 +295,15 @@
       resolvedApiBase = null;
       await checkHealth();
       appendMeta("Đã cập nhật Proxy URL.");
+    });
+    pinSave.addEventListener("click", async () => {
+      const pin = pinInput.value.trim();
+      try {
+        if (pin) localStorage.setItem(PIN_KEY, pin);
+        else localStorage.removeItem(PIN_KEY);
+      } catch {}
+      settingsBox.classList.remove("open");
+      appendMeta(pin ? "Đã lưu mã PIN Gateway." : "Đã xóa mã PIN Gateway.");
     });
 
     document.addEventListener("keydown", (e) => {
@@ -299,10 +330,14 @@
         }
         const ctx = extractPageContext();
         refreshContextLabel();
+        const headers = { "Content-Type": "application/json" };
+        const pin = getSavedGatewayPin();
+        if (pin) headers["X-Gateway-Pin"] = pin;
         const resp = await fetch(base + "/api/ask", {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers,
           body: JSON.stringify({
+            appId: PAGE_META.file,
             question,
             pageContext: ctx,
             history: history.slice(-6)

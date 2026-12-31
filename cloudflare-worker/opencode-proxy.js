@@ -1,12 +1,14 @@
 /**
- * Cloudflare Worker Proxy for Mindset OS Suite — Contextual AI Mini Assistant
+ * Shared Brand AI Gateway — Cloudflare Worker Proxy
+ * Powers Contextual AI Mini across ALL *.brand.io.vn apps (mindset, anatomy, breathe, skyair, ...).
  *
  * Security invariants:
  * - API key is read ONLY from Worker Secrets (env.OPENCODE_API_KEY). Never hardcode keys.
  * - Only model "deepseek-v4.1-flash" is permitted; forbidden fast/pro models are rejected.
  * - Sends browser User-Agent (required by OpenCode Go / Cloudflare) and x-opencode-session.
  * - Reads ONLY choices[0].message.content and drops reasoning_content.
- * - Strict CORS allowlist for https://mindset.brand.io.vn (+ localhost/127.0.0.1).
+ * - Strict CORS allowlist: *.brand.io.vn, duongquochoang56789.github.io, localhost / 127.0.0.1.
+ * - Lightweight per-IP rate limit (25 req / 60s) + optional PIN gate (env.GATEWAY_PIN / X-Gateway-Pin).
  */
 
 const ALLOWED_MODEL = "deepseek-v4.1-flash";
@@ -19,14 +21,34 @@ const BLOCKED_MODELS = new Set([
 const BROWSER_USER_AGENT =
   "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
 
-const ALLOWED_EXACT_ORIGINS = new Set([
-  "https://mindset.brand.io.vn",
-  "https://duongquochoang56789.github.io"
-]);
+const RATE_LIMIT_MAX = 25;
+const RATE_LIMIT_WINDOW_MS = 60_000;
+const ipWindowMap = new Map();
+
+function checkRateLimit(ip) {
+  const key = ip || "unknown";
+  const now = Date.now();
+  const hits = (ipWindowMap.get(key) || []).filter((t) => now - t < RATE_LIMIT_WINDOW_MS);
+  if (hits.length >= RATE_LIMIT_MAX) {
+    ipWindowMap.set(key, hits);
+    return false;
+  }
+  hits.push(now);
+  ipWindowMap.set(key, hits);
+  if (ipWindowMap.size > 5000) {
+    for (const [k, arr] of ipWindowMap.entries()) {
+      if (!arr.length || now - arr[arr.length - 1] > RATE_LIMIT_WINDOW_MS) {
+        ipWindowMap.delete(k);
+      }
+    }
+  }
+  return true;
+}
 
 function isAllowedOrigin(origin) {
   if (!origin || typeof origin !== "string") return false;
-  if (ALLOWED_EXACT_ORIGINS.has(origin)) return true;
+  if (/^https:\/\/([a-z0-9-]+\.)?brand\.io\.vn$/i.test(origin)) return true;
+  if (origin === "https://duongquochoang56789.github.io") return true;
   return /^https?:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/i.test(origin);
 }
 
@@ -34,7 +56,7 @@ function corsHeaders(req) {
   const origin = req.headers.get("Origin") || "";
   const headers = {
     "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
-    "Access-Control-Allow-Headers": "Content-Type",
+    "Access-Control-Allow-Headers": "Content-Type, X-Gateway-Pin",
     "Access-Control-Max-Age": "86400"
   };
   if (isAllowedOrigin(origin)) {
@@ -49,7 +71,7 @@ function sanitizeText(raw, maxLen = 4500) {
   text = text.replace(/\bBearer\s+[A-Za-z0-9._~+/=-]{8,}/gi, "[REDACTED_TOKEN]");
   text = text.replace(/\bsk-[A-Za-z0-9_-]{12,}/g, "[REDACTED_KEY]");
   text = text.replace(/\bgh[po]_[A-Za-z0-9_]{12,}/g, "[REDACTED_TOKEN]");
-  text = text.replace(/\s+/g, " ").trim();
+  text = text.split(/\s+/).join(" ").trim();
   return text.length > maxLen ? text.slice(0, maxLen).trim() : text;
 }
 
@@ -77,10 +99,11 @@ export default {
       return jsonResponse(
         {
           ok: true,
-          app: "mindset-os-proxy",
+          app: "brand-ai-gateway",
           provider: "cloudflare-worker",
           model: ALLOWED_MODEL,
-          hasApiKey: Boolean(env.OPENCODE_API_KEY)
+          hasApiKey: Boolean(env.OPENCODE_API_KEY),
+          pinRequired: Boolean(env.GATEWAY_PIN)
         },
         200,
         request
@@ -88,13 +111,36 @@ export default {
     }
 
     if (url.pathname === "/api/ask" && request.method === "POST") {
-      // Strict origin check when browser Origin header is present
       if (origin && !isAllowedOrigin(origin)) {
         return jsonResponse({ ok: false, error: "Origin không được phép." }, 403, request);
       }
 
+      const clientIp = request.headers.get("CF-Connecting-IP") || "unknown";
+      if (!checkRateLimit(clientIp)) {
+        return jsonResponse(
+          { ok: false, error: "Quá nhiều yêu cầu (tối đa 25/phút). Vui lòng thử lại sau ít phút." },
+          429,
+          request
+        );
+      }
+
+      if (env.GATEWAY_PIN) {
+        const providedPin = request.headers.get("X-Gateway-Pin") || "";
+        if (providedPin !== String(env.GATEWAY_PIN)) {
+          return jsonResponse(
+            { ok: false, error: "Cần mã PIN hợp lệ (mở cài đặt AI Mini để nhập X-Gateway-Pin)." },
+            401,
+            request
+          );
+        }
+      }
+
       if (!env.OPENCODE_API_KEY) {
-        return jsonResponse({ ok: false, error: "Máy chủ proxy chưa cấu hình OPENCODE_API_KEY." }, 500, request);
+        return jsonResponse(
+          { ok: false, error: "Worker chưa được nạp secret OPENCODE_API_KEY trong Cloudflare Dashboard." },
+          503,
+          request
+        );
       }
 
       let body;
@@ -115,6 +161,7 @@ export default {
       }
 
       const ctx = body?.pageContext && typeof body.pageContext === "object" ? body.pageContext : {};
+      const appId = sanitizeText(body?.appId || ctx.pageType || "Mindset OS", 60);
       const title = sanitizeText(ctx.title || "Mindset OS Suite", 200);
       const pageType = sanitizeText(ctx.pageType || "Mindset OS", 100);
       const activeSection = sanitizeText(ctx.activeSection || "", 200);
@@ -124,7 +171,7 @@ export default {
         {
           role: "system",
           content:
-            "Bạn là Trợ lý AI siêu mini (Mindset OS Assistant) chạy trên OpenCode Go · DeepSeek v4.1 Flash. Trả lời ngắn gọn, sắc bén, thực chiến bằng tiếng Việt, bám sát Ngữ cảnh trang hiện tại bên dưới. Không lan man, không lặp lại nguyên văn toàn bộ ngữ cảnh."
+            "Bạn là Trợ lý AI siêu mini chạy trên Brand AI Gateway (OpenCode Go · DeepSeek v4.1 Flash). Trả lời ngắn gọn, sắc bén, thực chiến bằng tiếng Việt, bám sát Ngữ cảnh trang hiện tại bên dưới. Không lan man, không lặp lại nguyên văn toàn bộ ngữ cảnh."
         }
       ];
 
@@ -137,6 +184,7 @@ export default {
       }
 
       const contextBlock = [
+        `[ỨNG DỤNG: ${appId}]`,
         "[NGỮ CẢNH TRANG HIỆN TẠI]",
         `Tiêu đề trang: ${title}`,
         `Loại trang: ${pageType}`,
@@ -181,7 +229,6 @@ export default {
         }
 
         const data = await upstream.json();
-        // Only read choices[0].message.content, ignore reasoning_content
         const answer = String(data?.choices?.[0]?.message?.content || "").trim();
         if (!answer) {
           return jsonResponse({ ok: false, error: "Phản hồi AI rỗng." }, 502, request);

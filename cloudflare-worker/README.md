@@ -1,26 +1,36 @@
-# Cloudflare Worker Proxy — Mindset OS AI Mini
+# Brand AI Gateway — Cloudflare Worker Proxy (`brand-ai-gateway`)
 
-Proxy serverless miễn phí (~65KB/tuần, đủ cho hàng nghìn câu hỏi/tháng) giúp Trợ lý AI Mini hoạt động online tại `https://mindset.brand.io.vn/` (kể cả trên iPhone) mà **không bao giờ nhúng API key vào frontend hay Git**.
+Worker dùng chung cung cấp Trợ lý AI Mini theo ngữ cảnh cho **toàn bộ hệ sinh thái `*.brand.io.vn`** (`mindset`, `anatomy`, `breathe`, `skyair`...) và chạy HTTPS 24/7 trên cả desktop lẫn iPhone mà không cần bật máy Mac.
 
-## Triển khai 1 lần (2 phút)
+- **URL đang hoạt động:** `https://brand-ai-gateway.brand-io-vn.workers.dev`
+- **File nguồn:** `cloudflare-worker/opencode-proxy.js`
+- **Endpoints:** `GET /api/health`, `POST /api/ask`, `OPTIONS /api/ask`
+- **CORS allowlist:** `https://brand.io.vn`, `https://*.brand.io.vn`, `https://duongquochoang56789.github.io`, `http(s)://127.0.0.1(:port)`, `http(s)://localhost(:port)`
+- **Rate limit:** 25 câu hỏi / phút / IP
+- **Bộ khóa model:** chỉ cho phép duy nhất `deepseek-v4.1-flash`; chặn cứng `deepseek-v4.1-flash-fast` và `deepseek-v4-pro`.
+
+## Nạp Secret `OPENCODE_API_KEY` (1 lệnh — không in ra màn hình)
+
+Mở trực tiếp Cloudflare Dashboard:
+`https://dash.cloudflare.com/9fc98e6a353eae25213aa40e05d00817/workers/services/view/brand-ai-gateway/production/settings`
+
+Hoặc chạy 1 lệnh trong Terminal để tự đẩy secret từ `~/.config/opencode-deepseek.env` vào Cloudflare (ẩn hoàn toàn khỏi log):
 
 ```bash
-cd /Users/utronarcmake/Desktop/AAA/cloudflare-worker
-npx wrangler login
-npx wrangler deploy opencode-proxy.js --name mindset-os-proxy
-npx wrangler secret put OPENCODE_API_KEY
+(
+  set -a; source ~/.config/opencode-deepseek.env; set +a
+  printf "%s" "$OPENCODE_API_KEY" | npx wrangler secret put OPENCODE_API_KEY --name brand-ai-gateway
+)
 ```
 
-Khi lệnh cuối hỏi giá trị secret, dán giá trị `OPENCODE_API_KEY` từ `~/.config/opencode-deepseek.env` (không bao giờ paste vào chat hay commit).
+Tùy chọn khóa bảo vệ bằng PIN (nếu muốn chặn người lạ gọi API):
+```bash
+printf "PIN-CUA-ANH" | npx wrangler secret put GATEWAY_PIN --name brand-ai-gateway
+```
+Sau đó mở web bất kỳ (`https://mindset.brand.io.vn/`) → nút **AI Mini** → biểu tượng bánh răng (⚙) → nhập đúng PIN đó vào ô **Mã PIN Gateway**.
 
-Tùy chọn thêm 2 biến môi trường (mặc định đã đúng):
-- `OPENCODE_API_BASE=https://opencode.ai/inference/go/openai/v1`
-- `OPENCODE_SESSION=ses_antigravity_byom_01`
-
-Sau khi deploy, Worker cấp URL dạng `https://mindset-os-proxy.<subdomain>.workers.dev`.
-Mở `https://mindset.brand.io.vn/` → bấm nút **AI Mini** → biểu tượng cài đặt (⚙) → dán URL proxy đó và bấm Lưu.
-
-## Bảo mật đã khóa cứng
-- Chỉ chấp nhận model `deepseek-v4.1-flash`; từ chối `deepseek-v4.1-flash-fast` và `deepseek-v4-pro`.
-- CORS whitelist chỉ cho phép `https://mindset.brand.io.vn`, `https://duongquochoang56789.github.io` và `localhost`/`127.0.0.1`.
-- Bắt buộc `User-Agent` trình duyệt (tránh Cloudflare 403/1010) và lọc bỏ hoàn toàn `reasoning_content`.
+## Kiểm tra nhanh online
+```bash
+curl -sS -H "Origin: https://mindset.brand.io.vn" \
+  https://brand-ai-gateway.brand-io-vn.workers.dev/api/health
+```
