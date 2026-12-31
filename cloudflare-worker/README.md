@@ -4,7 +4,11 @@ Worker dùng chung cung cấp Trợ lý AI Mini theo ngữ cảnh cho **toàn b�
 
 - **URL đang hoạt động:** `https://brand-ai-gateway.brand-io-vn.workers.dev`
 - **File nguồn:** `cloudflare-worker/opencode-proxy.js`
-- **Endpoints:** `GET /api/health`, `POST /api/ask`, `OPTIONS /api/ask`
+- **Endpoints:**
+  - `GET /widget/ai-mini.js` — Widget nhúng 1 dòng cho mọi web `*.brand.io.vn` (tự nhận diện ngữ cảnh `mindset`, `breathe`, `skyair`, `anatomy`...)
+  - `GET /api/health` — Trạng thái Worker & model
+  - `POST /api/ask` — Hỏi đáp theo ngữ cảnh trang
+  - `OPTIONS /api/ask` — CORS preflight
 - **CORS allowlist:** `https://brand.io.vn`, `https://*.brand.io.vn`, `https://duongquochoang56789.github.io`, `http(s)://127.0.0.1(:port)`, `http(s)://localhost(:port)`
 - **Rate limit:** 25 câu hỏi / phút / IP
 - **Bộ khóa model:** chỉ cho phép duy nhất `deepseek-v4.1-flash`; chặn cứng `deepseek-v4.1-flash-fast` và `deepseek-v4-pro`.
