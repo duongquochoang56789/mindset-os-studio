@@ -86,6 +86,268 @@ function jsonResponse(data, status, req) {
   });
 }
 
+function asStr(val, fallback = "") {
+  if (val === null || val === undefined) return fallback;
+  return String(val).trim() || fallback;
+}
+
+function stripCodeFences(raw) {
+  let text = String(raw || "").trim();
+  const fenceMatch = text.match(/```(?:json)?\s*([\s\S]*?)```/i);
+  if (fenceMatch && fenceMatch[1]) {
+    text = fenceMatch[1].trim();
+  } else {
+    text = text.replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/i, "").trim();
+  }
+  return text;
+}
+
+function extractJsonText(raw) {
+  const cleaned = stripCodeFences(raw);
+  const firstBrace = cleaned.indexOf("{");
+  const lastBrace = cleaned.lastIndexOf("}");
+  if (firstBrace >= 0 && lastBrace > firstBrace) {
+    return cleaned.slice(firstBrace, lastBrace + 1).trim();
+  }
+  return cleaned;
+}
+
+function repairTruncatedJson(raw) {
+  let text = extractJsonText(raw);
+  const firstBrace = text.indexOf("{");
+  if (firstBrace < 0) return text;
+  text = text.slice(firstBrace);
+
+  let inString = false;
+  let escaped = false;
+  const stack = [];
+
+  for (let i = 0; i < text.length; i += 1) {
+    const ch = text[i];
+    if (inString) {
+      if (escaped) {
+        escaped = false;
+      } else if (ch === "\\") {
+        escaped = true;
+      } else if (ch === '"') {
+        inString = false;
+      }
+      continue;
+    }
+
+    if (ch === '"') {
+      inString = true;
+    } else if (ch === "{") {
+      stack.push("}");
+    } else if (ch === "[") {
+      stack.push("]");
+    } else if (ch === "}" || ch === "]") {
+      if (stack.length > 0 && stack[stack.length - 1] === ch) {
+        stack.pop();
+      }
+    }
+  }
+
+  if (inString) {
+    if (escaped) text = text.slice(0, -1);
+    text += '"';
+  }
+
+  let changed = true;
+  while (changed) {
+    changed = false;
+    text = text.replace(/[,\s]+$/, "");
+    if (text.endsWith(":")) {
+      text = text.replace(/(?:,\s*)?(?:"(?:\\.|[^"\\])*"|[A-Za-z0-9_$-]+)\s*:\s*$/, "");
+      changed = true;
+      continue;
+    }
+    const top = stack[stack.length - 1];
+    if (top === "}") {
+      const lastOpen = Math.max(text.lastIndexOf("{"), text.lastIndexOf(","));
+      const tail = text.slice(lastOpen + 1).trim();
+      if (tail && !tail.includes(":") && !tail.endsWith("}")) {
+        text = text.slice(0, lastOpen).replace(/,\s*$/, "");
+        changed = true;
+      }
+    }
+  }
+
+  while (stack.length > 0) {
+    const closer = stack.pop();
+    text = text.replace(/,\s*$/, "");
+    text += closer;
+  }
+
+  return text;
+}
+
+function slugify(text) {
+  const ascii = String(text || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/đ/g, "d")
+    .replace(/Đ/g, "D")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .replace(/-{2,}/g, "-");
+
+  return ascii.slice(0, 60).replace(/-+$/g, "") || `os-${Date.now()}`;
+}
+
+function normalizeBlueprintObject(obj, fallbackTopic = "") {
+  if (!obj || typeof obj !== "object" || Array.isArray(obj)) {
+    throw new Error("Dữ liệu không phải JSON object hợp lệ.");
+  }
+
+  const title = asStr(obj.title, asStr(fallbackTopic, "Mindset OS tùy chỉnh"));
+  const identity = asStr(obj.identity);
+  if (!identity) throw new Error("Thiếu trường 'identity' trong bộ Mindset OS.");
+  if (!Array.isArray(obj.reframes) || obj.reframes.length === 0) {
+    throw new Error("Thiếu mảng 'reframes' hợp lệ.");
+  }
+  if (!Array.isArray(obj.principles) || obj.principles.length === 0) {
+    throw new Error("Thiếu mảng 'principles' hợp lệ.");
+  }
+  if (!Array.isArray(obj.stages) || obj.stages.length < 2) {
+    throw new Error("Cần ít nhất 2 chặng trong mảng 'stages'.");
+  }
+
+  const reframes = obj.reframes
+    .filter((r) => r && typeof r === "object" && asStr(r.defaultView) && asStr(r.masterView))
+    .map((r) => {
+      const item = {
+        defaultView: asStr(r.defaultView),
+        masterView: asStr(r.masterView)
+      };
+      const term = asStr(r.term);
+      const termExplain = asStr(r.termExplain);
+      if (term) item.term = term;
+      if (termExplain) item.termExplain = termExplain;
+      return item;
+    });
+
+  const principles = obj.principles
+    .filter((p) => p && typeof p === "object" && asStr(p.title) && asStr(p.desc))
+    .map((p) => ({
+      title: asStr(p.title),
+      desc: asStr(p.desc)
+    }));
+
+  const stages = obj.stages
+    .filter((s) => s && typeof s === "object")
+    .map((s, idx) => {
+      const stage = {
+        step: /^\d+$/.test(asStr(s.step)) ? String(s.step).padStart(2, "0") : String(idx + 1).padStart(2, "0"),
+        time: asStr(s.time, `Chặng ${idx + 1}`),
+        name: asStr(s.name, `Chặng ${idx + 1}`),
+        summary: asStr(s.summary),
+        monologue: asStr(s.monologue),
+        trap: asStr(s.trap),
+        mentalSwitch: asStr(s.mentalSwitch),
+        envLever: asStr(s.envLever)
+      };
+      const trapTerm = asStr(s.trapTerm);
+      const trapExplain = asStr(s.trapExplain);
+      if (trapTerm) stage.trapTerm = trapTerm;
+      if (trapExplain) stage.trapExplain = trapExplain;
+      return stage;
+    });
+
+  if (reframes.length === 0 || principles.length === 0 || stages.length < 2) {
+    throw new Error("Dữ liệu nội dung các lớp không đủ cấu trúc tối thiểu.");
+  }
+
+  const monologues = Array.isArray(obj.monologues)
+    ? obj.monologues
+        .filter((m) => m && typeof m === "object")
+        .map((m) => ({
+          trigger: asStr(m.trigger),
+          fail: asStr(m.fail),
+          master: asStr(m.master),
+          action: asStr(m.action)
+        }))
+        .filter((m) => m.trigger || m.master)
+    : [];
+
+  const simulator = Array.isArray(obj.simulator)
+    ? obj.simulator
+        .filter((sim) => sim && typeof sim === "object" && Array.isArray(sim.options))
+        .map((sim) => ({
+          scenario: asStr(sim.scenario),
+          options: sim.options
+            .filter((opt) => opt && typeof opt === "object" && asStr(opt.text))
+            .map((opt) => ({
+              text: asStr(opt.text),
+              isOptimal: Boolean(opt.isOptimal),
+              explanation: asStr(opt.explanation)
+            }))
+        }))
+        .filter((sim) => sim.scenario && sim.options.length >= 2)
+    : [];
+
+  const protocol = Array.isArray(obj.protocol)
+    ? obj.protocol
+        .filter((d) => d && typeof d === "object")
+        .map((d, idx) => ({
+          day: asStr(d.day, `Ngày ${idx + 1}`),
+          title: asStr(d.title, `Bước ${idx + 1}`),
+          task: asStr(d.task)
+        }))
+        .filter((d) => d.title || d.task)
+    : [];
+
+  const id = slugify(asStr(obj.id, title || fallbackTopic));
+
+  return {
+    id,
+    title,
+    badge: asStr(obj.badge, "Mindset OS tùy chỉnh"),
+    identity,
+    reframes,
+    principles,
+    stages,
+    monologues,
+    simulator,
+    protocol
+  };
+}
+
+function parseAndNormalizeBlueprint(rawText, fallbackTopic = "") {
+  const extracted = extractJsonText(rawText);
+  let parsed;
+  try {
+    parsed = JSON.parse(extracted);
+  } catch {
+    const repaired = repairTruncatedJson(extracted);
+    parsed = JSON.parse(repaired);
+  }
+  return normalizeBlueprintObject(parsed, fallbackTopic);
+}
+
+function buildMindsetBlueprintMessages(topic, context = "") {
+  const cleanTopic = asStr(topic);
+  const cleanContext = asStr(context);
+  const systemLines = [
+    "Bạn là chuyên gia tâm lý hành vi. Hãy trả về DUY NHẤT 1 JSON object bằng tiếng Việt (không markdown, không lời dẫn ngoài, không suy luận dài dòng).",
+    "Schema bắt buộc (đúng 5 lớp):",
+    "{ id, title, badge, identity, reframes[4]{defaultView,masterView,term?,termExplain?}, principles[4]{title,desc}, stages[4]{step,time,name,summary,monologue,trap,trapTerm?,trapExplain?,mentalSwitch,envLever}, monologues[5]{trigger,fail,master,action}, simulator[4]{scenario,options[2-3]{text,isOptimal,explanation}}, protocol[7]{day,title,task} }",
+    "Quy tắc: stages theo đúng thứ tự step '01'..'04' (01 Thiết lập từ trước, 02 Điểm bùng phát ma sát, 03 Tự điều hướng trong lúc làm, 04 Neo bản sắc sau hành động). Nội dung sắc bén, thực tế, không khẩu hiệu sáo rỗng."
+  ];
+
+  const userLines = [`Mục tiêu / hình mẫu cần bóc tách: "${cleanTopic}"`];
+  if (cleanContext) {
+    userLines.push(`Bối cảnh cá nhân cần cá nhân hóa: "${cleanContext}"`);
+  }
+  userLines.push("Xuất JSON Mindset OS ngay.");
+
+  return [
+    { role: "system", content: systemLines.join("\n") },
+    { role: "user", content: userLines.join("\n") }
+  ];
+}
+
 function buildWidgetScript() {
   const lines = [
     "(function(){",
@@ -284,7 +546,8 @@ export default {
           provider: "cloudflare-worker",
           model: ALLOWED_MODEL,
           hasApiKey: Boolean(env.OPENCODE_API_KEY),
-          pinRequired: Boolean(env.GATEWAY_PIN)
+          pinRequired: Boolean(env.GATEWAY_PIN),
+          capabilities: ["ask", "generate"]
         },
         200,
         request
@@ -420,6 +683,123 @@ export default {
             ok: true,
             answer,
             meta: { provider: "cloudflare-worker-opencode", model: ALLOWED_MODEL }
+          },
+          200,
+          request
+        );
+      } catch (err) {
+        return jsonResponse({ ok: false, error: String(err?.message || err) }, 502, request);
+      }
+    }
+
+    if (url.pathname === "/api/generate" && request.method === "POST") {
+      if (origin && !isAllowedOrigin(origin)) {
+        return jsonResponse({ ok: false, error: "Origin không được phép." }, 403, request);
+      }
+
+      const generateIp = request.headers.get("CF-Connecting-IP") || "unknown";
+      if (!checkRateLimit(generateIp)) {
+        return jsonResponse(
+          { ok: false, error: "Quá nhiều yêu cầu (tối đa 25/phút). Vui lòng thử lại sau ít phút." },
+          429,
+          request
+        );
+      }
+
+      if (env.GATEWAY_PIN) {
+        const providedPin = request.headers.get("X-Gateway-Pin") || "";
+        if (providedPin !== String(env.GATEWAY_PIN)) {
+          return jsonResponse(
+            { ok: false, error: "Cần mã PIN hợp lệ (mở cài đặt AI Mini để nhập X-Gateway-Pin)." },
+            401,
+            request
+          );
+        }
+      }
+
+      if (!env.OPENCODE_API_KEY) {
+        return jsonResponse(
+          { ok: false, error: "Worker chưa được nạp secret OPENCODE_API_KEY trong Cloudflare Dashboard." },
+          503,
+          request
+        );
+      }
+
+      let genBody;
+      try {
+        genBody = await request.json();
+      } catch {
+        return jsonResponse({ ok: false, error: "Body không phải JSON hợp lệ." }, 400, request);
+      }
+
+      const requestedModel = String(genBody?.model || ALLOWED_MODEL).trim().toLowerCase();
+      if (BLOCKED_MODELS.has(requestedModel) || requestedModel !== ALLOWED_MODEL) {
+        return jsonResponse({ ok: false, error: `Chỉ cho phép duy nhất model ${ALLOWED_MODEL}.` }, 400, request);
+      }
+
+      const topic = sanitizeText(genBody?.topic || "", 300);
+      if (!topic) {
+        return jsonResponse({ ok: false, error: "Mục tiêu (topic) phải từ 1 đến 300 ký tự." }, 400, request);
+      }
+      const context = sanitizeText(genBody?.context || "", 1000);
+
+      const messages = buildMindsetBlueprintMessages(topic, context);
+      const startTime = Date.now();
+      const apiBase = (env.OPENCODE_API_BASE || "https://opencode.ai/inference/go/openai/v1").replace(/\/$/, "");
+      const session = env.OPENCODE_SESSION || "ses_antigravity_byom_01";
+
+      try {
+        const upstream = await fetch(`${apiBase}/chat/completions`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${env.OPENCODE_API_KEY}`,
+            "x-opencode-session": session,
+            "User-Agent": BROWSER_USER_AGENT
+          },
+          body: JSON.stringify({
+            model: ALLOWED_MODEL,
+            messages,
+            max_tokens: 12000,
+            temperature: 0.3
+          })
+        });
+
+        if (!upstream.ok) {
+          const errText = await upstream.text().catch(() => "");
+          return jsonResponse(
+            { ok: false, error: `OpenCode Go HTTP ${upstream.status}: ${errText.slice(0, 160)}` },
+            502,
+            request
+          );
+        }
+
+        const data = await upstream.json();
+        const content = String(data?.choices?.[0]?.message?.content || "").trim();
+        if (!content) {
+          return jsonResponse({ ok: false, error: "Phản hồi AI rỗng từ OpenCode Go." }, 502, request);
+        }
+
+        let blueprint;
+        try {
+          blueprint = parseAndNormalizeBlueprint(content, topic);
+        } catch (parseErr) {
+          return jsonResponse(
+            { ok: false, error: `Không phân tích được JSON Mindset OS: ${parseErr?.message || parseErr}` },
+            502,
+            request
+          );
+        }
+
+        return jsonResponse(
+          {
+            ok: true,
+            blueprint,
+            meta: {
+              provider: "cloudflare-worker-opencode",
+              model: ALLOWED_MODEL,
+              durationMs: Date.now() - startTime
+            }
           },
           200,
           request

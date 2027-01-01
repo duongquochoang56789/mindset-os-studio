@@ -1,7 +1,7 @@
 {
-  "name": "Mindset OS Suite",
+  "name": "Mindset OS Suite — Hệ điều hành Tư duy & Hành động",
   "short_name": "Mindset OS",
-  "description": "Hệ điều hành Tư duy & Hành động: Mindset OS 5 Phân Hệ, Flashcards 3D Toàn Màn Hình và Trợ lý AI Mini.",
+  "description": "Nền tảng bóc tách mục tiêu thành hệ điều hành tư duy 5 lớp, 18 thẻ flashcards kích hoạt hành động, 7 ngày cài đặt và Trợ lý AI Mini theo ngữ cảnh trang.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
@@ -13,6 +13,18 @@
       "src": "./icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
       "purpose": "any maskable"
     }
   ]

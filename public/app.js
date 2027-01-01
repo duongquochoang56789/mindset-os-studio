@@ -12,6 +12,8 @@
   const STORAGE_KEY_BLUEPRINTS = "mindset_os_studio_blueprints_v1";
   const STORAGE_KEY_PROGRESS = "mindset_os_studio_progress_v1";
   const STORAGE_KEY_THEME = "mindset_os_studio_theme_v1";
+  const PIN_STORAGE_KEY = "mindset_ai_gateway_pin";
+  const CLOUDFLARE_WORKER_URL = "https://brand-ai-gateway.brand-io-vn.workers.dev";
   const IS_LOCAL_HOST = window.location.hostname === "127.0.0.1" || window.location.hostname === "localhost";
 
   function safeGetStorage(key, fallback) {
@@ -218,9 +220,15 @@
   }
 
   async function requestServerGeneration(topic, context) {
-    const res = await fetch("/api/generate", {
+    const headers = { "Content-Type": "application/json" };
+    try {
+      const pin = localStorage.getItem(PIN_STORAGE_KEY);
+      if (pin) headers["X-Gateway-Pin"] = pin;
+    } catch (e) { /* ignore */ }
+    const endpoint = IS_LOCAL_HOST ? "/api/generate" : (CLOUDFLARE_WORKER_URL + "/api/generate");
+    const res = await fetch(endpoint, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers,
       body: JSON.stringify({ topic, context: context || "" })
     });
 
@@ -238,7 +246,7 @@
   }
 
   async function persistBlueprintToServer(bp) {
-    if (!state.api.online) return;
+    if (!IS_LOCAL_HOST || !state.api.online) return;
     try {
       await fetch("/api/blueprints", {
         method: "POST",
@@ -368,9 +376,18 @@
         runDeepSeekBtn.textContent = "Kích hoạt DeepSeek sinh Mindset OS";
       }
       pill.className = "ai-status-pill online";
-      const providerLabel = state.api.provider === "opencode-go" ? "OpenCode Go" : "agy-byom (dự phòng)";
+      const isWorker = state.api.provider === "cloudflare-worker" || state.api.provider === "cloudflare-worker-opencode";
+      const providerLabel = isWorker
+        ? "Cloudflare Worker"
+        : state.api.provider === "opencode-go"
+          ? "OpenCode Go"
+          : "agy-byom (dự phòng)";
       text.textContent = `DeepSeek v4.1 Flash · ${providerLabel}`;
-      modalProvider.textContent = state.api.provider === "opencode-go" ? "OpenCode Go (sẵn sàng)" : "agy-byom cục bộ (dự phòng)";
+      modalProvider.textContent = isWorker
+        ? "Cloudflare Worker (sẵn sàng)"
+        : state.api.provider === "opencode-go"
+          ? "OpenCode Go (sẵn sàng)"
+          : "agy-byom cục bộ (dự phòng)";
       modalSource.textContent = state.api.configSource || "-";
     } else {
       if (aiBar) aiBar.classList.add("is-offline");
@@ -379,11 +396,15 @@
       if (aiBarHeadline) aiBarHeadline.textContent = "Xem 5 lớp, tập dượt ma sát, tick checklist 7 ngày và nạp/xuất JSON ngay trên trình duyệt";
       if (runDeepSeekBtn) {
         runDeepSeekBtn.disabled = true;
-        runDeepSeekBtn.textContent = "Chỉ hoạt động khi chạy máy chủ local (npm start)";
+        runDeepSeekBtn.textContent = IS_LOCAL_HOST
+          ? "Chỉ hoạt động khi chạy máy chủ local (npm start)"
+          : "Chưa kết nối được Cloudflare Worker AI";
       }
       pill.className = "ai-status-pill static";
       text.textContent = "Chế độ Offline · Lưu tiến độ trên trình duyệt";
-      modalProvider.textContent = "Chế độ web tĩnh (chạy local npm start để sinh AI)";
+      modalProvider.textContent = IS_LOCAL_HOST
+        ? "Chế độ web tĩnh (chạy local npm start để sinh AI)"
+        : "Chưa kết nối Cloudflare Worker AI (dùng Nạp JSON hoặc thử lại sau)";
       modalSource.textContent = "Trình duyệt (localStorage)";
     }
   }
@@ -399,9 +420,25 @@
 
   async function checkBackendHealth() {
     if (!IS_LOCAL_HOST) {
-      state.api.online = false;
-      state.api.checked = true;
-      updateApiUi();
+      try {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 3500);
+        const res = await fetch(CLOUDFLARE_WORKER_URL + "/api/health", { signal: controller.signal, cache: "no-store" });
+        clearTimeout(timer);
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        state.api.online = Boolean(data && data.ok && data.hasApiKey);
+        state.api.checked = true;
+        state.api.model = data.model || "deepseek-v4.1-flash";
+        state.api.provider = data.provider === "cloudflare-worker" ? "cloudflare-worker" : (data.provider || "unknown");
+        state.api.hasApiKey = Boolean(data.hasApiKey);
+        state.api.configSource = data.pinRequired ? "Cloudflare Worker (PIN)" : "Cloudflare Worker";
+        updateApiUi();
+      } catch (e) {
+        state.api.online = false;
+        state.api.checked = true;
+        updateApiUi();
+      }
       return;
     }
     try {
@@ -495,7 +532,11 @@
         updateApiStateFromMeta(data.meta);
       }
       const dur = data.meta && data.meta.durationMs ? (data.meta.durationMs / 1000).toFixed(1) : ((Date.now() - startedAt) / 1000).toFixed(1);
-      const providerLabel = data.meta && data.meta.provider === "agy-byom-fallback" ? "agy-byom dự phòng" : "OpenCode Go";
+      const providerLabel = data.meta && data.meta.provider === "cloudflare-worker-opencode"
+        ? "Cloudflare Worker"
+        : data.meta && data.meta.provider === "agy-byom-fallback"
+          ? "agy-byom dự phòng"
+          : "OpenCode Go";
       showBanner(statusElId, "ok", `Đã tạo xong "${bp.title}" qua ${providerLabel} (${dur}s) và lưu vào Studio.`);
       showToast(`Đã tạo Mindset OS: ${bp.title}`);
       return bp;
