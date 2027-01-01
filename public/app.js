@@ -589,7 +589,7 @@
     document.getElementById("heroCard").innerHTML = `
       <div style="flex: 1; min-width: 260px;">
         <span class="micro-label">${esc(os.badge)}</span>
-        <h1 class="hero-title">${esc(os.title)}</h1>
+        <h2 class="hero-title" style="margin:0 0 8px;">${esc(os.title)}</h2>
         <p class="hero-identity"><strong>Bản sắc lõi:</strong> ${esc(os.identity)}</p>
         ${!isBuiltin ? `
           <div class="hero-actions">
