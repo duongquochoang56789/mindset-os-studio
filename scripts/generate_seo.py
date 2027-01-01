@@ -148,6 +148,7 @@ def render_footer(prefix: str) -> str:
         '</div>'
         '</footer>'
         '<script src="' + prefix + 'seo-theme.js" defer></script>'
+        '<script defer src="' + prefix + 'rich-md.js"></script>'
         '<script defer src="' + prefix + 'ai-mini.js"></script>'
     )
 

@@ -217,10 +217,27 @@
       return String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     }
 
+    function renderMessageBody(el, text) {
+      if (window.MINDSET_RICH_MD && typeof window.MINDSET_RICH_MD.render === "function") {
+        var html = window.MINDSET_RICH_MD.render(text);
+        if (html) {
+          el.classList.add("rich");
+          el.innerHTML = html;
+          return;
+        }
+      }
+      el.classList.remove("rich");
+      el.textContent = text;
+    }
+
     function appendMsg(role, text) {
       const div = document.createElement("div");
       div.className = "aim-msg " + role;
-      div.textContent = text;
+      if (role === "assistant") {
+        renderMessageBody(div, text);
+      } else {
+        div.textContent = text;
+      }
       messagesEl.appendChild(div);
       messagesEl.scrollTop = messagesEl.scrollHeight;
       return div;
@@ -245,7 +262,7 @@
 
     async function checkHealth() {
       const base = await resolveApiBase(true);
-      if (!base || base === "__offline__") {
+      if (base === "__offline__" || base === null || base === undefined) {
         dot.classList.add("offline");
         statusLabel.textContent = "Chưa nối proxy (bấm bánh răng)";
         return;
@@ -325,7 +342,7 @@
 
       try {
         const base = await resolveApiBase();
-        if (!base || base === "__offline__") {
+        if (base === "__offline__" || base === null || base === undefined) {
           throw new Error("Chưa kết nối máy chủ AI (Local :3456 hoặc Cloudflare Worker). Bấm biểu tượng cài đặt để dán Proxy URL.");
         }
         const ctx = extractPageContext();
@@ -347,11 +364,12 @@
         if (!resp.ok || !data.ok) {
           throw new Error(data.error || "HTTP " + resp.status);
         }
-        loadingMsg.textContent = data.answer;
+        renderMessageBody(loadingMsg, data.answer);
         history.push({ role: "assistant", content: data.answer });
         const meta = data.meta || {};
         appendMeta((meta.provider || "opencode-go") + " · " + (meta.model || "deepseek-v4.1-flash") + (meta.durationMs ? " · " + (meta.durationMs / 1000).toFixed(1) + "s" : ""));
       } catch (err) {
+        loadingMsg.classList.remove("rich");
         loadingMsg.textContent = "Lỗi: " + (err && err.message ? err.message : "Không thể kết nối AI Mini.");
       } finally {
         busy = false;

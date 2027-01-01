@@ -1,4 +1,4 @@
-const CACHE_NAME = "mindset-os-suite-v2";
+const CACHE_NAME = "mindset-os-suite-v3";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -7,6 +7,7 @@ const CORE_ASSETS = [
   "./studio.html",
   "./hub.html",
   "./ai-mini.css",
+  "./rich-md.js",
   "./ai-mini.js",
   "./seo-pages.css",
   "./seo-theme.js",
