@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Studio — Bóc Tách Mục Tiêu 5 Lớp Bằng DeepSeek v4.1 Flash</title>
+  <meta name="description" content="Mindset OS Studio dùng OpenCode Go · DeepSeek v4.1 Flash qua Cloudflare Worker để bóc tách bất kỳ mục tiêu hoặc thói quen nào thành bộ Mindset OS 5 lớp (4 reframes, 4 stages, 5 monologues, 4 simulator, 7 protocol), kèm AI Mini theo ngữ cảnh trang." />
+  <meta name="keywords" content="Mindset OS Studio, DeepSeek v4.1 Flash, OpenCode Go, AI Studio, bóc tách mục tiêu, trợ lý AI Mini, hệ điều hành tư duy, thẻ tư duy 5 lớp" />
+  <meta name="author" content="Hoàng Dương" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta name="theme-color" content="#1d4ed8" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Mindset OS" />
+  <link rel="canonical" href="https://mindset.brand.io.vn/studio.html" />
+  <link rel="alternate" hreflang="vi" href="https://mindset.brand.io.vn/studio.html" />
+  <link rel="alternate" hreflang="x-default" href="https://mindset.brand.io.vn/studio.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./lovable-theme.css" />
+  <link rel="stylesheet" href="./ai-mini.css" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Mindset OS Suite" />
+  <meta property="og:locale" content="vi_VN" />
+  <meta property="og:url" content="https://mindset.brand.io.vn/studio.html" />
+  <meta property="og:title" content="AI Studio — Bóc Tách Mục Tiêu 5 Lớp Bằng DeepSeek v4.1 Flash" />
+  <meta property="og:description" content="Nhập bất kỳ mục tiêu nào để DeepSeek v4.1 Flash sinh trọn bộ Mindset OS 5 lớp, kết hợp Trợ lý AI Mini đọc trực tiếp ngữ cảnh trang." />
+  <meta property="og:image" content="https://mindset.brand.io.vn/og-studio.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AI Studio — Bóc Tách Mục Tiêu 5 Lớp Bằng DeepSeek v4.1 Flash" />
+  <meta name="twitter:description" content="Bóc tách bất kỳ thói quen hay hình mẫu nào thành bộ Mindset OS 5 lớp bằng DeepSeek v4.1 Flash." />
+  <meta name="twitter:image" content="https://mindset.brand.io.vn/og-studio.png" />
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://mindset.brand.io.vn/#website","url":"https://mindset.brand.io.vn/","name":"Mindset OS Suite","inLanguage":"vi-VN","publisher":{"@id":"https://mindset.brand.io.vn/#organization"}},{"@type":"Organization","@id":"https://mindset.brand.io.vn/#organization","name":"Mindset OS Suite","url":"https://mindset.brand.io.vn/","logo":"https://mindset.brand.io.vn/icon-512.png","founder":{"@type":"Person","name":"Hoàng Dương"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://mindset.brand.io.vn/"},{"@type":"ListItem","position":2,"name":"AI Studio","item":"https://mindset.brand.io.vn/studio.html"}]},{"@type":"WebApplication","name":"Mindset OS Studio","url":"https://mindset.brand.io.vn/studio.html","applicationCategory":"EducationalApplication","operatingSystem":"Web Browser","inLanguage":"vi-VN","description":"Công cụ bóc tách mục tiêu thành hệ điều hành tư duy 5 lớp bằng OpenCode Go · DeepSeek v4.1 Flash.","offers":{"@type":"Offer","price":"0","priceCurrency":"VND"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"AI Studio dùng model nào và có mất phí không?","acceptedAnswer":{"@type":"Answer","text":"AI Studio chỉ cho phép duy nhất model deepseek-v4.1-flash qua Cloudflare Worker trung gian brand-ai-gateway; API key lưu phía máy chủ. Ứng dụng miễn phí và hỗ trợ cả chế độ offline xem 5 lớp, nạp/xuất JSON."}},{"@type":"Question","name":"Bộ Mindset OS tạo ở AI Studio lưu ở đâu?","acceptedAnswer":{"@type":"Answer","text":"Các bộ Mindset OS mới được chuẩn hóa JSON theo 5 lớp rồi lưu vào localStorage trình duyệt và có thể xuất file JSON sao lưu bất cứ lúc nào."}},{"@type":"Question","name":"AI Studio khác gì AI Dashboard?","acceptedAnswer":{"@type":"Answer","text":"AI Studio chuyên bóc tách sâu một mục tiêu thành đúng 5 lớp chuẩn schema JSON; còn AI Dashboard kiểu Lovable nhận prompt tự do để tạo bài viết có bảng, flashcards và chuyển nhanh thành Thẻ Tư Duy."}}]}]}
+  </script>
+</head>
+<body>
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <a class="brand" href="./index.html" aria-label="Mindset OS Workspace">
+        <img src="./icon.svg" width="28" height="28" alt="Mindset OS Studio" />
+        <div>
+          <span class="brand-title">Mindset OS Workspace</span>
+          <span class="brand-sub">AI Studio · DeepSeek v4.1 Flash</span>
+        </div>
+      </a>
+
+      <nav class="top-nav" aria-label="Điều hướng chính">
+        <a class="nav-link" href="./index.html">Suite</a>
+        <a class="nav-link" href="./mindset-os.html">Mindset OS</a>
+        <a class="nav-link" href="./mindset-flashcards.html">Flashcards</a>
+        <a class="nav-link active" href="./studio.html">AI Studio</a>
+        <a class="nav-link" href="./dashboard.html">AI Dashboard</a>
+        <a class="nav-link" href="./hub.html">Cẩm nang</a>
+      </nav>
+
+      <div class="top-actions">
+        <button id="openBridgeBtn" class="ios-btn primary small" type="button">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="16 18 22 12 16 6"></polyline>
+            <polyline points="8 6 2 12 8 18"></polyline>
+          </svg>
+          <span>OpenCode &amp; AI</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <header style="margin-bottom:16px;">
+      <span class="eyebrow" style="margin-bottom:6px;">AI Studio · DeepSeek v4.1 Flash</span>
+      <h1 style="margin:0 0 6px;font-size:clamp(1.4rem,2.8vw,2rem);font-weight:800;letter-spacing:-0.03em;color:#ffffff;">Mindset OS Studio — Bóc Tách Mục Tiêu Thành Bộ 5 Lớp Chuẩn Schema</h1>
+      <p style="margin:0;font-size:14px;color:var(--lv-sec);max-width:740px;line-height:1.55;">Nhập bất kỳ mục tiêu, thói quen hoặc hình mẫu nào để DeepSeek v4.1 Flash sinh trọn bộ JSON 5 lớp (Thế giới quan lõi, Hành trình 4 chặng 24h, Độc thoại nội tâm, Phòng tập dượt ma sát, Giao thức 7 ngày) lưu cục bộ trên trình duyệt.</p>
+    </header>
+    <div class="controls-strip">
+      <div id="osSwitcher" class="os-switcher" role="tablist" aria-label="Chọn bộ Mindset OS"></div>
+
+      <div id="viewTabs" class="segmented" role="tablist" aria-label="Chọn góc nhìn">
+        <button class="seg-btn active" data-view="worldview" type="button">Thế giới quan</button>
+        <button class="seg-btn" data-view="journey" type="button">Hành trình 4 chặng</button>
+        <button class="seg-btn" data-view="monologue" type="button">Độc thoại</button>
+        <button class="seg-btn" data-view="simulator" type="button">Tập dượt ma sát</button>
+        <button class="seg-btn" data-view="protocol" type="button">Cài đặt 7 ngày</button>
+      </div>
+    </div>
+
+    <section class="ai-bar" id="aiBar" aria-label="Tạo bộ Mindset OS bằng AI">
+      <div class="ai-bar-head">
+        <div>
+          <span id="aiBarSubtitle" class="micro-label">OpenCode Go · DeepSeek v4.1 Flash</span>
+          <div id="aiBarHeadline" style="font-size: 14.5px; font-weight: 600;">Bóc tách bất kỳ mục tiêu nào thành Hệ điều hành tư duy 5 lớp</div>
+        </div>
+        <span id="aiStatusPill" class="ai-status-pill">
+          <span class="ai-status-dot"></span>
+          <span id="aiStatusText">Đang kiểm tra kết nối AI...</span>
+        </span>
+      </div>
+
+      <div id="offlineActions" class="offline-actions hidden">
+        <button id="quickJsonBtn" class="pill-btn primary" type="button">Nạp / Xuất JSON</button>
+        <button id="quickPromptBtn" class="pill-btn" type="button">Lấy Prompt tạo bộ mới</button>
+      </div>
+
+      <div class="ai-input-row">
+        <input
+          id="aiTopicInput"
+          class="ai-topic-input"
+          type="text"
+          maxlength="300"
+          placeholder="Nhập mục tiêu, thói quen hoặc hình mẫu... VD: Người làm việc tập trung sâu (Deep Work)"
+          aria-label="Mục tiêu cần bóc tách bằng AI"
+        />
+        <button id="aiGenerateBtn" class="pill-btn primary" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3l1.9 5.8L20 10.7l-6.1 1.9L12 18.5l-1.9-5.9L4 10.7l6.1-1.9L12 3z"></path>
+          </svg>
+          <span id="aiGenerateBtnLabel">Tạo bằng DeepSeek AI</span>
+        </button>
+      </div>
+
+      <div class="ai-suggestions" aria-label="Gợi ý mục tiêu nhanh">
+        <button class="suggest-chip" type="button" data-suggest="Người giao tiếp bình tĩnh khi bị phản bác">Người giao tiếp bình tĩnh khi bị phản bác</button>
+        <button class="suggest-chip" type="button" data-suggest="Người làm việc tập trung sâu (Deep Work)">Người làm việc tập trung sâu</button>
+        <button class="suggest-chip" type="button" data-suggest="Người học tiếng Anh đều đặn 20 phút mỗi ngày">Người học tiếng Anh đều đặn</button>
+      </div>
+
+      <div id="aiBarStatus" class="status-banner"></div>
+    </section>
+
+    <section class="hero-card" id="heroCard"></section>
+
+    <section id="mainStage"></section>
+
+    <section class="ios-card" id="studio-faq" style="margin-top:18px;padding:20px 22px;" aria-labelledby="studioFaqHeading">
+      <h2 id="studioFaqHeading" style="margin:0 0 10px;font-size:17px;font-weight:800;color:#ffffff;">Câu hỏi thường gặp về AI Studio</h2>
+      <div class="faq-item">
+        <div class="faq-q">AI Studio dùng model nào và có mất phí không?</div>
+        <p class="faq-a">AI Studio chỉ cho phép duy nhất model deepseek-v4.1-flash qua Cloudflare Worker trung gian brand-ai-gateway; API key lưu phía máy chủ. Ứng dụng miễn phí và hỗ trợ cả chế độ offline xem 5 lớp, nạp/xuất JSON.</p>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Bộ Mindset OS tạo ở AI Studio lưu ở đâu?</div>
+        <p class="faq-a">Các bộ Mindset OS mới được chuẩn hóa JSON theo 5 lớp rồi lưu vào localStorage trình duyệt và có thể xuất file JSON sao lưu bất cứ lúc nào.</p>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">AI Studio khác gì AI Dashboard?</div>
+        <p class="faq-a">AI Studio chuyên bóc tách sâu một mục tiêu thành đúng 5 lớp chuẩn schema JSON; còn AI Dashboard kiểu Lovable nhận prompt tự do để tạo bài viết có bảng, flashcards và chuyển nhanh thành Thẻ Tư Duy.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- OpenCode & AI Bridge Sheet Modal -->
+  <div id="bridgeModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="bridgeTitle">
+    <div class="sheet-modal">
+      <div class="sheet-header">
+        <div>
+          <span class="micro-label">OpenCode Integration Hub</span>
+          <h2 id="bridgeTitle" class="sheet-title">Kết nối OpenCode &amp; Kích hoạt AI</h2>
+        </div>
+        <button id="closeBridgeBtn" class="icon-btn" type="button" aria-label="Đóng">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div id="modalTabs" class="segmented" style="margin-bottom: 18px;">
+        <button class="seg-btn active" data-mtab="deepseek" type="button">OpenCode DeepSeek AI</button>
+        <button class="seg-btn" data-mtab="json" type="button">Nạp / Xuất JSON</button>
+        <button class="seg-btn" data-mtab="opencode" type="button">Prompt &amp; Hook</button>
+      </div>
+
+      <!-- Modal Tab 1: OpenCode Go DeepSeek v4.1 Flash -->
+      <div id="mtab-deepseek">
+        <p class="modal-desc">
+          Kết nối trực tiếp tới <strong>OpenCode Go · DeepSeek v4.1 Flash</strong> qua máy chủ cục bộ an toàn (tự động đọc cấu hình từ <code>~/.config/opencode-deepseek.env</code> hoặc file <code>.env</code>, có dự phòng <code>agy-byom</code>). Khóa API không bao giờ được gửi xuống trình duyệt hay ghi vào mã nguồn.
+        </p>
+
+        <div id="modalProviderCard" class="provider-card">
+          <span>Model: <strong>deepseek-v4.1-flash</strong></span>
+          <span>Provider: <strong id="modalProviderName">Đang kiểm tra...</strong></span>
+          <span>Nguồn cấu hình: <strong id="modalConfigSource">-</strong></span>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="dsTopicInput">Mục tiêu / Hình mẫu tư duy cần bóc tách</label>
+          <input id="dsTopicInput" class="text-input" type="text" maxlength="300" placeholder="Ví dụ: Người bán hàng B2B tự tin, Người đọc sách 30 phút mỗi ngày..." />
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="dsContextInput">Bối cảnh cá nhân hóa (tùy chọn)</label>
+          <textarea id="dsContextInput" class="text-area" style="min-height: 84px; font-family: inherit; font-size: 14px;" maxlength="1000" placeholder="Ví dụ: Tôi hay mệt lúc 18h, dễ bị cuốn vào điện thoại, cần cắt vòng lặp thương lượng..."></textarea>
+        </div>
+
+        <button id="runDeepSeekBtn" class="pill-btn primary" type="button">Kích hoạt DeepSeek sinh Mindset OS</button>
+        <div id="deepSeekStatus" class="status-banner"></div>
+      </div>
+
+      <!-- Modal Tab 2: Import / Export JSON -->
+      <div id="mtab-json" class="hidden">
+        <p class="modal-desc">
+          Dán mã JSON hoặc chọn tệp <code>.json</code> để nạp ngay thành một bộ Mindset OS mới (lưu vào trình duyệt và máy chủ cục bộ), hoặc xuất bộ hiện tại để chỉnh sửa.
+        </p>
+        <div class="field-group">
+          <label class="field-label" for="jsonInput">Dữ liệu JSON của Mindset OS</label>
+          <textarea id="jsonInput" class="text-area" placeholder='{"id": "deep-work", "title": "...", ...}'></textarea>
+        </div>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
+          <button id="importJsonBtn" class="pill-btn primary" type="button">Nạp vào Studio</button>
+          <button id="loadCurrentJsonBtn" class="pill-btn" type="button">Đổ JSON bộ hiện tại ra khung</button>
+          <button id="downloadJsonBtn" class="pill-btn" type="button">Tải file .json</button>
+          <label class="pill-btn file-label">
+            <span>Tải file .json lên</span>
+            <input id="uploadJsonFile" type="file" accept=".json,application/json" />
+          </label>
+        </div>
+        <div id="jsonStatus" class="status-banner"></div>
+      </div>
+
+      <!-- Modal Tab 3: OpenCode Blueprint Prompt & Hook -->
+      <div id="mtab-opencode" class="hidden">
+        <p class="modal-desc">
+          Giao diện này mở sẵn <code>window.MINDSET_OS_ENGINE</code> và đã tự động nối DeepSeek AI khi chạy qua <code>npm start</code>. Bạn cũng có thể sao chép Prompt chuẩn dưới đây để đưa cho OpenCode hoặc CLI bất kỳ sinh JSON cho mục tiêu mong muốn.
+        </p>
+
+        <div class="field-group">
+          <label class="field-label" for="opencodeTopicInput">Mục tiêu muốn OpenCode bóc tách</label>
+          <input id="opencodeTopicInput" class="text-input" type="text" value="Người giao tiếp bình tĩnh khi bị phản bác" placeholder="Ví dụ: Người bán hàng B2B tự tin, Người học tiếng Anh 30 phút mỗi ngày..." />
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">Prompt chuẩn + JSON Schema gửi cho OpenCode</label>
+          <div id="opencodePromptPreview" class="code-box"></div>
+        </div>
+
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <button id="copyOpenCodePromptBtn" class="pill-btn primary" type="button">Sao chép Prompt cho OpenCode</button>
+          <button id="copyEngineHookBtn" class="pill-btn" type="button">Sao chép đoạn code Hook JS</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="./default-blueprints.js"></script>
+  <script src="./app.js"></script>
+  <script defer src="./lovable-theme.js"></script>
+  <script defer src="./rich-md.js"></script>
+  <script defer src="./ai-mini.js"></script>
+</body>
+</html>

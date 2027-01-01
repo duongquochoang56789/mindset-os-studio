@@ -1,0 +1,200 @@
+[
+  {
+    "id": "gym-1",
+    "category": "gym",
+    "trigger": "Ma sát chuông báo thức lúc 3h50 sáng: Chuông vừa reo, cơ thể nặng trĩu như dính chặt vào nệm.",
+    "defaultBrain": "Tắt chuông nằm mở mắt tỉnh táo 2 phút rồi hãy dậy, dậy đột ngột mệt lắm.",
+    "mentalSwitch": "Không đàm phán lúc mới mở mắt. Quyết định dậy đã được chốt từ 21h30 tối qua — giờ chỉ có lệnh thực thi.",
+    "microAction": "Đếm ngược 3-2-1, tung chăn đặt cả 2 bàn chân chạm sàn lạnh và đứng thẳng dậy trong 5 giây.",
+    "identityLock": "Tôi là người làm chủ 5 giây đầu tiên của ngày mới.",
+    "psychTerm": "Quán tính giấc ngủ (Sleep Inertia)",
+    "psychExplain": "Khi mới thức dậy, vùng não ra quyết định chưa bật hoàn toàn nên mọi suy nghĩ lúc này đều thiên về lười biếng. Hành động cơ thể phải đi trước suy nghĩ."
+  },
+  {
+    "id": "gym-2",
+    "category": "gym",
+    "trigger": "Trời lạnh, mưa rả rích và buồn ngủ rũ rượi lúc 4h00 sáng.",
+    "defaultBrain": "Trời này ra đường dễ cảm lắm, ở nhà ngủ thêm giữ sức hôm khác tập bù.",
+    "mentalSwitch": "Thời tiết xấu là bộ lọc tự nhiên loại bỏ đám đông. Tập trong điều kiện bất lợi mới thực sự rèn được thần kinh thép.",
+    "microAction": "Mặc ngay bộ đồ tập đã soạn sẵn cạnh cửa và uống một cốc nước ấm lớn trong 30 giây.",
+    "identityLock": "Kỷ luật của tôi không phụ thuộc vào dự báo thời tiết.",
+    "psychTerm": "Thiên kiến thoải mái (Comfort Bias)",
+    "psychExplain": "Não bộ luôn tìm lý do hợp lý (như sợ cảm lạnh) để giữ bạn ở trong vùng an toàn ấm áp, dù thực tế chỉ cần mặc thêm áo khoác là đủ."
+  },
+  {
+    "id": "gym-3",
+    "category": "gym",
+    "trigger": "Thương lượng '5 phút nữa thôi' — tay đã đặt sẵn lên nút Snooze.",
+    "defaultBrain": "Chỉ 5 phút nữa thôi không ảnh hưởng gì đâu, chợp mắt xíu cho đỡ nhức đầu.",
+    "mentalSwitch": "Nút Snooze là nút xác nhận thất bại đầu tiên trong ngày. 5 phút ngủ chập chờn chỉ làm não càng thêm mụ mị.",
+    "microAction": "Bấm Tắt hẳn báo thức (không Snooze), bật đèn phòng sáng trưng và đi thẳng vào nhà vệ sinh rửa mặt nước lạnh.",
+    "identityLock": "Tôi không mặc cả với bản ngã yếu đuối của chính mình.",
+    "psychTerm": "Chiết khấu quá mức (Hyperbolic Discounting)",
+    "psychExplain": "Não đánh giá 5 phút ấm áp ngay trước mắt cao hơn cả một cơ thể khỏe mạnh và tinh thần sắc bén suốt 16 tiếng còn lại trong ngày."
+  },
+  {
+    "id": "gym-4",
+    "category": "gym",
+    "trigger": "Cảm giác mệt rã rời giữa hiệp tạ lúc 4h35 sáng, muốn cắt bớt 2 hiệp cuối.",
+    "defaultBrain": "Hôm nay tập thế là ra mồ hôi rồi, bỏ 2 hiệp cuối về sớm tắm cho khỏe.",
+    "mentalSwitch": "Những hiệp đầu chỉ là khởi động. Cơ bắp và ý chí chỉ thực sự nâng cấp ở đúng 2 hiệp cuối khi cơ thể đòi dừng lại.",
+    "microAction": "Hít sâu 4 giây, thở ra chậm, bước tới đặt tay lên thanh đòn và hoàn thành trọn vẹn hiệp tiếp theo.",
+    "identityLock": "Tôi chỉ dừng lại khi hoàn thành bài tập, không dừng lại khi thấy mệt.",
+    "psychTerm": "Tiêm chủng áp lực (Stress Inoculation)",
+    "psychExplain": "Chủ động chịu đựng sự khó chịu có kiểm soát ở phòng gym giúp hệ thần kinh quen với áp lực, từ đó bình tĩnh hơn trước mọi biến cố ban ngày."
+  },
+  {
+    "id": "gym-5",
+    "category": "gym",
+    "trigger": "Ngày lười cực độ, người ê ẩm sau mấy hôm tập liên tục, không muốn bước chân ra khỏi nhà.",
+    "defaultBrain": "Hôm nay không có hứng chút nào, tập cũng chẳng chất lượng, nghỉ hẳn một bữa đi.",
+    "mentalSwitch": "Một buổi tập ngắn 20 phút cường độ nhẹ vẫn thắng tuyệt đối một kế hoạch hoàn hảo nhưng bỏ tập. Luật là không đứt chuỗi.",
+    "microAction": "Chốt thỏa thuận tối thiểu: Chỉ cần đến phòng gym khởi động 10 phút — nếu vẫn muốn về thì về.",
+    "identityLock": "Tôi xuất hiện đều đặn ngay cả những ngày không có cảm hứng.",
+    "psychTerm": "Ngụy biện được ăn cả ngã về không",
+    "psychExplain": "Não hay lấy cớ 'không làm được 100% thì thôi bỏ luôn' để hợp thức hóa việc nằm nhà. Chỉ cần bước qua cửa phòng gym, bạn đã thắng 80% trận đấu."
+  },
+  {
+    "id": "gym-6",
+    "category": "gym",
+    "trigger": "Định nghĩa lại buổi tập khi thấy gym giống như một nghĩa vụ hành xác mỗi sáng.",
+    "defaultBrain": "Sao ngày nào cũng phải dậy sớm cực khổ thế này trong khi người khác đang ngủ ngon?",
+    "mentalSwitch": "4h sáng không phải giờ hành xác — đó là khung giờ VIP không nhiễu sóng để tôi nạp năng lượng gốc và khóa quyền làm chủ cả ngày.",
+    "microAction": "Mỉm cười nhẹ khi bước vào phòng gym vắng lặng, hít một hơi thật sâu và bắt đầu hiệp khởi động đầu tiên.",
+    "identityLock": "Buổi tập 4h sáng là đặc quyền của người làm chủ cuộc đời.",
+    "psychTerm": "Tái định khung nhận thức (Cognitive Reframing)",
+    "psychExplain": "Đổi từ 'Tôi phải đi tập' sang 'Tôi được nạp năng lượng lúc 4h sáng' sẽ chuyển trạng thái não từ bị ép buộc sang chủ động làm chủ."
+  },
+  {
+    "id": "msg-1",
+    "category": "message",
+    "trigger": "Điện thoại rung nhẹ và sáng màn hình báo có tin nhắn mới khi đang làm việc sâu.",
+    "defaultBrain": "Liếc nhanh 5 giây xem ai nhắn gì thôi, không trả lời đâu nên không sao.",
+    "mentalSwitch": "Không có cái gì gọi là 'liếc 5 giây'. Một cú nhìn lướt sẽ để lại rác suy nghĩ phá nát 20 phút tập trung tiếp theo.",
+    "microAction": "Úp ngược điện thoại xuống bàn hoặc cất vào ngăn kéo, hít 1 nhịp sâu và quay lại đúng dòng việc đang làm.",
+    "identityLock": "Sự tập trung của tôi đắt giá hơn mọi tiếng rung màn hình.",
+    "psychTerm": "Dư chấn chú ý (Attention Residue)",
+    "psychExplain": "Khi bạn liếc sang tin nhắn rồi quay lại làm việc, một phần não vẫn bị dính lại ở nội dung tin nhắn đó, khiến bạn mất 15–23 phút mới tập trung sâu lại được."
+  },
+  {
+    "id": "msg-2",
+    "category": "message",
+    "trigger": "Cảm giác áy náy, bứt rứt khi đã để tin nhắn của người quen hơn 2 tiếng chưa trả lời.",
+    "defaultBrain": "Để lâu quá sợ họ nghĩ mình chảnh, thiếu tôn trọng hoặc giận mình mất.",
+    "mentalSwitch": "Sự tôn trọng đến từ chất lượng khi tôi xuất hiện, không phải từ việc tôi trực chiến như tổng đài 24/7.",
+    "microAction": "Nhắc lại khung giờ cố định (11h30 / 17h30) và tiếp tục hoàn thành khối công việc hiện tại mà không mở app chat.",
+    "identityLock": "Tôi là người có mục tiêu rõ ràng, không phải tổng đài trực tuyến.",
+    "psychTerm": "Phản xạ chiều lòng (People-Pleasing)",
+    "psychExplain": "Não người sợ bị đánh giá tiêu cực nên thôi thúc bạn phản hồi ngay để lấy lòng người khác, nhưng điều đó âm thầm đánh đổi bằng tương lai của chính bạn."
+  },
+  {
+    "id": "msg-3",
+    "category": "message",
+    "trigger": "FOMO khi thấy nhóm chat công việc hoặc bạn bè nổ liên tục 20 tin nhắn mới.",
+    "defaultBrain": "Phải vào lướt xem nhóm đang bàn chuyện gì nóng, lỡ có việc liên quan đến mình thì sao?",
+    "mentalSwitch": "95% nội dung nhóm chat là nhiễu sóng. Nếu thực sự cháy nhà hoặc cần tôi gấp, họ sẽ gọi điện trực tiếp.",
+    "microAction": "Bấm tắt thông báo (Mute) nhóm chat trong 8 tiếng và ghi 1 dòng ra giấy nháp: 'Check nhóm lúc 11h30'.",
+    "identityLock": "Tôi tiêu thụ tín hiệu giá trị, không chạy theo tiếng ồn đám đông.",
+    "psychTerm": "Hiệu ứng dang dở (Zeigarnik Effect)",
+    "psychExplain": "Não cực kỳ khó chịu với các dấu chấm đỏ chưa đọc. Ghi ra giấy nháp '11h30 kiểm tra' giúp não yên tâm đóng vòng lặp đó lại ngay lập tức."
+  },
+  {
+    "id": "msg-4",
+    "category": "message",
+    "trigger": "Người khác nhắn tin giục giã: 'Ê sao nãy giờ không thấy rep?', đòi hỏi sự chú ý ngay lập tức.",
+    "defaultBrain": "Chết rồi họ khó chịu rồi, phải xin lỗi rối rít và dừng việc mình lại để lo cho họ ngay.",
+    "mentalSwitch": "Sự vội vàng của người khác không đồng nghĩa với tình huống khẩn cấp của tôi. Không cần xin lỗi vì đang làm việc nghiêm túc.",
+    "microAction": "Đến đúng khung giờ xử lý theo lô, trả lời bình tĩnh 2 câu: 'Mình vừa trong ca tập trung không mở máy. Về việc bạn hỏi thì...'",
+    "identityLock": "Tôi giữ ranh giới bình thản và dạy người khác cách tôn trọng thời gian của tôi.",
+    "psychTerm": "Lịch trình của người khác (Other People's Agenda)",
+    "psychExplain": "Hộp thư đến thực chất là danh sách việc người khác muốn bạn làm. Nếu bạn luôn bỏ việc của mình để đáp ứng ngay, bạn đang sống thay cuộc đời họ."
+  },
+  {
+    "id": "msg-5",
+    "category": "message",
+    "trigger": "Thói quen check điện thoại vô thức mỗi khi vừa nghỉ giữa hiệp gym hoặc vừa xong một đầu việc.",
+    "defaultBrain": "Nghỉ 2 phút chẳng biết làm gì, mở máy lướt tin nhắn một xíu cho đỡ trống trải.",
+    "mentalSwitch": "Khoảng nghỉ là lúc não tổng hợp kiến thức và hồi phục năng lượng, không phải lúc đổ thêm thông tin rác vào đầu.",
+    "microAction": "Để nguyên điện thoại trong túi, đứng dậy vươn vai, nhìn ra xa và hít thở chậm 5 nhịp.",
+    "identityLock": "Tôi làm chủ cả những khoảng trống nhỏ nhất trong ngày.",
+    "psychTerm": "Củng cố ngắt quãng (Intermittent Reinforcement)",
+    "psychExplain": "Cơ chế giống hệt máy đánh bạc: vì thỉnh thoảng mở máy có tin nhắn thú vị, não tạo ra phản xạ tự động móc điện thoại ra kiểm tra liên tục."
+  },
+  {
+    "id": "msg-6",
+    "category": "message",
+    "trigger": "21h30 tối, vẫn còn vài tin nhắn lặt vặt chưa trả lời và muốn rep nốt cho 'xong việc' trước khi ngủ.",
+    "defaultBrain": "Trả lời nốt 3 tin này cho gọn hộp thư rồi ngủ cho thanh thản.",
+    "mentalSwitch": "Trả lời tin nhắn lúc 21h30 chỉ sinh thêm 3 tin nhắn mới lúc 21h35. Hộp thư không bao giờ thực sự trống — giấc ngủ mới là ưu tiên tuyệt đối.",
+    "microAction": "Bật chế độ Không làm phiền (Focus), cắm sạc điện thoại ngoài tầm với của giường và đóng ngày hôm nay lại.",
+    "identityLock": "Tôi khóa ranh giới thời gian để bảo vệ năng lượng cho 4h sáng mai.",
+    "psychTerm": "Trì hoãn giờ ngủ (Bedtime Procrastination)",
+    "psychExplain": "Tương tác tin nhắn muộn kích hoạt hệ thần kinh giao cảm và ánh sáng xanh ức chế melatonin, phá hủy trực tiếp chất lượng giấc ngủ sâu."
+  },
+  {
+    "id": "grow-1",
+    "category": "growth",
+    "trigger": "Cảm giác nhàm chán khi phải lặp đi lặp lại việc đọc sách, học kỹ năng và tập luyện mỗi ngày.",
+    "defaultBrain": "Ngày nào cũng lặp lại y hệt nhau chán quá, chẳng thấy đột phá gì rõ rệt cả.",
+    "mentalSwitch": "Sự nhàm chán là cái giá bắt buộc của lãi kép. Người nghiệp dư tìm kiếm sự phấn khích, người chuyên nghiệp yêu sự lặp lại chuẩn xác.",
+    "microAction": "Đặt đồng hồ 20 phút, mở đúng tài liệu đang học dở và tập trung cải thiện 1 chi tiết nhỏ nhất.",
+    "identityLock": "Tôi là cỗ máy lãi kép kiên trì vượt qua sự nhàm chán.",
+    "psychTerm": "Thung lũng thất vọng (Plateau of Latent Potential)",
+    "psychExplain": "Kết quả phát triển bản thân không tăng tuyến tính mà tích tụ ngầm rất lâu trước khi bùng nổ. Hầu hết mọi người bỏ cuộc ngay trước ngưỡng bùng nổ."
+  },
+  {
+    "id": "grow-2",
+    "category": "growth",
+    "trigger": "Trì hoãn một việc khó, quan trọng (học kỹ năng lõi, viết lách, làm dự án) bằng cách đi dọn dẹp hoặc làm việc vặt.",
+    "defaultBrain": "Để mình dọn bàn, trả lời vài tin nhắn cho gọn gàng rồi mới vào làm việc lớn cho tập trung.",
+    "mentalSwitch": "Làm việc vặt để né việc khó là sự trì hoãn trá hình. Cảm giác ngại bắt đầu sẽ biến mất sau đúng 2 phút chạm tay vào việc.",
+    "microAction": "Đóng mọi tab thừa, đặt hẹn giờ đúng 10 phút và chỉ cam kết viết/làm những dòng đầu tiên thật xấu cũng được.",
+    "identityLock": "Tôi tấn công việc khó nhất trước khi làm bất kỳ việc vặt nào.",
+    "psychTerm": "Năng lượng kích hoạt (Activation Energy)",
+    "psychExplain": "Phần tốn sức nhất của mọi việc khó là giây phút khởi động. Chia nhỏ mục tiêu xuống còn 10 phút giúp giảm mạnh sức ỳ của não bộ."
+  },
+  {
+    "id": "grow-3",
+    "category": "growth",
+    "trigger": "So sánh bản thân với người khác khi thấy họ khoe thành tích nhanh trên mạng xã hội.",
+    "defaultBrain": "Người ta giỏi và đi nhanh quá, còn mình cứ cặm cụi từng bước nhỏ thế này bao giờ mới bằng?",
+    "mentalSwitch": "Tôi đang xây nền móng dài hạn, không chạy đua tiếng ồn. Phép so sánh duy nhất có nghĩa là tôi hôm nay so với tôi 30 ngày trước.",
+    "microAction": "Đóng ngay ứng dụng mạng xã hội, mở sổ ghi lại 1 kỹ năng cụ thể mình đã tiến bộ hơn tháng trước.",
+    "identityLock": "Tôi chỉ cạnh tranh với phiên bản hôm qua của chính mình.",
+    "psychTerm": "Thiên kiến so sánh xã hội (Social Comparison)",
+    "psychExplain": "Bạn đang lấy 'hậu trường vất vả' của bản thân đi so với 'sân khấu đã qua chỉnh sửa' của người khác, gây ra mất tập trung và tự ti vô ích."
+  },
+  {
+    "id": "grow-4",
+    "category": "growth",
+    "trigger": "Mất đà sau một ngày lỡ bỏ tập hoặc bỏ học, nảy sinh tâm lý muốn buông luôn cả tuần.",
+    "defaultBrain": "Đứt chuỗi rồi, tuần này coi như hỏng. Đợi thứ Hai tuần sau bắt đầu lại cho tròn trịa.",
+    "mentalSwitch": "Bỏ lỡ 1 ngày là tai nạn, bỏ lỡ 2 ngày liên tiếp là bắt đầu một thói quen xấu mới. Luật tối thượng: Không bao giờ bỏ lỡ 2 lần liền.",
+    "microAction": "Làm ngay 1 hành động nối mạch kéo dài 5 phút ngay lúc này để chứng minh hệ thống vẫn đang chạy.",
+    "identityLock": "Tôi phục hồi ngay lập tức sau mỗi lần trượt nhịp.",
+    "psychTerm": "Hiệu ứng mặc kệ (What-the-Hell Effect)",
+    "psychExplain": "Khi lỡ vi phạm kỷ luật một lần, cảm giác thất vọng khiến não muốn buông xuôi hoàn toàn. Cắt đứt nó bằng cách quay lại ngay ở nhịp kế tiếp."
+  },
+  {
+    "id": "grow-5",
+    "category": "growth",
+    "trigger": "Hoàn hảo hóa quá mức trước khi làm: đọc thêm tài liệu, chỉnh sửa kế hoạch mãi mà chưa bắt tay thực hành.",
+    "defaultBrain": "Mình chưa đủ kiến thức và công cụ chuẩn, đợi chuẩn bị kỹ hơn chút nữa rồi làm một lần cho hoàn hảo.",
+    "mentalSwitch": "Hoàn hảo hóa là nỗi sợ thất bại đội lốt sự chỉn chu. Phiên bản nháp được tung ra hôm nay luôn thắng phiên bản hoàn hảo nằm trong đầu.",
+    "microAction": "Dừng tìm hiểu thêm. Dành 15 phút tới tạo ra bản nháp đầu tiên (Version 0.1) và xuất bản/thực hành ngay.",
+    "identityLock": "Tôi học nhanh nhất thông qua hành động thực tế, không phải qua tưởng tượng.",
+    "psychTerm": "Tê liệt phân tích (Analysis Paralysis)",
+    "psychExplain": "Nghiên cứu quá mức tạo cảm giác 'đang làm việc chăm chỉ' nhưng thực chất chỉ giúp bạn né tránh rủi ro bị sai hoặc bị đánh giá."
+  },
+  {
+    "id": "grow-6",
+    "category": "growth",
+    "trigger": "Cuối ngày mệt mỏi, muốn bỏ qua 3 phút phản tư để lên giường ngủ luôn cho nhanh.",
+    "defaultBrain": "Hôm nay chạy đủ việc rồi, tổng kết làm gì cho rườm rà, mai tính tiếp.",
+    "mentalSwitch": "Trải nghiệm không được phản tư sẽ không biến thành trí tuệ. 3 phút nhìn lại là cách tôi nâng cấp phiên bản mới cho Mindset OS mỗi đêm.",
+    "microAction": "Tự hỏi và trả lời nhanh 2 câu: 'Hôm nay tôi đã thắng ở điểm ma sát nào?' và 'Ngày mai tôi tối ưu thêm 1% gì?'.",
+    "identityLock": "Mỗi ngày kết thúc đều để lại một bản nâng cấp cho ngày mai.",
+    "psychTerm": "Vòng lặp siêu nhận thức (Metacognitive Loop)",
+    "psychExplain": "Khả năng lùi lại quan sát chính suy nghĩ và hành vi của mình giúp bạn sửa lỗi hệ thống nhanh gấp nhiều lần so với việc chỉ lặp lại theo quán tính."
+  }
+]
