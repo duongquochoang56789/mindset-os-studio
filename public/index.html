@@ -226,6 +226,292 @@
       gap: 14px;
     }
 
+    /* Progress Deck Bar (Lovable visual study tracker) */
+    .tc-progress-panel {
+      position: relative;
+      border-radius: 20px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      background:
+        radial-gradient(70% 140% at 8% 0%, rgba(91, 154, 255, 0.16), transparent 60%),
+        radial-gradient(60% 120% at 94% 100%, rgba(52, 211, 153, 0.12), transparent 62%),
+        rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .tc-progress-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .tc-progress-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 220px;
+      flex: 1;
+    }
+    .tc-progress-eyebrow {
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #8cc0ff;
+    }
+    .tc-progress-hint {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #f5f5f7;
+      line-height: 1.4;
+    }
+    .tc-progress-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .tc-progress-stats {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .tc-progress-track {
+      width: 100%;
+      height: 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .tc-progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #5b9aff 0%, #818cf8 48%, #34d399 100%);
+      box-shadow: 0 0 18px rgba(91, 154, 255, 0.55);
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .tc-progress-sub {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: #a6a6b4;
+    }
+    .tc-progress-sub strong { color: #ffffff; }
+    .tc-btn-done {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid transparent;
+      background: linear-gradient(135deg, #5b9aff 0%, #2f6fed 100%);
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(47, 111, 237, 0.38);
+      transition: transform 0.14s ease, filter 0.14s ease;
+      white-space: nowrap;
+    }
+    .tc-btn-done:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .tc-btn-done.ghost {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 255, 255, 0.16);
+      box-shadow: none;
+      color: #e4e4ee;
+    }
+    .tc-btn-done.ghost:hover { background: rgba(255, 255, 255, 0.14); color: #ffffff; }
+    .tc-btn-done.danger-armed {
+      background: rgba(255, 107, 98, 0.24);
+      border-color: rgba(255, 107, 98, 0.6);
+      color: #ffd5d2;
+      box-shadow: none;
+    }
+    .tc-btn-done:disabled { opacity: 0.42; cursor: default; transform: none; }
+    .tc-btn-done.is-mastered {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      border-color: transparent;
+      color: #ffffff;
+      box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+    }
+    .tc-btn-done.is-mastered.undo {
+      background: rgba(52, 211, 153, 0.16);
+      border-color: rgba(52, 211, 153, 0.45);
+      color: #86efac;
+      box-shadow: none;
+    }
+
+    /* Status pills & mini progress bar on each Thinking Card */
+    .tc-card-status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .tc-card-index {
+      font-size: 11px;
+      font-weight: 700;
+      color: #868694;
+      letter-spacing: 0.02em;
+    }
+    .tc-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      color: #b2b2be;
+    }
+    .tc-status-pill.is-opened {
+      background: rgba(91, 154, 255, 0.2);
+      border-color: rgba(91, 154, 255, 0.48);
+      color: #b8d4ff;
+    }
+    .tc-status-pill.is-mastered {
+      background: rgba(52, 211, 153, 0.2);
+      border-color: rgba(52, 211, 153, 0.52);
+      color: #6ee7b7;
+    }
+    .lv-card-progress {
+      width: 100%;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      margin-top: 2px;
+    }
+    .lv-card-progress > span {
+      display: block;
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #5b9aff, #34d399);
+      transition: width 0.3s ease;
+    }
+    .lv-thinking-card.is-opened {
+      border-color: rgba(91, 154, 255, 0.42);
+    }
+    .lv-thinking-card.is-mastered {
+      border-color: rgba(52, 211, 153, 0.55);
+      box-shadow: 0 20px 54px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(52, 211, 153, 0.2);
+    }
+    .filter-pill .pill-cnt {
+      display: inline-block;
+      margin-left: 3px;
+      opacity: 0.78;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Modal flip reveal state */
+    .tc-modal-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .tc-modal-note {
+      font-size: 12px;
+      color: #9e9eac;
+    }
+    .tc-lock-region {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    /* Locked doorway state: show "Não mặc định" full-width + frosted CTA, blur master column & steps */
+    .tc-lock-region.locked {
+      min-height: 230px;
+    }
+    .tc-lock-region.locked #tcModalReframe {
+      grid-template-columns: 1fr !important;
+    }
+    .tc-lock-region.locked .lv-reframe-box.is-master,
+    .tc-lock-region.locked #tcModalSteps {
+      filter: blur(5px);
+      opacity: 0.24;
+      pointer-events: none;
+      user-select: none;
+    }
+    .tc-flip-overlay {
+      display: none;
+      position: absolute;
+      inset: 74px 0 8px;
+      z-index: 4;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 10px;
+      text-align: center;
+      padding: 14px;
+      border-radius: 18px;
+      background: rgba(16, 13, 24, 0.52);
+      border: 1px dashed rgba(255, 255, 255, 0.18);
+    }
+    .tc-lock-region.locked .tc-flip-overlay { display: flex; }
+    .tc-flip-overlay p {
+      margin: 0;
+      font-size: 12.5px;
+      color: #d4d4e0;
+      max-width: 380px;
+      line-height: 1.45;
+    }
+    .tc-modal-bg {
+      align-items: flex-start !important;
+      overflow-y: auto;
+      padding: 22px 16px !important;
+    }
+    .tc-modal {
+      margin: auto 0;
+      max-height: none !important;
+    }
+    .tc-next-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.09);
+      margin-top: 2px;
+    }
+    #homeToast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(70px);
+      background: #f5f5f7;
+      color: #111827;
+      padding: 9px 17px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      z-index: 1200;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.24s ease;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
+    }
+    #homeToast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
     @media (max-width: 900px) {
       .home-sub-grid { grid-template-columns: 1fr; }
     }
@@ -234,6 +520,9 @@
       .lv-home-hero { padding: 26px 12px 18px; }
       .home-footer-card { padding: 18px 16px; }
       .tc-modal-hero, .tc-modal-body { padding: 16px; }
+      .tc-progress-panel { padding: 14px; }
+      .tc-progress-actions { width: 100%; }
+      .tc-progress-actions .tc-btn-done { flex: 1; }
     }
   </style>
 </head>
@@ -312,8 +601,8 @@
     <section id="thinking-cards" class="lv-gallery-panel" aria-labelledby="thinkingCardsHeading">
       <div class="lv-section-head">
         <div>
-          <h2 id="thinkingCardsHeading">Thư viện Thẻ Tư Duy — Chọn thẻ để lật lớp &amp; luyện hành động</h2>
-          <p>Bấm vào bất kỳ thẻ nào để học nhanh theo cấu trúc 5 lớp, hoặc luyện toàn màn hình.</p>
+          <h2 id="thinkingCardsHeading">Thư viện Thẻ Tư Duy — Lật mở, nắm thẻ &amp; lưu tiến độ thật</h2>
+          <p>Bấm vào bất kỳ thẻ nào để lật mở Não làm chủ &amp; 4 bước hành động. Tiến độ được lưu tự động trên máy.</p>
         </div>
         <div class="pill-row" id="homeProgressPills">
           <span class="lv-mini-pill">Tiến độ 7 ngày: <strong id="osProgressBadge" style="color:#4ade80;">0 / 7 ngày</strong></span>
@@ -321,18 +610,45 @@
         </div>
       </div>
 
+      <!-- LOVABLE VISUAL PROGRESS DECK BAR -->
+      <div class="tc-progress-panel" aria-label="Bảng tiến độ học Thẻ Tư Duy">
+        <div class="tc-progress-top">
+          <div class="tc-progress-title-wrap">
+            <span class="tc-progress-eyebrow">✦ Study Deck Progress</span>
+            <div id="tcProgressHint" class="tc-progress-hint">Bắt đầu bằng 1 thẻ — mỗi thẻ chỉ mất ~2 phút lật mở và nắm.</div>
+          </div>
+          <div class="tc-progress-actions">
+            <div class="tc-progress-stats">
+              <span class="tc-status-pill is-mastered" id="tcProgressStats">0 / 6 đã nắm · 0%</span>
+            </div>
+            <button id="tcContinueBtn" type="button" class="tc-btn-done">Học tiếp thẻ tiếp theo →</button>
+            <button id="tcResetBtn" type="button" class="tc-btn-done ghost small" style="display:none;">↺ Đặt lại</button>
+          </div>
+        </div>
+        <div class="tc-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="tcProgressTrack">
+          <div id="tcProgressBar" class="tc-progress-fill"></div>
+        </div>
+        <div class="tc-progress-sub">
+          <span>Đã lật mở: <strong id="tcOpenedCount">0 / 6</strong> &nbsp;·&nbsp; Đã nắm: <strong id="tcMasteredCount">0 / 6</strong></span>
+          <span>Phím tắt trong thẻ: <span class="kbd-hint">Space</span> lật · <span class="kbd-hint">M</span> nắm · <span class="kbd-hint">←</span><span class="kbd-hint">→</span> chuyển thẻ</span>
+        </div>
+      </div>
+
       <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px;">
         <div class="pill-row" id="thinkingFilterBar" role="tablist" aria-label="Lọc Thẻ Tư Duy">
-          <button type="button" class="filter-pill active" data-hcard="all">Tất cả thẻ tư duy (6)</button>
-          <button type="button" class="filter-pill" data-hcard="pillar">3 Trụ cột nền tảng</button>
-          <button type="button" class="filter-pill" data-hcard="system">Lộ trình 5 lớp &amp; Ma sát</button>
+          <button type="button" class="filter-pill active" data-hcard="all">Tất cả <span class="pill-cnt">(6)</span></button>
+          <button type="button" class="filter-pill" data-hcard="pillar">3 Trụ cột</button>
+          <button type="button" class="filter-pill" data-hcard="system">5 lớp &amp; Ma sát</button>
+          <button type="button" class="filter-pill" data-hcard="unopened">Chưa mở <span class="pill-cnt" id="cntUnopened">(6)</span></button>
+          <button type="button" class="filter-pill" data-hcard="opened">Đang học <span class="pill-cnt" id="cntOpened">(0)</span></button>
+          <button type="button" class="filter-pill" data-hcard="mastered">Đã nắm <span class="pill-cnt" id="cntMastered">(0)</span></button>
         </div>
         <a href="./mindset-flashcards.html" style="font-size:13px;font-weight:700;color:#e5e7eb;text-decoration:none;">Mở 18 Flashcards đầy đủ →</a>
       </div>
 
       <div class="lv-thinking-grid" id="thinkingCardsGrid">
         <!-- Card 1: Gym 4h sáng -->
-        <button type="button" class="lv-thinking-card thinking-card-btn" data-tcard="gym-4am" data-hgroup="pillar">
+        <button type="button" class="lv-thinking-card thinking-card-btn" data-tcard="gym-4am" data-hgroup="pillar" data-hindex="0">
           <div class="lv-card-visual t-cyan">
             <div class="lv-visual-top">
               <span class="lv-card-kicker">✦ Trụ cột 01 · Gym 4h sáng</span>
@@ -341,18 +657,23 @@
             <div class="lv-visual-quote">“5 giây đầu tiên chân chạm sàn — phần còn lại chỉ là thực thi.”</div>
           </div>
           <div class="lv-card-body">
+            <div class="tc-card-status-row">
+              <span class="tc-card-index">Thẻ 01 / 06</span>
+              <span class="tc-status-pill" data-tc-pill="gym-4am">Chưa mở</span>
+            </div>
             <h3 class="lv-card-title">Thẻ tư duy Quyền ưu tiên nội tại — Dậy 4h không thương lượng</h3>
             <p class="lv-card-desc">Tách quyết định dậy sớm khỏi lúc cơ thể đang mệt bằng cách chốt sổ từ 21h30 tối hôm trước.</p>
             <div class="lv-reframe-pair">
               <div class="lv-reframe-box is-default"><span class="lv-rf-label">Não mặc định</span><span>“Sáng mai dậy hẵng tính, ngủ thêm 5 phút.”</span></div>
               <div class="lv-reframe-box is-master"><span class="lv-rf-label">Não làm chủ</span><span>“Quyết định đã khóa tối qua — 4h sáng chỉ chạm sàn 3s.”</span></div>
             </div>
+            <div class="lv-card-progress" aria-hidden="true"><span data-tc-bar="gym-4am"></span></div>
             <div class="lv-card-foot"><span>Lật chi tiết thẻ tư duy →</span><span>Nguyên lý 01</span></div>
           </div>
         </button>
 
         <!-- Card 2: Độc lập tin nhắn -->
-        <button type="button" class="lv-thinking-card thinking-card-btn" data-tcard="msg-async" data-hgroup="pillar">
+        <button type="button" class="lv-thinking-card thinking-card-btn" data-tcard="msg-async" data-hgroup="pillar" data-hindex="1">
           <div class="lv-card-visual t-rose">
             <div class="lv-visual-top">
               <span class="lv-card-kicker">✦ Trụ cột 02 · Độc lập tin nhắn</span>
@@ -361,18 +682,23 @@
             <div class="lv-visual-quote">“Tin nhắn là dữ liệu bất đồng bộ — không phải mệnh lệnh cuộc đời.”</div>
           </div>
           <div class="lv-card-body">
+            <div class="tc-card-status-row">
+              <span class="tc-card-index">Thẻ 02 / 06</span>
+              <span class="tc-status-pill" data-tc-pill="msg-async">Chưa mở</span>
+            </div>
             <h3 class="lv-card-title">Thẻ tư duy Giao tiếp bất đồng bộ — Xử lý theo lô 11h30 &amp; 17h30</h3>
             <p class="lv-card-desc">Cắt phản xạ chiều lòng (People-Pleasing) và giải phóng băng thông trước Dư chấn chú ý.</p>
             <div class="lv-reframe-pair">
               <div class="lv-reframe-box is-default"><span class="lv-rf-label">Não mặc định</span><span>“Để 3 tiếng chưa rep sợ người ta giận.”</span></div>
               <div class="lv-reframe-box is-master"><span class="lv-rf-label">Não làm chủ</span><span>“Cháy nhà họ gọi điện; tin chữ chờ khung giờ Batch.”</span></div>
             </div>
+            <div class="lv-card-progress" aria-hidden="true"><span data-tc-bar="msg-async"></span></div>
             <div class="lv-card-foot"><span>Lật chi tiết thẻ tư duy →</span><span>Nguyên lý 02</span></div>
           </div>
         </button>
 
         <!-- Card 3: Phát triển liên tục -->
-        <button type="button" class="lv-thinking-card thinking-card-btn" data-tcard="growth-compound" data-hgroup="pillar">
+        <button type="button" class="lv-thinking-card thinking-card-btn" data-tcard="growth-compound" data-hgroup="pillar" data-hindex="2">
           <div class="lv-card-visual t-aurora">
             <div class="lv-visual-top">
               <span class="lv-card-kicker">✦ Trụ cột 03 · Phát triển liên tục</span>
@@ -381,18 +707,23 @@
             <div class="lv-visual-quote">“Không bao giờ bỏ lỡ 2 ngày liên tiếp — lãi kép nằm ở chuỗi.”</div>
           </div>
           <div class="lv-card-body">
+            <div class="tc-card-status-row">
+              <span class="tc-card-index">Thẻ 03 / 06</span>
+              <span class="tc-status-pill" data-tc-pill="growth-compound">Chưa mở</span>
+            </div>
             <h3 class="lv-card-title">Thẻ tư duy Chuỗi không đứt quãng — Vượt Thung lũng thất vọng</h3>
             <p class="lv-card-desc">Yêu sự lặp lại nhàm chán và dùng Luật 2 phút cắt trì hoãn trước khi não kịp đàm phán.</p>
             <div class="lv-reframe-pair">
               <div class="lv-reframe-box is-default"><span class="lv-rf-label">Não mặc định</span><span>“Lỡ 1 hôm rồi, tuần này nghỉ luôn thứ Hai làm lại.”</span></div>
               <div class="lv-reframe-box is-master"><span class="lv-rf-label">Não làm chủ</span><span>“Sai 1 nhịp là tai nạn — hôm sau khởi động 2 phút.”</span></div>
             </div>
+            <div class="lv-card-progress" aria-hidden="true"><span data-tc-bar="growth-compound"></span></div>
             <div class="lv-card-foot"><span>Lật chi tiết thẻ tư duy →</span><span>Nguyên lý 04</span></div>
           </div>
         </button>
 
         <!-- Card 4: Hành trình 4 chặng 24h -->
-        <button type="button" class="lv-thinking-card thinking-card-btn" data-tcard="system-journey" data-hgroup="system">
+        <button type="button" class="lv-thinking-card thinking-card-btn" data-tcard="system-journey" data-hgroup="system" data-hindex="3">
           <div class="lv-card-visual t-indigo">
             <div class="lv-visual-top">
               <span class="lv-card-kicker">✦ Thẻ Hệ điều hành · Lớp 2</span>
@@ -401,18 +732,23 @@
             <div class="lv-visual-quote">“Thiết lập trước → 5s ma sát → Tự điều hướng → Neo bản sắc.”</div>
           </div>
           <div class="lv-card-body">
+            <div class="tc-card-status-row">
+              <span class="tc-card-index">Thẻ 04 / 06</span>
+              <span class="tc-status-pill" data-tc-pill="system-journey">Chưa mở</span>
+            </div>
             <h3 class="lv-card-title">Thẻ tư duy Chu trình 24 giờ — Kiến trúc 4 chặng hành động</h3>
             <p class="lv-card-desc">Mỗi khoảnh khắc ma sát có một câu chuyển mạch và đòn bẩy môi trường đi kèm.</p>
             <div class="lv-reframe-pair">
               <div class="lv-reframe-box is-default"><span class="lv-rf-label">Não mặc định</span><span>“Dựa vào ý chí gồng gánh khi cảm hứng tụt.”</span></div>
               <div class="lv-reframe-box is-master"><span class="lv-rf-label">Não làm chủ</span><span>“Thiết kế môi trường trước để lúc mệt không cần ý chí.”</span></div>
             </div>
+            <div class="lv-card-progress" aria-hidden="true"><span data-tc-bar="system-journey"></span></div>
             <div class="lv-card-foot"><span>Lật chi tiết thẻ tư duy →</span><span>Lớp 2</span></div>
           </div>
         </button>
 
         <!-- Card 5: Phòng tập ma sát -->
-        <button type="button" class="lv-thinking-card thinking-card-btn" data-tcard="system-sim" data-hgroup="system">
+        <button type="button" class="lv-thinking-card thinking-card-btn" data-tcard="system-sim" data-hgroup="system" data-hindex="4">
           <div class="lv-card-visual t-green">
             <div class="lv-visual-top">
               <span class="lv-card-kicker">✦ Thẻ Phản xạ · Lớp 4</span>
@@ -421,18 +757,23 @@
             <div class="lv-visual-quote">“Tập dượt trước khi gặp ma sát thật — phản xạ đi trước cảm xúc.”</div>
           </div>
           <div class="lv-card-body">
+            <div class="tc-card-status-row">
+              <span class="tc-card-index">Thẻ 05 / 06</span>
+              <span class="tc-status-pill" data-tc-pill="system-sim">Chưa mở</span>
+            </div>
             <h3 class="lv-card-title">Thẻ tư duy Phòng tập Ma sát nhận thức — Chấm điểm làm chủ 100</h3>
             <p class="lv-card-desc">Mô phỏng tiếng chuông 4h, tin nhắn 4h30 và nhóm chat nổ 20 tin ngay giữa Deep Work.</p>
             <div class="lv-reframe-pair">
               <div class="lv-reframe-box is-default"><span class="lv-rf-label">Não mặc định</span><span>“Để tới lúc gặp thử thách rồi tính sau.”</span></div>
               <div class="lv-reframe-box is-master"><span class="lv-rf-label">Não làm chủ</span><span>“Tập trước phản xạ trong lúc bình tĩnh để chọn đúng ngay lập tức.”</span></div>
             </div>
+            <div class="lv-card-progress" aria-hidden="true"><span data-tc-bar="system-sim"></span></div>
             <div class="lv-card-foot"><span>Lật chi tiết thẻ tư duy →</span><span>Lớp 4</span></div>
           </div>
         </button>
 
         <!-- Card 6: Giao thức 7 ngày -->
-        <button type="button" class="lv-thinking-card thinking-card-btn" data-tcard="system-protocol" data-hgroup="system">
+        <button type="button" class="lv-thinking-card thinking-card-btn" data-tcard="system-protocol" data-hgroup="system" data-hindex="5">
           <div class="lv-card-visual t-amber">
             <div class="lv-visual-top">
               <span class="lv-card-kicker">✦ Thẻ Cài đặt · Lớp 5</span>
@@ -441,12 +782,17 @@
             <div class="lv-visual-quote">“Mỗi ngày một nhiệm vụ nhỏ — lưu tiến độ thật trên máy.”</div>
           </div>
           <div class="lv-card-body">
+            <div class="tc-card-status-row">
+              <span class="tc-card-index">Thẻ 06 / 06</span>
+              <span class="tc-status-pill" data-tc-pill="system-protocol">Chưa mở</span>
+            </div>
             <h3 class="lv-card-title">Thẻ tư duy Giao thức Cài đặt 7 Ngày — Biến lý thuyết thành phản xạ</h3>
             <p class="lv-card-desc">Checklist tuyến tính 1 đường thẳng từ Ngày 1 dọn đường băng tới Ngày 7 xuất JSON sao lưu.</p>
             <div class="lv-reframe-pair">
               <div class="lv-reframe-box is-default"><span class="lv-rf-label">Não mặc định</span><span>“Đọc xong thấy hay nhưng 2 ngày sau quên sạch.”</span></div>
               <div class="lv-reframe-box is-master"><span class="lv-rf-label">Não làm chủ</span><span>“Tick 7 ngày liên tiếp để cài vào bản sắc mới.”</span></div>
             </div>
+            <div class="lv-card-progress" aria-hidden="true"><span data-tc-bar="system-protocol"></span></div>
             <div class="lv-card-foot"><span>Lật chi tiết thẻ tư duy →</span><span>Lớp 5</span></div>
           </div>
         </button>
@@ -495,25 +841,58 @@
 
   <!-- INLINE THINKING CARD STUDY MODAL -->
   <div id="tcModalBg" class="tc-modal-bg" role="dialog" aria-modal="true" aria-labelledby="tcModalTitle">
-    <div class="tc-modal">
+    <div class="tc-modal" id="tcModalCard">
       <div id="tcModalHero" class="tc-modal-hero">
         <button id="tcModalClose" class="tc-modal-close" type="button" aria-label="Đóng thẻ">✕</button>
-        <span id="tcModalKicker" class="lv-card-kicker" style="margin-bottom:10px;">THẺ TƯ DUY</span>
+        <div class="tc-modal-bar" style="padding-right:38px;margin-bottom:10px;">
+          <span id="tcModalKicker" class="lv-card-kicker">THẺ TƯ DUY</span>
+          <span id="tcModalCounter" class="tc-card-index" style="color:rgba(255,255,255,0.82);">Thẻ 1 / 6</span>
+        </div>
         <h2 id="tcModalTitle" style="margin:0 0 8px;font-size:clamp(1.25rem,2.4vw,1.65rem);font-weight:800;letter-spacing:-0.025em;line-height:1.25;position:relative;z-index:1;"></h2>
         <p id="tcModalQuote" style="margin:0;font-size:14px;color:rgba(255,255,255,0.92);line-height:1.5;position:relative;z-index:1;"></p>
       </div>
       <div class="tc-modal-body">
-        <div class="lv-reframe-pair" id="tcModalReframe"></div>
-        <div id="tcModalSteps" style="display:flex;flex-direction:column;gap:9px;"></div>
-        <div id="tcModalFooter" style="display:flex;flex-wrap:wrap;gap:8px;padding-top:6px;"></div>
+        <div class="pill-row" style="justify-content:space-between;">
+          <div class="pill-row">
+            <span id="tcModalStatusPill" class="tc-status-pill">Chưa mở</span>
+            <span id="tcModalSyncHint" class="tc-modal-note"></span>
+          </div>
+          <span id="tcModalProgressLabel" class="tc-modal-note" style="font-weight:700;color:#8cc0ff;">0 / 6 đã nắm</span>
+        </div>
+        <div class="lv-card-progress" style="height:5px;margin:0;"><span id="tcModalProgressBar"></span></div>
+
+        <div id="tcLockRegion" class="tc-lock-region">
+          <div class="lv-reframe-pair" id="tcModalReframe" style="margin:0;"></div>
+          <div class="tc-flip-overlay" id="tcFlipOverlay">
+            <button id="tcFlipRevealBtn" type="button" class="tc-btn-done">⟳ Lật mở Não làm chủ &amp; 4 bước hành động</button>
+            <p>Thử tự đoán trước trong 3 giây: lúc gặp ma sát thật, câu chuyển mạch Não làm chủ sẽ là gì? Bấm hoặc nhấn <span class="kbd-hint">Space</span> để lật mở.</p>
+          </div>
+          <div id="tcModalSteps" style="display:flex;flex-direction:column;gap:9px;"></div>
+        </div>
+
+        <div class="tc-modal-bar" style="padding-top:6px;border-top:1px solid rgba(255,255,255,0.09);">
+          <div class="pill-row">
+            <button id="tcModalDoneBtn" type="button" class="tc-btn-done">✓ Đã nắm thẻ này</button>
+            <button id="tcModalNextBtn" type="button" class="tc-btn-done ghost">Thẻ tiếp theo →</button>
+          </div>
+        </div>
+
+        <div class="tc-next-row" style="padding-top:4px;border-top:none;margin-top:0;">
+          <span class="tc-modal-note">Đi sâu hơn:</span>
+          <div id="tcModalFooter" class="pill-row"></div>
+        </div>
       </div>
     </div>
   </div>
 
+  <div id="homeToast" role="status" aria-live="polite"></div>
+
   <script>
     const THEME_KEY = "mindset_os_theme_v1";
-    // Lock unitary Lovable dark unless user explicitly toggles
+    const TC_STORAGE_KEY = "mindset_thinking_cards_progress_v1";
     document.documentElement.setAttribute("data-theme", "dark");
+
+    const TC_ORDER = ["gym-4am", "msg-async", "growth-compound", "system-journey", "system-sim", "system-protocol"];
 
     // Interactive Thinking Card data for instant study modal
     const THINKING_CARD_DATA = {
@@ -636,64 +1015,420 @@
       }
     };
 
-    function openThinkingCard(key) {
-      const d = THINKING_CARD_DATA[key];
+    /* =====================================================================
+       Local Study Progress State (LocalStorage) — 0 API needed
+       ===================================================================== */
+    function loadTcState() {
+      try {
+        var raw = JSON.parse(localStorage.getItem(TC_STORAGE_KEY) || "null");
+        if (raw && raw.cards && typeof raw.cards === "object") {
+          var clean = {};
+          TC_ORDER.forEach(function (k) {
+            var c = raw.cards[k] || {};
+            var mastered = Boolean(c.mastered);
+            var flipped = Boolean(c.flipped || mastered);
+            var opened = Boolean(c.opened || flipped);
+            clean[k] = {
+              opened: opened,
+              flipped: flipped,
+              mastered: mastered,
+              openedAt: c.openedAt || 0,
+              masteredAt: c.masteredAt || 0
+            };
+          });
+          return { lastCard: TC_ORDER.indexOf(raw.lastCard) >= 0 ? raw.lastCard : null, cards: clean };
+        }
+      } catch (e) {}
+      var fresh = {};
+      TC_ORDER.forEach(function (k) { fresh[k] = { opened: false, flipped: false, mastered: false, openedAt: 0, masteredAt: 0 }; });
+      return { lastCard: null, cards: fresh };
+    }
+
+    var tcState = loadTcState();
+    var tcActiveFilter = "all";
+    var tcModalIndex = -1;
+    var tcModalFlipped = false;
+    var tcResetArmed = false;
+    var tcResetTimer = null;
+
+    function saveTcState() {
+      try { localStorage.setItem(TC_STORAGE_KEY, JSON.stringify(tcState)); } catch (e) {}
+    }
+
+    function tcStats() {
+      var opened = 0, mastered = 0;
+      TC_ORDER.forEach(function (k) {
+        if (tcState.cards[k].opened) opened++;
+        if (tcState.cards[k].mastered) mastered++;
+      });
+      return { total: TC_ORDER.length, opened: opened, mastered: mastered, pct: Math.round((mastered / TC_ORDER.length) * 100) };
+    }
+
+    function showHomeToast(msg) {
+      var t = document.getElementById("homeToast");
+      if (!t) return;
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(window.__homeToastTimer);
+      window.__homeToastTimer = setTimeout(function () { t.classList.remove("show"); }, 2400);
+    }
+
+    function syncHomeBadges() {
+      // 1) Flashcards mastered
+      try {
+        var fcDeck = JSON.parse(localStorage.getItem("mindset_flashcards_deck_v2") || "null");
+        var totalCards = Array.isArray(fcDeck) ? fcDeck.length : 18;
+        var masteredObj = JSON.parse(localStorage.getItem("mindset_flashcards_mastered_v2") || "{}");
+        var mc = Object.values(masteredObj).filter(Boolean).length;
+        var fcEl = document.getElementById("fcProgressBadge");
+        if (fcEl) fcEl.textContent = mc + " / " + totalCards + " đã thấm";
+      } catch (e) {}
+      // 2) Mindset OS 7-day protocol
+      try {
+        var p7 = JSON.parse(localStorage.getItem("mindset_os_7day_progress_v1") || "{}");
+        var doneDays = Object.values(p7).filter(Boolean).length;
+        var osEl = document.getElementById("osProgressBadge");
+        if (osEl) osEl.textContent = Math.min(doneDays, 7) + " / 7 ngày";
+      } catch (e) {}
+    }
+
+    function syncBridgesFromCard(key, isMastered) {
+      // Meaningful, reversible bridges with other module localStorage keys
+      if (key === "system-sim") {
+        try {
+          var prev = JSON.parse(localStorage.getItem("mindset_os_7day_progress_v1") || "{}");
+          var next = Object.assign({}, prev);
+          if (isMastered) next[1] = true; else delete next[1];
+          localStorage.setItem("mindset_os_7day_progress_v1", JSON.stringify(next));
+          syncHomeBadges();
+        } catch (e) {}
+      } else if (key === "system-protocol") {
+        try {
+          var prevM = JSON.parse(localStorage.getItem("mindset_flashcards_mastered_v2") || "{}");
+          var nextM = Object.assign({}, prevM);
+          if (isMastered) nextM["gym-1"] = true; else delete nextM["gym-1"];
+          localStorage.setItem("mindset_flashcards_mastered_v2", JSON.stringify(nextM));
+          syncHomeBadges();
+        } catch (e) {}
+      }
+    }
+
+    function updateCardDOM() {
+      var s = tcStats();
+      TC_ORDER.forEach(function (k) {
+        var st = tcState.cards[k];
+        var card = document.querySelector('.thinking-card-btn[data-tcard="' + k + '"]');
+        var pill = document.querySelector('[data-tc-pill="' + k + '"]');
+        var bar = document.querySelector('[data-tc-bar="' + k + '"]');
+        var label = "Chưa mở";
+        var cls = "tc-status-pill";
+        var pct = 0;
+        if (st.mastered) {
+          label = "✓ Đã nắm";
+          cls = "tc-status-pill is-mastered";
+          pct = 100;
+        } else if (st.opened || st.flipped) {
+          label = "● Đang học";
+          cls = "tc-status-pill is-opened";
+          pct = 50;
+        }
+        if (pill) {
+          pill.className = cls;
+          pill.textContent = label;
+        }
+        if (bar) bar.style.width = pct + "%";
+        if (card) {
+          card.classList.toggle("is-opened", Boolean(st.opened || st.flipped));
+          card.classList.toggle("is-mastered", Boolean(st.mastered));
+        }
+      });
+
+      // Progress deck bar
+      var pctMastered = s.pct;
+      var barEl = document.getElementById("tcProgressBar");
+      if (barEl) barEl.style.width = pctMastered + "%";
+      var trackEl = document.getElementById("tcProgressTrack");
+      if (trackEl) trackEl.setAttribute("aria-valuenow", String(pctMastered));
+      document.getElementById("tcProgressStats").textContent = s.mastered + " / " + s.total + " đã nắm · " + pctMastered + "%";
+      document.getElementById("tcOpenedCount").textContent = s.opened + " / " + s.total;
+      document.getElementById("tcMasteredCount").textContent = s.mastered + " / " + s.total;
+
+      // Hint & continue button
+      var hintEl = document.getElementById("tcProgressHint");
+      var contBtn = document.getElementById("tcContinueBtn");
+      var resetBtn = document.getElementById("tcResetBtn");
+      if (s.mastered === s.total) {
+        hintEl.textContent = "🏆 Đã nắm trọn 6/6 Thẻ Tư Duy! Bấm mở lại bất kỳ thẻ nào để ôn nhanh hoặc đặt lại để học lại.";
+        contBtn.textContent = "↺ Ôn lại từ thẻ 1";
+      } else if (s.mastered > 0 || s.opened > 0) {
+        var nextIdx = TC_ORDER.findIndex(function (k) { return !tcState.cards[k].mastered; });
+        var nextCard = nextIdx >= 0 ? TC_ORDER[nextIdx] : TC_ORDER[0];
+        var nextNum = nextIdx + 1;
+        hintEl.textContent = "Đã nắm " + s.mastered + "/" + s.total + " thẻ · Gợi ý tiếp theo: Thẻ 0" + nextNum + " (" + THINKING_CARD_DATA[nextCard].kicker + ").";
+        contBtn.textContent = "Học tiếp Thẻ 0" + nextNum + " →";
+      } else {
+        hintEl.textContent = "Bắt đầu bằng 1 thẻ — mỗi thẻ chỉ mất ~2 phút lật mở và nắm.";
+        contBtn.textContent = "Học tiếp thẻ tiếp theo →";
+      }
+      var hasProgress = s.opened > 0 || s.mastered > 0;
+      resetBtn.style.display = hasProgress ? "inline-flex" : "none";
+      resetBtn.textContent = "↺ Đặt lại";
+      resetBtn.classList.remove("danger-armed");
+
+      // Filter counts
+      document.getElementById("cntUnopened").textContent = "(" + (s.total - s.opened) + ")";
+      document.getElementById("cntOpened").textContent = "(" + s.opened + ")";
+      document.getElementById("cntMastered").textContent = "(" + s.mastered + ")";
+
+      applyTcFilter();
+    }
+
+    function applyTcFilter() {
+      document.querySelectorAll("#thinkingCardsGrid .lv-thinking-card").forEach(function (card) {
+        var key = card.getAttribute("data-tcard");
+        var st = tcState.cards[key] || {};
+        var grp = card.getAttribute("data-hgroup");
+        var ok = true;
+        if (tcActiveFilter === "pillar" || tcActiveFilter === "system") ok = grp === tcActiveFilter;
+        else if (tcActiveFilter === "unopened") ok = !st.opened;
+        else if (tcActiveFilter === "opened") ok = Boolean(st.opened);
+        else if (tcActiveFilter === "mastered") ok = Boolean(st.mastered);
+        card.style.display = ok ? "" : "none";
+      });
+      var emptyEl = document.getElementById("tcFilterEmpty");
+      if (!emptyEl) {
+        emptyEl = document.createElement("div");
+        emptyEl.id = "tcFilterEmpty";
+        emptyEl.style.cssText = "grid-column:1/-1;text-align:center;padding:28px 16px;color:#98989f;font-size:13.5px;border:1px dashed rgba(255,255,255,0.14);border-radius:18px;";
+        document.getElementById("thinkingCardsGrid").appendChild(emptyEl);
+      }
+      var anyVisible = false;
+      document.querySelectorAll("#thinkingCardsGrid .lv-thinking-card").forEach(function (c) {
+        if (c.style.display !== "none") anyVisible = true;
+      });
+      if (!anyVisible) {
+        emptyEl.style.display = "block";
+        emptyEl.textContent = tcActiveFilter === "mastered"
+          ? "Chưa có thẻ nào đánh dấu đã nắm. Hãy chọn một thẻ và bấm “Đã nắm thẻ này”."
+          : "Tuyệt vời! Bạn đã mở toàn bộ 6 Thẻ Tư Duy rồi. Chọn “Tất cả” để ôn lại.";
+      } else {
+        emptyEl.style.display = "none";
+      }
+    }
+
+    function renderModal() {
+      var key = TC_ORDER[tcModalIndex];
+      var d = THINKING_CARD_DATA[key];
       if (!d) return;
-      const hero = document.getElementById("tcModalHero");
+      var st = tcState.cards[key];
+      var s = tcStats();
+
+      var hero = document.getElementById("tcModalHero");
       hero.className = "tc-modal-hero lv-card-visual " + d.themeClass;
       hero.style.minHeight = "170px";
       hero.style.borderRadius = "26px 26px 0 0";
       document.getElementById("tcModalKicker").textContent = d.kicker;
+      document.getElementById("tcModalCounter").textContent = "Thẻ " + (tcModalIndex + 1) + " / " + s.total;
       document.getElementById("tcModalTitle").textContent = d.title;
       document.getElementById("tcModalQuote").textContent = d.quote;
+
+      // Status pill & sync hint
+      var stPill = document.getElementById("tcModalStatusPill");
+      var syncHint = document.getElementById("tcModalSyncHint");
+      if (st.mastered) {
+        stPill.className = "tc-status-pill is-mastered";
+        stPill.textContent = "✓ Đã nắm thẻ này";
+      } else if (st.flipped) {
+        stPill.className = "tc-status-pill is-opened";
+        stPill.textContent = "● Đang học (đã lật mở)";
+      } else {
+        stPill.className = "tc-status-pill is-opened";
+        stPill.textContent = "● Đang mở (chưa lật)";
+      }
+      syncHint.textContent = st.mastered ? "Đã lưu vào tiến độ thẻ trên trình duyệt." : "";
+
+      document.getElementById("tcModalProgressLabel").textContent = s.mastered + " / " + s.total + " đã nắm (" + s.pct + "%)";
+      document.getElementById("tcModalProgressBar").style.width = s.pct + "%";
+
       document.getElementById("tcModalReframe").innerHTML =
         '<div class="lv-reframe-box is-default"><span class="lv-rf-label">Não mặc định</span><span>' + d.defaultView + '</span></div>' +
         '<div class="lv-reframe-box is-master"><span class="lv-rf-label">Não làm chủ</span><span>' + d.masterView + '</span></div>';
-      let stepsHtml = '<div class="lv-mini-pill" style="align-self:flex-start;">Cơ chế nền: ' + d.term + '</div>';
-      d.steps.forEach(function (s, i) {
-        stepsHtml += '<div class="home-step-box"><strong>' + (i + 1) + '. ' + s[0] + '</strong>' + s[1] + '</div>';
+      var stepsHtml = '<div class="lv-mini-pill" style="align-self:flex-start;">Cơ chế nền: ' + d.term + '</div>';
+      d.steps.forEach(function (step, i) {
+        stepsHtml += '<div class="home-step-box"><strong>' + (i + 1) + '. ' + step[0] + '</strong>' + step[1] + '</div>';
       });
       document.getElementById("tcModalSteps").innerHTML = stepsHtml;
-      document.getElementById("tcModalFooter").innerHTML = "";
+
+      // Doorway-first flip lock for cards not yet flipped/revealed
+      var lockRegion = document.getElementById("tcLockRegion");
+      var isLocked = !st.flipped;
+      lockRegion.classList.toggle("locked", isLocked);
+      document.getElementById("tcFlipRevealBtn").textContent = "⟳ Lật mở Não làm chủ & 4 bước hành động";
+      tcModalFlipped = !isLocked && st.flipped;
+
+      // Done button text & state
+      var doneBtn = document.getElementById("tcModalDoneBtn");
+      if (st.mastered) {
+        doneBtn.className = "tc-btn-done is-mastered undo";
+        doneBtn.textContent = "↺ Bỏ đánh dấu đã nắm";
+      } else {
+        doneBtn.className = "tc-btn-done";
+        doneBtn.textContent = "✓ Đã nắm thẻ này";
+      }
+
+      // Next card button
+      var nextIdx = (tcModalIndex + 1) % s.total;
+      document.getElementById("tcModalNextBtn").textContent = "Thẻ tiếp (" + (nextIdx + 1) + "/" + s.total + ") →";
+
+      // Deep links footer
+      var footer = document.getElementById("tcModalFooter");
+      footer.innerHTML = "";
       d.actions.forEach(function (a) {
         var el = document.createElement("a");
-        el.className = "ios-btn" + (a.primary ? " primary" : "");
+        el.className = "ios-btn small" + (a.primary ? " primary" : "");
         el.setAttribute("href", a.href);
         el.textContent = a.label;
-        document.getElementById("tcModalFooter").appendChild(el);
+        footer.appendChild(el);
       });
+    }
+
+    function openThinkingCard(key) {
+      var idx = TC_ORDER.indexOf(key);
+      if (idx < 0) return;
+      tcModalIndex = idx;
+      tcState.lastCard = key;
+      var st = tcState.cards[key];
+      if (!st.opened) {
+        st.opened = true;
+        st.openedAt = Date.now();
+      }
+      saveTcState();
+      renderModal();
+      updateCardDOM();
       document.getElementById("tcModalBg").classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function revealActiveCard() {
+      if (tcModalIndex < 0) return;
+      var key = TC_ORDER[tcModalIndex];
+      var st = tcState.cards[key];
+      st.opened = true;
+      if (!st.openedAt) st.openedAt = Date.now();
+      st.flipped = true;
+      tcModalFlipped = true;
+      saveTcState();
+      renderModal();
+      updateCardDOM();
+      showHomeToast("Đã lật mở Não làm chủ — bấm “Đã nắm thẻ này” khi sẵn sàng!");
+    }
+
+    function toggleActiveMastered() {
+      if (tcModalIndex < 0) return;
+      var key = TC_ORDER[tcModalIndex];
+      var st = tcState.cards[key];
+      if (st.mastered) {
+        st.mastered = false;
+        st.masteredAt = 0;
+        syncBridgesFromCard(key, false);
+        showHomeToast("Đã bỏ đánh dấu nắm thẻ.");
+      } else {
+        st.opened = true;
+        if (!st.openedAt) st.openedAt = Date.now();
+        st.flipped = true;
+        st.mastered = true;
+        st.masteredAt = Date.now();
+        tcModalFlipped = true;
+        syncBridgesFromCard(key, true);
+        showHomeToast("✓ Đã lưu: bạn đã nắm Thẻ 0" + (tcModalIndex + 1) + "/06!");
+      }
+      saveTcState();
+      renderModal();
+      updateCardDOM();
+    }
+
+    function stepModalCard(delta) {
+      if (tcModalIndex < 0) return;
+      var nextIdx = (tcModalIndex + delta + TC_ORDER.length) % TC_ORDER.length;
+      openThinkingCard(TC_ORDER[nextIdx]);
     }
 
     function closeThinkingCard() {
       document.getElementById("tcModalBg").classList.remove("open");
+      document.body.style.overflow = "";
+      tcModalIndex = -1;
     }
 
+    // Modal events
     document.getElementById("tcModalBg").addEventListener("click", function (e) {
       if (e.target === this) closeThinkingCard();
     });
     document.getElementById("tcModalClose").addEventListener("click", closeThinkingCard);
+    document.getElementById("tcFlipRevealBtn").addEventListener("click", revealActiveCard);
+    document.getElementById("tcModalDoneBtn").addEventListener("click", toggleActiveMastered);
+    document.getElementById("tcModalNextBtn").addEventListener("click", function () { stepModalCard(1); });
+
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") closeThinkingCard();
+      if (!document.getElementById("tcModalBg").classList.contains("open")) return;
+      if (e.key === "Escape") { e.preventDefault(); closeThinkingCard(); }
+      else if (e.code === "Space") { e.preventDefault(); revealActiveCard(); }
+      else if (e.key === "m" || e.key === "M") { e.preventDefault(); toggleActiveMastered(); }
+      else if (e.key === "ArrowRight") { e.preventDefault(); stepModalCard(1); }
+      else if (e.key === "ArrowLeft") { e.preventDefault(); stepModalCard(-1); }
     });
 
+    // Card buttons
     document.querySelectorAll(".thinking-card-btn").forEach(function (btn) {
       btn.addEventListener("click", function () {
         openThinkingCard(btn.getAttribute("data-tcard"));
       });
     });
 
-    // Filter thinking cards
+    // Filter bars
     document.querySelectorAll("#thinkingFilterBar .filter-pill").forEach(function (btn) {
       btn.addEventListener("click", function () {
         document.querySelectorAll("#thinkingFilterBar .filter-pill").forEach(function (b) { b.classList.remove("active"); });
         btn.classList.add("active");
-        var grp = btn.getAttribute("data-hcard");
-        document.querySelectorAll("#thinkingCardsGrid .lv-thinking-card").forEach(function (card) {
-          var ok = grp === "all" || card.getAttribute("data-hgroup") === grp;
-          card.style.display = ok ? "" : "none";
-        });
+        tcActiveFilter = btn.getAttribute("data-hcard");
+        applyTcFilter();
       });
+    });
+
+    // Continue next unmastered card
+    document.getElementById("tcContinueBtn").addEventListener("click", function () {
+      var s = tcStats();
+      if (s.mastered === s.total) {
+        openThinkingCard(TC_ORDER[0]);
+        return;
+      }
+      var nextKey = TC_ORDER.find(function (k) { return !tcState.cards[k].mastered; }) || TC_ORDER[0];
+      openThinkingCard(nextKey);
+    });
+
+    // Two-step reset progress
+    document.getElementById("tcResetBtn").addEventListener("click", function () {
+      var btn = this;
+      if (!tcResetArmed) {
+        tcResetArmed = true;
+        btn.textContent = "Bấm lần nữa để xóa hết tiến độ";
+        btn.classList.add("danger-armed");
+        clearTimeout(tcResetTimer);
+        tcResetTimer = setTimeout(function () {
+          tcResetArmed = false;
+          btn.textContent = "↺ Đặt lại";
+          btn.classList.remove("danger-armed");
+        }, 3500);
+        return;
+      }
+      tcResetArmed = false;
+      clearTimeout(tcResetTimer);
+      TC_ORDER.forEach(function (k) {
+        tcState.cards[k] = { opened: false, flipped: false, mastered: false, openedAt: 0, masteredAt: 0 };
+      });
+      tcState.lastCard = null;
+      saveTcState();
+      updateCardDOM();
+      showHomeToast("Đã đặt lại tiến độ 6 Thẻ Tư Duy.");
     });
 
     // Home composer templates + jump to AI Dashboard with prefill
@@ -718,20 +1453,13 @@
       }
     });
 
-    // Live local progress badges
-    try {
-      const p7 = JSON.parse(localStorage.getItem("mindset_os_7day_progress_v1") || "{}");
-      const doneDays = Object.values(p7).filter(Boolean).length;
-      document.getElementById("osProgressBadge").textContent = doneDays + " / 7 ngày";
-    } catch (e) {}
-
-    try {
-      const fcDeck = JSON.parse(localStorage.getItem("mindset_flashcards_deck_v2") || "null");
-      const totalCards = Array.isArray(fcDeck) ? fcDeck.length : 18;
-      const mastered = JSON.parse(localStorage.getItem("mindset_flashcards_mastered_v2") || "{}");
-      const masteredCount = Object.values(mastered).filter(Boolean).length;
-      document.getElementById("fcProgressBadge").textContent = masteredCount + " / " + totalCards + " đã thấm";
-    } catch (e) {}
+    // Initial render: sync progress deck + external local badges
+    syncHomeBadges();
+    updateCardDOM();
+    window.addEventListener("storage", function (e) {
+      if (e.key === TC_STORAGE_KEY) { tcState = loadTcState(); updateCardDOM(); }
+      syncHomeBadges();
+    });
   </script>
   <script defer src="./lovable-theme.js"></script>
   <script defer src="./rich-md.js"></script>
