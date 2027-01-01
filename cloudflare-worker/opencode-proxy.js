@@ -606,7 +606,7 @@ export default {
           model: ALLOWED_MODEL,
           hasApiKey: Boolean(env.OPENCODE_API_KEY),
           pinRequired: Boolean(env.GATEWAY_PIN),
-          capabilities: ["ask", "generate"]
+          capabilities: ["ask", "generate", "compose"]
         },
         200,
         request
@@ -854,6 +854,198 @@ export default {
           {
             ok: true,
             blueprint,
+            meta: {
+              provider: "cloudflare-worker-opencode",
+              model: ALLOWED_MODEL,
+              durationMs: Date.now() - startTime
+            }
+          },
+          200,
+          request
+        );
+      } catch (err) {
+        return jsonResponse({ ok: false, error: String(err?.message || err) }, 502, request);
+      }
+    }
+
+    if (url.pathname === "/api/compose" && request.method === "POST") {
+      if (origin && !isAllowedOrigin(origin)) {
+        return jsonResponse({ ok: false, error: "Origin không được phép." }, 403, request);
+      }
+
+      const composeIp = request.headers.get("CF-Connecting-IP") || "unknown";
+      if (!checkRateLimit(composeIp)) {
+        return jsonResponse(
+          { ok: false, error: "Quá nhiều yêu cầu (tối đa 25/phút). Vui lòng thử lại sau ít phút." },
+          429,
+          request
+        );
+      }
+
+      if (env.GATEWAY_PIN) {
+        const providedPin = request.headers.get("X-Gateway-Pin") || "";
+        if (providedPin !== String(env.GATEWAY_PIN)) {
+          return jsonResponse(
+            { ok: false, error: "Cần mã PIN hợp lệ (mở cài đặt AI Mini để nhập X-Gateway-Pin)." },
+            401,
+            request
+          );
+        }
+      }
+
+      if (!env.OPENCODE_API_KEY) {
+        return jsonResponse(
+          { ok: false, error: "Worker chưa được nạp secret OPENCODE_API_KEY trong Cloudflare Dashboard." },
+          503,
+          request
+        );
+      }
+
+      let compBody;
+      try {
+        compBody = await request.json();
+      } catch {
+        return jsonResponse({ ok: false, error: "Body không phải JSON hợp lệ." }, 400, request);
+      }
+
+      const requestedModel = String(compBody?.model || ALLOWED_MODEL).trim().toLowerCase();
+      if (BLOCKED_MODELS.has(requestedModel) || requestedModel !== ALLOWED_MODEL) {
+        return jsonResponse({ ok: false, error: `Chỉ cho phép duy nhất model ${ALLOWED_MODEL}.` }, 400, request);
+      }
+
+      const prompt = sanitizeText(compBody?.prompt || "", 4000);
+      if (!prompt) {
+        return jsonResponse({ ok: false, error: "Vui lòng nhập prompt yêu cầu nội dung (tối đa 4000 ký tự)." }, 400, request);
+      }
+      const target = sanitizeText(compBody?.target || "article", 60);
+      const tone = sanitizeText(compBody?.tone || "thuc-chien-sac-ben", 60);
+      const titleHint = sanitizeText(compBody?.topic || compBody?.title || "", 200);
+      const context = sanitizeText(compBody?.context || "", 1200);
+
+      const systemPrompt = [
+        "Bạn là Kiến trúc sư Nội dung Mindset OS (Content Composer) chạy trên Brand AI Gateway (OpenCode Go · DeepSeek v4.1 Flash).",
+        "Nhiệm vụ: Từ yêu cầu prompt của người dùng, tạo ra bộ nội dung hoàn chỉnh dùng ngay trong Mindset OS Suite.",
+        "Chỉ trả về DUY NHẤT 1 JSON object hợp lệ bằng tiếng Việt (không bọc markdown ngoài, không lời dẫn ngoài).",
+        "Giọng điệu:", tone === "thuc-chien-sac-ben" ? "Sắc bén, thực chiến, trực diện, không sáo rỗng khẩu hiệu." : (tone === "khoa-hoc-de-hieu" ? "Rõ ràng, dễ hiểu, kèm giải thích cơ chế tâm lý ngắn gọn." : "Cuốn hút, gãy gọn, có chiều sâu tâm lý hành vi."),
+        "Cấu trúc JSON bắt buộc:",
+        "{",
+        '  "title": "Tiêu đề nội dung nổi bật (tối đa 110 ký tự)",',
+        '  "subtitle": "Phụ đề 1 câu sắc gọn",',
+        '  "badge": "Nhãn ngắn 2-4 từ",',
+        '  "metaLine": "1 dòng tóm tắt giá trị dùng ngay được",',
+        '  "markdown": "Nội dung đầy đủ định dạng Markdown (### tiêu đề mục, bảng so sánh nếu phù hợp, ví dụ cụ thể, checklist/quote, 3-5 bước hành động ngay). Độ dài 350-800 từ tiếng Việt.",',
+        '  "actionSteps": ["Bước hành động 1", "Bước 2", "Bước 3"],',
+        '  "tips": ["Lưu ý / điểm mù 1", "Lưu ý 2"],',
+        '  "flashcards": [{"id":"gen-1","category":"growth","trigger":"Tình huống ma sát cụ thể","defaultBrain":"Độc thoại bỏ cuộc thường gặp","mentalSwitch":"Câu chuyển mạch sắc bén","microAction":"Hành động nhỏ 30 giây","identityLock":"Neo bản sắc 1 câu","psychTerm":"Tên hiệu ứng tâm lý ngắn","psychExplain":"Giải thích dễ hiểu 1-2 câu"}],',
+        '  "blueprint" (CHỈ khi target === "mindset_os" hoặc người dùng yêu cầu rõ tạo Mindset OS): { id, title, badge, identity, reframes[4]{defaultView,masterView,term?,termExplain?}, principles[4]{title,desc}, stages[4]{step,time,name,summary,monologue,trap,trapTerm?,trapExplain?,mentalSwitch,envLever}, monologues[5]{trigger,fail,master,action}, simulator[4]{scenario,options[2-3]{text,isOptimal,explanation}}, protocol[7]{day,title,task} },',
+        '  "seoTitle": "Tiêu đề SEO tối đa 65 ký tự",',
+        '  "seoDescription": "Mô tả meta 140-160 ký tự",',
+        '  "seoSlug": "slug-khong-dau",',
+        '  "seoKeywords": ["từ khóa 1", "từ khóa 2", "từ khóa 3"]',
+        "}",
+        "Quy tắc:",
+        "- Luôn điền đầy đủ title, subtitle, markdown, 3 actionSteps, 2 tips, 2 flashcards (đúng category: gym|message|growth).",
+        "- Nếu target === 'article': KHÔNG cần trường blueprint (đặt null hoặc bỏ).",
+        "- Nếu target === 'mindset_os': BẮT BUỘC có trường blueprint đủ 5 lớp chuẩn schema trên.",
+        "- markdown dùng bảng Markdown rõ ràng nếu so sánh, tối đa 4 cột; không dùng emoji rác; không tự bịa số liệu khảo sát giả."
+      ].join("\n");
+
+      const userPrompt = [
+        `[LOẠI NỘI DUNG CẦN ĐẠO DIỄN]: ${target}`,
+        titleHint ? `[CHỦ ĐỀ / TIÊU ĐỀ GỢI Ý]: ${titleHint}` : "",
+        context ? `[BỐI CẢNH BỔ SUNG]: ${context}` : "",
+        "[YÊU CẦU PROMPT CỦA NGƯỜI DÙNG]",
+        prompt,
+        "",
+        "Xuất đúng JSON object theo schema trên ngay."
+      ].filter(Boolean).join("\n");
+
+      const messages = [
+        { role: "system", content: systemPrompt },
+        { role: "user", content: userPrompt }
+      ];
+      const startTime = Date.now();
+      const apiBase = (env.OPENCODE_API_BASE || "https://opencode.ai/inference/go/openai/v1").replace(/\/$/, "");
+      const session = env.OPENCODE_SESSION || "ses_antigravity_byom_01";
+
+      try {
+        const upstream = await fetch(`${apiBase}/chat/completions`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${env.OPENCODE_API_KEY}`,
+            "x-opencode-session": session,
+            "User-Agent": BROWSER_USER_AGENT
+          },
+          body: JSON.stringify({
+            model: ALLOWED_MODEL,
+            messages,
+            max_tokens: 8000,
+            temperature: 0.45
+          })
+        });
+
+        if (!upstream.ok) {
+          const errText = await upstream.text().catch(() => "");
+          return jsonResponse(
+            { ok: false, error: `OpenCode Go HTTP ${upstream.status}: ${errText.slice(0, 160)}` },
+            502,
+            request
+          );
+        }
+
+        const data = await upstream.json();
+        const rawText = String(data?.choices?.[0]?.message?.content || "").trim();
+        if (!rawText) {
+          return jsonResponse({ ok: false, error: "Phản hồi AI rỗng từ OpenCode Go." }, 502, request);
+        }
+
+        const extracted = extractJsonText(rawText);
+        let parsed;
+        try {
+          parsed = JSON.parse(extracted);
+        } catch {
+          try {
+            parsed = JSON.parse(repairTruncatedJson(extracted));
+          } catch (repairErr) {
+            return jsonResponse(
+              { ok: true, rawMarkdown: stripCodeFences(rawText), meta: { provider: "cloudflare-worker-opencode", model: ALLOWED_MODEL, durationMs: Date.now() - startTime, fallbackMarkdown: true } },
+              200,
+              request
+            );
+          }
+        }
+
+        const result = {
+          title: asStr(parsed.title, titleHint || "Nội dung Mindset OS"),
+          subtitle: asStr(parsed.subtitle, ""),
+          badge: asStr(parsed.badge, "AI COMPOSER"),
+          metaLine: asStr(parsed.metaLine, ""),
+          markdown: asStr(parsed.markdown, rawText),
+          actionSteps: Array.isArray(parsed.actionSteps) ? parsed.actionSteps.map((s) => asStr(s)).filter(Boolean) : [],
+          tips: Array.isArray(parsed.tips) ? parsed.tips.map((s) => asStr(s)).filter(Boolean) : [],
+          flashcards: Array.isArray(parsed.flashcards) ? parsed.flashcards.filter((c) => c && typeof c === "object").map((c, idx) => ({
+            id: asStr(c.id, `gen-${Date.now()}-${idx + 1}`),
+            category: ["gym", "message", "growth"].includes(asStr(c.category)) ? asStr(c.category) : "growth",
+            trigger: asStr(c.trigger),
+            defaultBrain: asStr(c.defaultBrain),
+            mentalSwitch: asStr(c.mentalSwitch),
+            microAction: asStr(c.microAction),
+            identityLock: asStr(c.identityLock),
+            psychTerm: asStr(c.psychTerm),
+            psychExplain: asStr(c.psychExplain)
+          })).filter((c) => c.trigger && c.mentalSwitch) : [],
+          blueprint: parsed.blueprint && typeof parsed.blueprint === "object" ? parsed.blueprint : null,
+          seoTitle: asStr(parsed.seoTitle, asStr(parsed.title)),
+          seoDescription: asStr(parsed.seoDescription, asStr(parsed.subtitle)),
+          seoSlug: asStr(parsed.seoSlug, slugify(asStr(parsed.title, titleHint || "mindset-os-content"))),
+          seoKeywords: Array.isArray(parsed.seoKeywords) ? parsed.seoKeywords.map((k) => asStr(k)).filter(Boolean) : []
+        };
+
+        return jsonResponse(
+          {
+            ok: true,
+            result,
             meta: {
               provider: "cloudflare-worker-opencode",
               model: ALLOWED_MODEL,

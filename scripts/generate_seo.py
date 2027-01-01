@@ -109,6 +109,7 @@ def render_nav(prefix: str, active: str = "") -> str:
         ("mindset-os.html", "Mindset OS"),
         ("mindset-flashcards.html", "Flashcards"),
         ("studio.html", "AI Studio"),
+        ("dashboard.html", "Dashboard"),
         ("hub.html", "Cẩm nang"),
     ]
     links = []
@@ -142,6 +143,7 @@ def render_footer(prefix: str) -> str:
         f'<a href="{prefix}mindset-os.html">Mindset OS</a>'
         f'<a href="{prefix}mindset-flashcards.html">Flashcards</a>'
         f'<a href="{prefix}studio.html">AI Studio</a>'
+        f'<a href="{prefix}dashboard.html">AI Dashboard</a>'
         f'<a href="{prefix}hub.html">Cẩm nang</a>'
         f'<a href="{prefix}sitemap.xml">Sitemap</a>'
         '</div>'
@@ -1068,6 +1070,7 @@ def generate() -> None:
     urls.append((f"{DOMAIN}/mindset-os.html", "0.9", "weekly"))
     urls.append((f"{DOMAIN}/mindset-flashcards.html", "0.9", "weekly"))
     urls.append((f"{DOMAIN}/studio.html", "0.9", "weekly"))
+    urls.append((f"{DOMAIN}/dashboard.html", "0.95", "weekly"))
     urls.append((f"{DOMAIN}/hub.html", "0.9", "weekly"))
     urls.append((f"{DOMAIN}/gioi-thieu/", "0.8", "monthly"))
     urls.append((f"{DOMAIN}/mindset-os-5-lop/", "0.9", "monthly"))

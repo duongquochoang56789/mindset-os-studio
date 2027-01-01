@@ -53,7 +53,7 @@ def main() -> None:
             root = ET.fromstring(data.decode("utf-8"))
             ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
             locs = [el.text for el in root.findall("s:url/s:loc", ns)]
-            assert len(locs) == 44 and not any("?" in l for l in locs), f"Bad sitemap: {len(locs)}"
+            assert len(locs) == 45 and not any("?" in l for l in locs), f"Bad sitemap: {len(locs)}"
             print(f"  LIVE sitemap: {len(locs)} clean URLs, 0 query URLs")
         if u.endswith("manifest.json"):
             mf = json.loads(data.decode("utf-8"))

@@ -6,10 +6,11 @@ Worker dùng chung cung cấp Trợ lý AI Mini theo ngữ cảnh cho **toàn b�
 - **File nguồn:** `cloudflare-worker/opencode-proxy.js`
 - **Endpoints:**
   - `GET /widget/ai-mini.js` — Widget nhúng 1 dòng cho mọi web `*.brand.io.vn` (tự nhận diện ngữ cảnh `mindset`, `breathe`, `skyair`, `anatomy`...)
-  - `GET /api/health` — Trạng thái Worker, model & `capabilities: ["ask", "generate"]`
+  - `GET /api/health` — Trạng thái Worker, model & `capabilities: ["ask", "generate", "compose"]`
   - `POST /api/ask` — Hỏi đáp ngắn gọn theo ngữ cảnh trang hiện tại
   - `POST /api/generate` — Bóc tách mục tiêu (`topic`, `context`) thành trọn bộ Mindset OS 5 lớp chuẩn JSON (dùng cho AI Studio trên `mindset.brand.io.vn`)
-  - `OPTIONS /api/ask` & `OPTIONS /api/generate` — CORS preflight
+  - `POST /api/compose` — Đạo diễn nội dung từ prompt tự do (`prompt`, `topic`, `target`, `tone`) trả bài viết Markdown có bảng, flashcards, Mindset OS 5 lớp và meta SEO (dùng cho AI Dashboard)
+  - `OPTIONS /api/ask`, `/api/generate`, `/api/compose` — CORS preflight
 - **CORS allowlist:** `https://brand.io.vn`, `https://*.brand.io.vn`, `https://duongquochoang56789.github.io`, `http(s)://127.0.0.1(:port)`, `http(s)://localhost(:port)`
 - **Rate limit:** 25 câu hỏi / phút / IP
 - **Bộ khóa model:** chỉ cho phép duy nhất `deepseek-v4.1-flash`; chặn cứng `deepseek-v4.1-flash-fast` và `deepseek-v4-pro`.

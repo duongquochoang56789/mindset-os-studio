@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>AI Dashboard — Prompt Đạo Diễn Nội Dung | Mindset OS Suite</title>
+  <meta name="description" content="AI Content Dashboard kiểu Lovable của Mindset OS Suite: nhập prompt yêu cầu, DeepSeek v4.1 Flash tự có nội dung bài viết chuyên sâu kèm bảng, flashcards, Mindset OS 5 lớp và meta SEO." />
+  <meta name="keywords" content="AI dashboard, prompt tạo nội dung, Mindset OS Studio, DeepSeek v4.1 Flash, content composer, tạo flashcards AI, tạo bài viết SEO" />
+  <meta name="author" content="Hoàng Dương" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#007AFF" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Mindset OS" />
+  <link rel="canonical" href="https://mindset.brand.io.vn/dashboard.html" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <link rel="manifest" href="./manifest.json" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Mindset OS Suite" />
+  <meta property="og:locale" content="vi_VN" />
+  <meta property="og:url" content="https://mindset.brand.io.vn/dashboard.html" />
+  <meta property="og:title" content="AI Dashboard — Prompt Đạo Diễn Nội Dung | Mindset OS Suite" />
+  <meta property="og:description" content="Nhập prompt yêu cầu, DeepSeek v4.1 Flash tạo bài viết Markdown có bảng, flashcards và Mindset OS 5 lớp ngay trên một dashboard kiểu Lovable." />
+  <meta property="og:image" content="https://mindset.brand.io.vn/og-studio.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AI Dashboard — Prompt Đạo Diễn Nội Dung | Mindset OS Suite" />
+  <meta name="twitter:description" content="Nhập prompt, nhận bài viết có bảng, flashcards và Mindset OS 5 lớp bằng DeepSeek v4.1 Flash." />
+  <meta name="twitter:image" content="https://mindset.brand.io.vn/og-studio.png" />
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebApplication","name":"Mindset OS AI Dashboard","url":"https://mindset.brand.io.vn/dashboard.html","applicationCategory":"ProductivityApplication","operatingSystem":"Web Browser","inLanguage":"vi-VN","description":"Dashboard kiểu Lovable để nhập prompt yêu cầu và đạo diễn nội dung hoàn chỉnh bằng OpenCode Go · DeepSeek v4.1 Flash.","offers":{"@type":"Offer","price":"0","priceCurrency":"VND"}}
+  </script>
+  <link rel="stylesheet" href="./ai-mini.css" />
+  <style>
+    :root {
+      --bg-app: #F5F5F7;
+      --bg-surface: #FFFFFF;
+      --bg-surface-2: #F9F9FB;
+      --bg-sidebar: #FAFAFC;
+      --bg-subtle: #F2F2F7;
+      --bg-glass: rgba(245, 245, 247, 0.84);
+      --text-primary: #1D1D1F;
+      --text-secondary: #6E6E73;
+      --text-tertiary: #86868B;
+      --border: rgba(0, 0, 0, 0.07);
+      --border-strong: rgba(0, 0, 0, 0.13);
+      --accent: #007AFF;
+      --accent-2: #5E5CE6;
+      --accent-soft: rgba(0, 122, 255, 0.10);
+      --green: #248A3D;
+      --green-soft: rgba(52, 199, 89, 0.13);
+      --red: #D70015;
+      --red-soft: rgba(255, 59, 48, 0.10);
+      --amber: #C93400;
+      --amber-soft: rgba(255, 149, 0, 0.14);
+      --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.03);
+      --shadow-md: 0 12px 34px rgba(0, 0, 0, 0.08), 0 2px 8px rgba(0, 0, 0, 0.04);
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+    }
+    [data-theme="dark"] {
+      --bg-app: #000000;
+      --bg-surface: #1C1C1E;
+      --bg-surface-2: #232326;
+      --bg-sidebar: #121214;
+      --bg-subtle: #2C2C2E;
+      --bg-glass: rgba(18, 18, 20, 0.86);
+      --text-primary: #F5F5F7;
+      --text-secondary: #A1A1A6;
+      --text-tertiary: #8E8E93;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --accent: #0A84FF;
+      --accent-2: #7D7AFF;
+      --accent-soft: rgba(10, 132, 255, 0.18);
+      --green: #30D158;
+      --green-soft: rgba(48, 209, 88, 0.16);
+      --red: #FF453A;
+      --red-soft: rgba(255, 69, 58, 0.15);
+      --amber: #FF9F0A;
+      --amber-soft: rgba(255, 159, 10, 0.17);
+      --shadow-sm: 0 4px 18px rgba(0, 0, 0, 0.40);
+      --shadow-md: 0 18px 50px rgba(0, 0, 0, 0.65);
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      background: var(--bg-app);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      font-size: 15px;
+      line-height: 1.55;
+      transition: background-color 0.24s ease, color 0.24s ease;
+    }
+    button, input, textarea, select { font-family: inherit; color: inherit; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+    }
+    /* Sidebar */
+    .sidebar {
+      width: 268px;
+      flex-shrink: 0;
+      background: var(--bg-sidebar);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      padding: 18px 14px;
+      gap: 16px;
+    }
+    .side-brand {
+      display: flex; align-items: center; gap: 10px;
+      padding: 6px 8px;
+      text-decoration: none; color: inherit;
+    }
+    .side-brand img { width: 34px; height: 34px; border-radius: 10px; flex-shrink: 0; }
+    .side-brand-title { font-weight: 800; font-size: 15px; letter-spacing: -0.02em; line-height: 1.2; }
+    .side-brand-sub { font-size: 11px; color: var(--text-secondary); }
+    .side-section-label {
+      font-size: 10.5px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.08em; color: var(--text-tertiary);
+      padding: 0 10px; margin: 4px 0 -6px;
+    }
+    .side-nav { display: flex; flex-direction: column; gap: 3px; }
+    .side-link {
+      display: flex; align-items: center; gap: 10px;
+      padding: 9px 11px; border-radius: 12px;
+      font-size: 13.5px; font-weight: 600;
+      color: var(--text-secondary); text-decoration: none;
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+    .side-link:hover { background: var(--bg-subtle); color: var(--text-primary); text-decoration: none; }
+    .side-link.active { background: var(--accent-soft); color: var(--accent); }
+    .side-link svg { flex-shrink: 0; opacity: 0.9; }
+    .side-link .count {
+      margin-left: auto; font-size: 11px; font-weight: 700;
+      background: var(--bg-subtle); color: var(--text-secondary);
+      padding: 1px 7px; border-radius: 999px;
+    }
+    .side-link.active .count { background: rgba(0, 122, 255, 0.16); color: var(--accent); }
+
+    .side-history { display: flex; flex-direction: column; gap: 4px; }
+    .hist-item {
+      display: flex; align-items: center; gap: 6px;
+      padding: 7px 8px 7px 10px; border-radius: 10px;
+      background: transparent; border: 1px solid transparent;
+      cursor: pointer; text-align: left; width: 100%;
+      font-size: 12px; color: var(--text-secondary);
+    }
+    .hist-item:hover { background: var(--bg-subtle); color: var(--text-primary); }
+    .hist-item.current { background: var(--bg-surface); border-color: var(--border); color: var(--text-primary); font-weight: 600; box-shadow: var(--shadow-sm); }
+    .hist-item-title { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .hist-del {
+      border: none; background: transparent; color: var(--text-tertiary);
+      cursor: pointer; font-size: 13px; line-height: 1; padding: 2px 4px; border-radius: 6px;
+    }
+    .hist-del:hover { background: var(--red-soft); color: var(--red); }
+    .hist-empty { font-size: 12px; color: var(--text-tertiary); padding: 4px 10px; font-style: italic; }
+
+    .side-footer { margin-top: auto; display: flex; flex-direction: column; gap: 10px; }
+    .api-card {
+      background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 12px 13px; box-shadow: var(--shadow-sm);
+      font-size: 11.5px; color: var(--text-secondary);
+    }
+    .api-card-head { display: flex; align-items: center; gap: 7px; font-weight: 700; color: var(--text-primary); margin-bottom: 4px; }
+    .dot { width: 8px; height: 8px; border-radius: 999px; background: var(--green); box-shadow: 0 0 0 3px var(--green-soft); flex-shrink: 0; }
+    .dot.warn { background: var(--amber); box-shadow: 0 0 0 3px var(--amber-soft); }
+    .api-card code { font-size: 11px; background: var(--bg-subtle); padding: 1px 5px; border-radius: 5px; }
+
+    /* Main column */
+    .main-col { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+    .topbar {
+      position: sticky; top: 0; z-index: 30;
+      background: var(--bg-glass);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 26px;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      flex-wrap: wrap;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .eyebrow-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 10px; border-radius: 999px;
+      background: var(--accent-soft); color: var(--accent);
+      font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+      white-space: nowrap;
+    }
+    .topbar-title { font-weight: 700; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .topbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 8px 14px; border-radius: 11px;
+      font-size: 13px; font-weight: 600;
+      border: 1px solid var(--border); background: var(--bg-surface);
+      color: var(--text-primary); cursor: pointer; text-decoration: none;
+      transition: all 0.16s ease; white-space: nowrap;
+    }
+    .btn:hover { border-color: var(--accent); text-decoration: none; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; border-color: var(--border); }
+    .btn.primary { background: var(--accent); color: #FFFFFF; border-color: transparent; }
+    .btn.primary:hover { opacity: 0.93; }
+    .btn.small { padding: 6px 11px; font-size: 12px; border-radius: 9px; }
+    .btn.soft { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+    .btn.danger-soft { background: var(--red-soft); color: var(--red); border-color: transparent; }
+
+    .content { padding: 24px 26px 88px; max-width: 1160px; width: 100%; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+
+    /* Prompt Composer Card */
+    .panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      padding: 22px 24px;
+    }
+    .composer-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; margin-bottom: 16px; flex-wrap: wrap; }
+    .composer-head h1 { margin: 0; font-size: clamp(1.25rem, 2.2vw, 1.65rem); letter-spacing: -0.025em; line-height: 1.22; font-weight: 800; }
+    .composer-head p { margin: 4px 0 0; font-size: 13.5px; color: var(--text-secondary); }
+    .field-label { display: block; font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--text-secondary); margin: 0 0 8px; }
+    .segmented {
+      display: inline-flex; flex-wrap: wrap; gap: 4px;
+      background: var(--bg-subtle); padding: 4px; border-radius: 13px;
+    }
+    .seg-btn {
+      padding: 7px 13px; border-radius: 10px; border: none; background: transparent;
+      font-size: 12.5px; font-weight: 600; color: var(--text-secondary); cursor: pointer;
+      transition: all 0.15s ease; white-space: nowrap;
+    }
+    .seg-btn.active { background: var(--bg-surface); color: var(--text-primary); box-shadow: 0 1px 4px rgba(0,0,0,0.10); }
+    .composer-controls { display: grid; grid-template-columns: 1fr; gap: 14px; margin-bottom: 14px; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .text-input, .prompt-area {
+      width: 100%; border-radius: 14px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface-2);
+      color: var(--text-primary);
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+    }
+    .text-input { padding: 10px 13px; }
+    .prompt-area {
+      padding: 15px 16px;
+      min-height: 138px;
+      resize: vertical;
+      line-height: 1.58;
+      font-size: 14.5px;
+    }
+    .text-input:focus, .prompt-area:focus {
+      border-color: var(--accent);
+      background: var(--bg-surface);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .prompt-meta-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 6px; font-size: 12px; color: var(--text-tertiary); flex-wrap: wrap; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .chip {
+      padding: 5px 10px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--bg-surface); color: var(--text-secondary);
+      font-size: 11.5px; font-weight: 600; cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .chip:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+    .composer-actions {
+      margin-top: 16px; display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap;
+      padding-top: 14px; border-top: 1px solid var(--border);
+    }
+    .composer-actions-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 12.5px; color: var(--text-secondary); }
+    .composer-actions-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .spinner {
+      width: 14px; height: 14px; border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.4); border-top-color: #FFFFFF;
+      animation: spin 0.8s linear infinite; display: inline-block;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .templates-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 6px; }
+    .tpl-card {
+      text-align: left; background: var(--bg-surface-2);
+      border: 1px solid var(--border); border-radius: 16px;
+      padding: 13px 14px; cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .tpl-card:hover { transform: translateY(-1px); border-color: var(--accent); box-shadow: var(--shadow-sm); }
+    .tpl-tag {
+      display: inline-flex; align-self: flex-start; padding: 2px 8px;
+      border-radius: 999px; font-size: 10.5px; font-weight: 700; letter-spacing: 0.04em;
+      text-transform: uppercase; background: var(--accent-soft); color: var(--accent);
+    }
+    .tpl-tag.green { background: var(--green-soft); color: var(--green); }
+    .tpl-tag.amber { background: var(--amber-soft); color: var(--amber); }
+    .tpl-title { font-weight: 700; font-size: 13.5px; color: var(--text-primary); line-height: 1.35; }
+    .tpl-desc { font-size: 12px; color: var(--text-secondary); line-height: 1.45; }
+
+    /* Output area */
+    .output-panel { min-height: 240px; }
+    .empty-state {
+      text-align: center; padding: 42px 20px;
+      display: flex; flex-direction: column; align-items: center; gap: 12px;
+    }
+    .empty-icon {
+      width: 58px; height: 58px; border-radius: 18px;
+      background: var(--accent-soft); color: var(--accent);
+      display: grid; place-items: center;
+    }
+    .empty-state h2 { margin: 0; font-size: 1.15rem; font-weight: 800; letter-spacing: -0.02em; }
+    .empty-state p { margin: 0; max-width: 500px; font-size: 13.5px; color: var(--text-secondary); }
+
+    .result-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-bottom: 14px; }
+    .result-title { margin: 8px 0 4px; font-size: clamp(1.3rem, 2.3vw, 1.75rem); font-weight: 800; letter-spacing: -0.025em; line-height: 1.22; }
+    .result-sub { margin: 0; font-size: 14px; color: var(--text-secondary); }
+    .result-meta { font-size: 12px; color: var(--text-tertiary); margin-top: 6px; display: flex; flex-wrap: wrap; gap: 10px; }
+    .action-bar {
+      display: flex; flex-wrap: wrap; gap: 8px;
+      padding: 12px 0 2px;
+    }
+    .result-tabs {
+      display: flex; flex-wrap: wrap; gap: 4px;
+      background: var(--bg-subtle); padding: 4px; border-radius: 13px;
+      margin: 14px 0 16px;
+    }
+    .rtab {
+      padding: 7px 13px; border-radius: 10px; border: none; background: transparent;
+      font-size: 12.5px; font-weight: 600; color: var(--text-secondary); cursor: pointer;
+    }
+    .rtab.active { background: var(--bg-surface); color: var(--text-primary); box-shadow: 0 1px 4px rgba(0,0,0,0.10); }
+    .rtab:disabled { opacity: 0.4; cursor: not-allowed; }
+    .rtab-pane { display: none; }
+    .rtab-pane.active { display: block; }
+
+    /* Rich Markdown preview inside Dashboard (clean editorial paper) */
+    .draft-preview {
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px 26px;
+      line-height: 1.65;
+      font-size: 15px;
+      color: var(--text-primary);
+    }
+    .draft-preview > :first-child { margin-top: 0; }
+    .draft-preview > :last-child { margin-bottom: 0; }
+    .draft-preview .aim-h1 { font-size: 1.5rem; font-weight: 800; margin: 20px 0 10px; letter-spacing: -0.02em; }
+    .draft-preview .aim-h2 { font-size: 1.28rem; font-weight: 800; margin: 20px 0 9px; letter-spacing: -0.02em; }
+    .draft-preview .aim-h3 { font-size: 1.1rem; font-weight: 700; margin: 17px 0 8px; }
+    .draft-preview .aim-h4 { font-size: 1rem; font-weight: 700; margin: 14px 0 6px; }
+    .draft-preview .aim-p { margin: 0 0 12px; }
+    .draft-preview .aim-list { margin: 0 0 12px; padding-left: 22px; display: block; list-style: disc outside; }
+    .draft-preview .aim-list li { display: list-item; margin: 4px 0; list-style: inherit; }
+    .draft-preview .aim-list-ol { list-style: decimal outside; }
+    .draft-preview .aim-quote {
+      margin: 12px 0; padding: 12px 16px;
+      border-left: 4px solid var(--accent);
+      background: var(--accent-soft);
+      border-radius: 0 14px 14px 0;
+      font-weight: 500;
+    }
+    .draft-preview .aim-hr { border: none; border-top: 1px solid var(--border); margin: 18px 0; }
+    .draft-preview code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12.5px; padding: 2px 6px; border-radius: 6px; background: var(--bg-subtle);
+    }
+    .draft-preview .aim-code-block {
+      margin: 12px 0; padding: 14px; border-radius: 14px;
+      background: var(--bg-subtle); border: 1px solid var(--border); overflow-x: auto;
+    }
+    .draft-preview .aim-code-block code { background: transparent; padding: 0; white-space: pre; }
+    .draft-preview .aim-table-wrap {
+      margin: 14px 0; width: 100%; overflow-x: auto;
+      border: 1px solid var(--border); border-radius: 14px; background: var(--bg-surface);
+    }
+    .draft-preview table.aim-table {
+      display: table; width: 100%; border-collapse: collapse; font-size: 13.5px; margin: 0;
+    }
+    .draft-preview table.aim-table th {
+      padding: 10px 12px; font-weight: 700; background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border); border-right: 1px solid var(--border);
+      text-align: left; vertical-align: top;
+    }
+    .draft-preview table.aim-table td {
+      padding: 10px 12px; border-bottom: 1px solid var(--border); border-right: 1px solid var(--border);
+      vertical-align: top;
+    }
+    .draft-preview table.aim-table th:last-child,
+    .draft-preview table.aim-table td:last-child { border-right: none; }
+    .draft-preview table.aim-table tbody tr:last-child td { border-bottom: none; }
+    .draft-preview table.aim-table tbody tr:nth-child(even) td { background: var(--bg-surface-2); }
+
+    .raw-md-box {
+      background: var(--bg-subtle); border: 1px solid var(--border);
+      border-radius: 16px; padding: 16px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.8px; line-height: 1.55; white-space: pre-wrap; word-break: break-word;
+      max-height: 520px; overflow-y: auto; margin: 0;
+    }
+    .fc-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .fc-mini {
+      background: var(--bg-surface-2); border: 1px solid var(--border);
+      border-radius: 16px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .fc-mini .fc-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--accent); }
+    .fc-mini h4 { margin: 0; font-size: 14px; font-weight: 700; }
+    .fc-box-md { background: var(--bg-subtle); border-radius: 11px; padding: 9px 11px; font-size: 12.5px; }
+    .seo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .seo-field { background: var(--bg-surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; }
+    .seo-field.full { grid-column: 1/-1; }
+    .seo-field .k { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-tertiary); margin-bottom: 4px; }
+    .seo-field .v { font-size: 13.5px; word-break: break-word; }
+
+    .status-banner {
+      display: none; padding: 11px 14px; border-radius: 13px; font-size: 13px; font-weight: 500;
+      margin-top: 12px; border: 1px solid transparent;
+    }
+    .status-banner.show { display: block; }
+    .status-banner.info { background: var(--accent-soft); color: var(--accent); border-color: rgba(0,122,255,0.22); }
+    .status-banner.ok { background: var(--green-soft); color: var(--green); border-color: rgba(52,199,89,0.25); }
+    .status-banner.err { background: var(--red-soft); color: var(--red); border-color: rgba(255,59,48,0.25); }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 1000;
+      background: rgba(0, 0, 0, 0.48);
+      display: none; align-items: center; justify-content: center; padding: 18px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: min(760px, 100%); max-height: 86vh; overflow-y: auto;
+      background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: 22px; padding: 20px 22px; box-shadow: var(--shadow-md);
+    }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+    .modal-head h3 { margin: 0; font-size: 1rem; font-weight: 800; }
+
+    /* Toast */
+    .toast {
+      position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(80px);
+      background: var(--text-primary); color: var(--bg-app);
+      padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 600;
+      z-index: 2000; opacity: 0; pointer-events: none;
+      transition: all 0.26s ease; box-shadow: var(--shadow-md);
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+    @media (max-width: 980px) {
+      .app-shell { flex-direction: column; }
+      .sidebar {
+        width: 100%; height: auto; position: static;
+        border-right: none; border-bottom: 1px solid var(--border);
+        padding: 12px 16px; gap: 10px;
+      }
+      .side-brand { padding: 0 2px; }
+      .side-nav { flex-direction: row; overflow-x: auto; padding-bottom: 2px; }
+      .side-link { white-space: nowrap; padding: 8px 12px; }
+      .side-history, .side-footer, .side-section-label { display: none; }
+      .content { padding: 18px 16px 76px; }
+      .topbar { padding: 10px 16px; }
+      .templates-grid { grid-template-columns: 1fr; }
+      .row-2 { grid-template-columns: 1fr; }
+      .fc-list, .seo-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .panel { padding: 16px 15px; }
+      .draft-preview { padding: 16px 14px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar" aria-label="Thanh điều hướng workspace">
+      <a class="side-brand" href="./dashboard.html">
+        <img src="./icon.svg" alt="Mindset OS Suite" />
+        <div>
+          <div class="side-brand-title">Mindset OS Workspace</div>
+          <div class="side-brand-sub">AI Content Dashboard · Lovable</div>
+        </div>
+      </a>
+
+      <div class="side-section-label">Workspace</div>
+      <nav class="side-nav" aria-label="Điều hướng chính">
+        <a class="side-link active" href="./dashboard.html">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M5 19h14"/></svg>
+          <span>AI Composer</span>
+        </a>
+        <a class="side-link" href="./index.html">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><rect x="9" y="9" width="6" height="6" rx="1"/></svg>
+          <span>Trang chủ Suite</span>
+        </a>
+        <a class="side-link" href="./mindset-os.html">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/></svg>
+          <span>Mindset OS 5 Lớp</span>
+        </a>
+        <a class="side-link" href="./mindset-flashcards.html">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M12 9v6M9 12h6"/></svg>
+          <span>Flashcards 3D</span>
+          <span class="count" id="sideFcCount">18</span>
+        </a>
+        <a class="side-link" href="./studio.html">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          <span>AI Studio</span>
+        </a>
+        <a class="side-link" href="./hub.html">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <span>Hub tra cứu</span>
+        </a>
+      </nav>
+
+      <div class="side-section-label">Lịch sử đạo diễn</div>
+      <div class="side-history" id="historyList"></div>
+
+      <div class="side-footer">
+        <div class="api-card">
+          <div class="api-card-head">
+            <span class="dot" id="apiDot"></span>
+            <span id="apiStatusShort">Đang kiểm tra Worker...</span>
+          </div>
+          <div><code>deepseek-v4.1-flash</code> · Cloudflare Worker 24/7. Khóa lưu ở Secret, không lộ trình duyệt.</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="main-col">
+      <header class="topbar">
+        <div class="topbar-left">
+          <span class="eyebrow-pill">Content Composer · v1</span>
+          <span class="topbar-title">AI Dashboard — Đạo Diễn Nội Dung Từ Prompt</span>
+        </div>
+        <div class="topbar-actions">
+          <button id="importJsonBtn" class="btn small" type="button">Nạp JSON</button>
+          <button id="exportJsonBtn" class="btn small" type="button">Xuất gói JSON</button>
+          <button id="themeToggle" class="btn small" type="button" aria-label="Đổi giao diện Sáng/Tối">Sáng / Tối</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- Prompt Composer -->
+        <section class="panel" aria-labelledby="composerHeading">
+          <div class="composer-head">
+            <div>
+              <h1 id="composerHeading">Hôm nay anh muốn tạo nội dung gì?</h1>
+              <p>Nhập prompt yêu cầu tự do giống Lovable — AI sẽ viết bài hoàn chỉnh, lập bảng WYSIWYG, tạo flashcards, Mindset OS 5 lớp và meta SEO.</p>
+            </div>
+            <span class="eyebrow-pill">DeepSeek v4.1 Flash</span>
+          </div>
+
+          <div class="composer-controls">
+            <div>
+              <label class="field-label">Loại đầu ra (Output Target)</label>
+              <div class="segmented" id="targetSeg" role="tablist" aria-label="Chọn loại đầu ra">
+                <button type="button" class="seg-btn active" data-target="article">Bài viết chuyên sâu + SEO</button>
+                <button type="button" class="seg-btn" data-target="mindset_os">Mindset OS 5 lớp (Blueprint)</button>
+                <button type="button" class="seg-btn" data-target="flashcards">Flashcards + Bài viết</button>
+                <button type="button" class="seg-btn" data-target="combo">Gói đầy đủ (Combo)</button>
+              </div>
+            </div>
+
+            <div class="row-2">
+              <div>
+                <label class="field-label" for="topicInput">Chủ đề / tiêu đề gợi ý (tùy chọn)</label>
+                <input id="topicInput" class="text-input" type="text" maxlength="200" placeholder="VD: Phương pháp Deep Work 90 phút không ngắt quãng" />
+              </div>
+              <div>
+                <label class="field-label" for="toneSegLabel">Giọng điệu (Tone)</label>
+                <div class="segmented" id="toneSeg" role="group" aria-label="Chọn giọng điệu">
+                  <button type="button" class="seg-btn active" data-tone="thuc-chien-sac-ben">Thực chiến sắc bén</button>
+                  <button type="button" class="seg-btn" data-tone="khoa-hoc-de-hieu">Khoa học dễ hiểu</button>
+                  <button type="button" class="seg-btn" data-tone="cuon-hut-ke-chuyen">Cuốn hút kể chuyện</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label class="field-label" for="promptInput">Prompt yêu cầu nội dung (nói rõ anh muốn gì, AI sẽ đạo diễn)</label>
+            <textarea id="promptInput" class="prompt-area" maxlength="4000" placeholder="Ví dụ: Viết bài viết chuyên sâu về cách thoát khỏi vòng lặp thương lượng '5 phút nữa thôi' khi chuông báo thức 4h sáng reo. Có bảng so sánh Não mặc định vs Não làm chủ, 4 bước áp dụng ngay tối nay, 2 flashcards tình huống ma sát và meta SEO."></textarea>
+            <div class="prompt-meta-row">
+              <span id="promptCount">0 / 4000 ký tự</span>
+              <span>Phím tắt: <strong>Cmd/Ctrl + Enter</strong> để tạo ngay</span>
+            </div>
+            <div class="chips" aria-label="Gợi ý nối vào prompt">
+              <button type="button" class="chip" data-append="\n\nYêu cầu thêm: Lập bảng so sánh 3 cột (Trục, Não mặc định, Não làm chủ) thật sắc bén.">+ Thêm bảng so sánh</button>
+              <button type="button" class="chip" data-append="\n\nYêu cầu thêm: Kèm checklist 4 bước hành động làm được ngay trong 24h tới.">+ Thêm checklist 24h</button>
+              <button type="button" class="chip" data-append="\n\nYêu cầu thêm: Chỉ ra 3 điểm mù tâm lý thường bị bỏ qua và mẹo thiết kế môi trường.">+ 3 điểm mù tâm lý</button>
+              <button type="button" class="chip" data-append="\n\nYêu cầu thêm: Tạo thêm 3 flashcards ma sát (trigger, defaultBrain, mentalSwitch, microAction, identityLock, psychTerm, psychExplain).">+ 3 flashcards kèm theo</button>
+            </div>
+          </div>
+
+          <div class="composer-actions">
+            <div class="composer-actions-left">
+              <span class="dot" id="composerDot"></span>
+              <span id="composerStatus">Cloudflare Worker · deepseek-v4.1-flash</span>
+            </div>
+            <div class="composer-actions-right">
+              <button id="clearPromptBtn" class="btn" type="button">Xóa prompt</button>
+              <button id="cancelGenBtn" class="btn danger-soft" type="button" style="display:none;">Hủy</button>
+              <button id="generateBtn" class="btn primary" type="button">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M5 19h14"/></svg>
+                <span id="generateBtnLabel">Tạo nội dung bằng AI</span>
+              </button>
+            </div>
+          </div>
+          <div id="statusBanner" class="status-banner" role="status" aria-live="polite"></div>
+        </section>
+
+        <!-- Prompt Templates -->
+        <section class="panel" aria-labelledby="tplHeading">
+          <div class="composer-head" style="margin-bottom:10px;">
+            <div>
+              <h2 id="tplHeading" style="margin:0; font-size:1rem; font-weight:800;">Hoặc chọn 1 Prompt mẫu để chạy ngay</h2>
+              <p>Bấm vào thẻ mẫu để điền sẵn chủ đề, loại đầu ra và prompt — sau đó bấm <strong>Tạo nội dung bằng AI</strong>.</p>
+            </div>
+          </div>
+          <div class="templates-grid" id="templatesGrid"></div>
+        </section>
+
+        <!-- Output Workspace -->
+        <section class="panel output-panel" aria-labelledby="outputHeading">
+          <h2 id="outputHeading" style="margin:0 0 14px; font-size:1.05rem; font-weight:800;">Bản nội dung vừa đạo diễn</h2>
+          <div id="outputEmpty" class="empty-state">
+            <div class="empty-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M4 20h16"/></svg>
+            </div>
+            <h2>Chưa có bản nội dung nào được tạo</h2>
+            <p>Nhập prompt ở khung trên hoặc chọn 1 Prompt mẫu. Kết quả sẽ hiển thị dạng bài viết Markdown + bảng WYSIWYG, kèm bộ flashcards và Mindset OS 5 lớp có thể lưu thẳng vào Suite.</p>
+          </div>
+
+          <div id="outputResult" style="display:none;">
+            <div class="result-head">
+              <div style="flex:1; min-width:220px;">
+                <span class="eyebrow-pill" id="resBadge">AI COMPOSER</span>
+                <h3 class="result-title" id="resTitle"></h3>
+                <p class="result-sub" id="resSub"></p>
+                <div class="result-meta" id="resMeta"></div>
+              </div>
+            </div>
+
+            <div class="action-bar">
+              <button id="saveBlueprintBtn" class="btn small primary" type="button" style="display:none;">Lưu vào Mindset OS</button>
+              <button id="saveFlashcardsBtn" class="btn small soft" type="button" style="display:none;">Thêm vào Flashcards</button>
+              <button id="previewPageBtn" class="btn small" type="button">Xem bài hoàn chỉnh</button>
+              <button id="downloadHtmlBtn" class="btn small" type="button">Tải HTML tĩnh</button>
+              <button id="downloadMdBtn" class="btn small" type="button">Tải Markdown (.md)</button>
+              <button id="copyMdBtn" class="btn small" type="button">Copy Markdown</button>
+              <button id="exportOneBtn" class="btn small" type="button">Xuất JSON</button>
+            </div>
+
+            <div class="result-tabs" role="tablist" aria-label="Xem kết quả">
+              <button class="rtab active" type="button" data-pane="pane-article">Nội dung đầy đủ</button>
+              <button class="rtab" type="button" data-pane="pane-flashcards">Flashcards (<span id="rtabFcCount">0</span>)</button>
+              <button class="rtab" type="button" data-pane="pane-blueprint">Mindset OS 5 lớp</button>
+              <button class="rtab" type="button" data-pane="pane-md">Markdown gốc</button>
+              <button class="rtab" type="button" data-pane="pane-seo">SEO &amp; Metadata</button>
+            </div>
+
+            <div id="pane-article" class="rtab-pane active">
+              <div id="articlePreview" class="draft-preview"></div>
+            </div>
+            <div id="pane-flashcards" class="rtab-pane">
+              <div id="fcPreview" class="fc-list"></div>
+            </div>
+            <div id="pane-blueprint" class="rtab-pane">
+              <div id="bpPreview" class="draft-preview"></div>
+            </div>
+            <div id="pane-md" class="rtab-pane">
+              <pre id="rawMdPreview" class="raw-md-box"></pre>
+            </div>
+            <div id="pane-seo" class="rtab-pane">
+              <div id="seoPreview" class="seo-grid"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Full Article Preview Modal -->
+  <div id="previewModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="previewModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="previewModalTitle">Xem trước trang xuất bản</h3>
+        <button id="closePreviewBtn" class="btn small" type="button">Đóng</button>
+      </div>
+      <div id="previewModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Import JSON Modal -->
+  <div id="importModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="importModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="importModalTitle">Nạp gói JSON nội dung đã lưu</h3>
+        <button id="closeImportBtn" class="btn small" type="button">Đóng</button>
+      </div>
+      <textarea id="importArea" class="prompt-area" style="min-height:240px; font-family:ui-monospace,monospace; font-size:12.5px;" placeholder='Dán JSON xuất từ dashboard (có title, markdown, flashcards, blueprint...) hoặc JSON blueprint Mindset OS 5 lớp...'></textarea>
+      <div style="display:flex; gap:8px; margin-top:12px; flex-wrap:wrap;">
+        <button id="confirmImportBtn" class="btn primary" type="button">Nạp vào Dashboard</button>
+        <button id="cancelImportBtn" class="btn" type="button">Hủy</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="./rich-md.js"></script>
+  <script src="./dashboard.js"></script>
+  <script defer src="./ai-mini.js"></script>
+</body>
+</html>

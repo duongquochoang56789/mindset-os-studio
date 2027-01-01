@@ -20,11 +20,11 @@ def check_integrity() -> None:
     ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
     locs = [el.text for el in root_el.findall("s:url/s:loc", ns)]
     queries = [l for l in locs if "?" in l]
-    assert len(locs) == 44, f"Expected 44 sitemap URLs, got {len(locs)}"
+    assert len(locs) == 45, f"Expected 45 sitemap URLs, got {len(locs)}"
     assert len(queries) == 0, f"Query URLs found in sitemap: {queries}"
 
     html_files = sorted(PUBLIC.rglob("*.html"))
-    assert len(html_files) >= 44, f"Expected >=44 HTML files, got {len(html_files)}"
+    assert len(html_files) >= 45, f"Expected >=45 HTML files, got {len(html_files)}"
 
     bad_json = []
     bad_links = []
