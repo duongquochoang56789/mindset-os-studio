@@ -57,7 +57,7 @@
     simSelectedOpt: null,
     simScore: 0,
     protocolProgress: safeGetStorage(STORAGE_KEY_PROGRESS, {}),
-    theme: safeGetStorage(STORAGE_KEY_THEME, "light"),
+    theme: "dark",
     modalTab: "deepseek",
     api: {
       online: false,
@@ -329,15 +329,17 @@
   }
 
   function applyTheme() {
-    document.documentElement.setAttribute("data-theme", state.theme);
+    document.documentElement.setAttribute("data-theme", state.theme || "dark");
     const sun = document.getElementById("themeIconSun");
     const moon = document.getElementById("themeIconMoon");
-    if (state.theme === "dark") {
-      sun.classList.remove("hidden");
-      moon.classList.add("hidden");
-    } else {
-      sun.classList.add("hidden");
-      moon.classList.remove("hidden");
+    if (sun && moon) {
+      if (state.theme === "dark") {
+        sun.classList.remove("hidden");
+        moon.classList.add("hidden");
+      } else {
+        sun.classList.add("hidden");
+        moon.classList.remove("hidden");
+      }
     }
   }
 
@@ -974,11 +976,14 @@
     });
   });
 
-  document.getElementById("themeToggleBtn").addEventListener("click", () => {
-    state.theme = state.theme === "light" ? "dark" : "light";
-    safeSetStorage(STORAGE_KEY_THEME, state.theme);
-    applyTheme();
-  });
+  const themeToggleBtn = document.getElementById("themeToggleBtn");
+  if (themeToggleBtn) {
+    themeToggleBtn.addEventListener("click", () => {
+      state.theme = state.theme === "light" ? "dark" : "light";
+      safeSetStorage(STORAGE_KEY_THEME, state.theme);
+      applyTheme();
+    });
+  }
 
   // Main AI Generator Bar
   const aiTopicInput = document.getElementById("aiTopicInput");

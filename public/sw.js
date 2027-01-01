@@ -1,4 +1,4 @@
-const CACHE_NAME = "mindset-os-suite-v4";
+const CACHE_NAME = "mindset-os-suite-v5";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -8,6 +8,8 @@ const CORE_ASSETS = [
   "./dashboard.html",
   "./dashboard.js",
   "./hub.html",
+  "./lovable-theme.css",
+  "./lovable-theme.js",
   "./ai-mini.css",
   "./rich-md.js",
   "./ai-mini.js",
@@ -51,7 +53,6 @@ self.addEventListener("fetch", (event) => {
   if (req.method !== "GET") return;
 
   const url = new URL(req.url);
-  // Skip API and cross-origin requests (e.g. Tailwind CDN / local proxy)
   if (url.pathname.startsWith("/api/") || url.origin !== self.location.origin) {
     return;
   }
@@ -63,7 +64,6 @@ self.addEventListener("fetch", (event) => {
     url.pathname.endsWith(".json");
 
   if (isHtmlOrJson) {
-    // Network-first, fallback to cache for 4 AM offline usage
     event.respondWith(
       fetch(req)
         .then((res) => {
@@ -78,7 +78,6 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Cache-first for static assets
   event.respondWith(
     caches.match(req).then((hit) => {
       if (hit) return hit;

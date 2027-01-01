@@ -1,16 +1,17 @@
-/* Mindset OS — Contextual AI Mini Assistant (Apple iOS HIG) */
+/* Mindset OS — Contextual AI Mini Assistant (Lovable Aurora Dark Glass) */
 #ai-mini-root {
-  --aim-bg: rgba(255, 255, 255, 0.88);
-  --aim-surface: #FFFFFF;
-  --aim-subtle: #F2F2F7;
-  --aim-text: #1D1D1F;
-  --aim-sec: #6E6E73;
-  --aim-border: rgba(0, 0, 0, 0.09);
-  --aim-accent: #007AFF;
-  --aim-accent-soft: rgba(0, 122, 255, 0.12);
-  --aim-green: #1F8A3A;
-  --aim-green-soft: rgba(52, 199, 89, 0.14);
-  --aim-shadow: 0 14px 40px rgba(0, 0, 0, 0.14), 0 2px 8px rgba(0, 0, 0, 0.06);
+  --aim-bg: rgba(24, 24, 29, 0.92);
+  --aim-surface: #1c1c22;
+  --aim-subtle: rgba(255, 255, 255, 0.07);
+  --aim-text: #f5f5f7;
+  --aim-sec: #a6a6b4;
+  --aim-border: rgba(255, 255, 255, 0.14);
+  --aim-accent: #5b9aff;
+  --aim-accent-deep: #2f6fed;
+  --aim-accent-soft: rgba(91, 154, 255, 0.2);
+  --aim-green: #34d399;
+  --aim-green-soft: rgba(52, 211, 153, 0.18);
+  --aim-shadow: 0 20px 56px rgba(0, 0, 0, 0.62), 0 0 0 1px rgba(255, 255, 255, 0.08);
   position: fixed;
   right: 18px;
   bottom: 20px;
@@ -21,18 +22,34 @@
 }
 
 html[data-theme="dark"] #ai-mini-root,
-body.dark #ai-mini-root {
-  --aim-bg: rgba(28, 28, 30, 0.90);
-  --aim-surface: #1C1C1E;
-  --aim-subtle: #2C2C2E;
-  --aim-text: #F5F5F7;
-  --aim-sec: #A1A1A6;
-  --aim-border: rgba(255, 255, 255, 0.13);
-  --aim-accent: #0A84FF;
-  --aim-accent-soft: rgba(10, 132, 255, 0.20);
-  --aim-green: #30D158;
-  --aim-green-soft: rgba(48, 209, 88, 0.18);
-  --aim-shadow: 0 18px 50px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.08);
+body.dark #ai-mini-root,
+html.dark #ai-mini-root {
+  --aim-bg: rgba(24, 24, 29, 0.92);
+  --aim-surface: #1c1c22;
+  --aim-subtle: rgba(255, 255, 255, 0.07);
+  --aim-text: #f5f5f7;
+  --aim-sec: #a6a6b4;
+  --aim-border: rgba(255, 255, 255, 0.14);
+  --aim-accent: #5b9aff;
+  --aim-accent-deep: #2f6fed;
+  --aim-accent-soft: rgba(91, 154, 255, 0.2);
+  --aim-green: #34d399;
+  --aim-green-soft: rgba(52, 211, 153, 0.18);
+  --aim-shadow: 0 20px 56px rgba(0, 0, 0, 0.62), 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+html[data-theme="light"] #ai-mini-root {
+  --aim-bg: rgba(255, 255, 255, 0.90);
+  --aim-surface: #FFFFFF;
+  --aim-subtle: #F2F2F7;
+  --aim-text: #1D1D1F;
+  --aim-sec: #6E6E73;
+  --aim-border: rgba(0, 0, 0, 0.09);
+  --aim-accent: #2f6fed;
+  --aim-accent-soft: rgba(47, 111, 237, 0.12);
+  --aim-green: #1F8A3A;
+  --aim-green-soft: rgba(52, 199, 89, 0.14);
+  --aim-shadow: 0 14px 40px rgba(0, 0, 0, 0.16), 0 2px 8px rgba(0, 0, 0, 0.06);
 }
 
 #ai-mini-root * { box-sizing: border-box; }
@@ -190,9 +207,10 @@ body.dark #ai-mini-root {
 
 .aim-msg.user {
   align-self: flex-end;
-  background: var(--aim-accent);
+  background: linear-gradient(135deg, #5b9aff 0%, #2f6fed 100%);
   color: #FFFFFF;
   border-bottom-right-radius: 5px;
+  box-shadow: 0 6px 18px rgba(47, 111, 237, 0.34);
 }
 
 .aim-msg.assistant {
@@ -430,15 +448,17 @@ body.dark #ai-mini-root {
 .aim-input:focus { border-color: var(--aim-accent); background: var(--aim-surface); }
 
 .aim-send {
-  padding: 9px 13px;
+  padding: 9px 14px;
   border-radius: 12px;
   border: none;
-  background: var(--aim-accent);
+  background: linear-gradient(135deg, #5b9aff 0%, #2f6fed 100%);
   color: #FFFFFF;
   font-size: 12.5px;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
+  box-shadow: 0 6px 18px rgba(47, 111, 237, 0.36);
 }
+.aim-send:hover:not(:disabled) { filter: brightness(1.08); }
 .aim-send:disabled { opacity: 0.55; cursor: not-allowed; }
 
 .aim-settings {
@@ -483,7 +503,15 @@ body.dark #ai-mini-root {
 .aim-compact .aim-fab { padding: 10px; }
 
 @media (max-width: 640px) {
-  #ai-mini-root { right: 12px; bottom: 14px; }
+  #ai-mini-root { right: 12px; bottom: 14px; max-width: calc(100vw - 24px); }
   .aim-fab-label { display: none; }
   .aim-fab { padding: 10px; }
+  .aim-panel {
+    position: fixed;
+    right: 12px;
+    left: 12px;
+    bottom: 64px;
+    width: auto;
+    height: min(560px, calc(100dvh - 112px));
+  }
 }

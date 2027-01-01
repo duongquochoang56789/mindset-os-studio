@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="vi" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,19 +8,20 @@
   <meta name="keywords" content="Mindset OS Studio, DeepSeek v4.1 Flash, OpenCode Go, AI Studio, bóc tách mục tiêu, trợ lý AI Mini, hệ điều hành tư duy" />
   <meta name="author" content="Hoàng Dương" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
-  <meta name="theme-color" content="#F5F5F7" />
+  <meta name="theme-color" content="#1d4ed8" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Mindset OS" />
   <link rel="canonical" href="https://mindset.brand.io.vn/studio.html" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" href="./icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
-  <link rel="stylesheet" href="./ai-mini.css" />
   <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./lovable-theme.css" />
+  <link rel="stylesheet" href="./ai-mini.css" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Mindset OS Suite" />
   <meta property="og:locale" content="vi_VN" />
@@ -41,47 +42,30 @@
 <body>
   <header class="top-bar">
     <div class="top-bar-inner">
-      <div class="brand">
-        <div class="brand-icon" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="9"></circle>
-            <path d="M12 3v4"></path>
-            <path d="M12 17v4"></path>
-            <path d="M3 12h4"></path>
-            <path d="M17 12h4"></path>
-            <circle cx="12" cy="12" r="2.5"></circle>
-          </svg>
-        </div>
+      <a class="brand" href="./index.html" aria-label="Mindset OS Workspace">
+        <img src="./icon.svg" width="28" height="28" alt="Mindset OS Studio" />
         <div>
-          <span class="brand-title">Mindset OS Studio</span>
-          <span class="brand-sub">Hệ điều hành Tư duy &amp; Hành động</span>
+          <span class="brand-title">Mindset OS Workspace</span>
+          <span class="brand-sub">AI Studio · DeepSeek v4.1 Flash</span>
         </div>
-      </div>
+      </a>
+
+      <nav class="top-nav" aria-label="Điều hướng chính">
+        <a class="nav-link" href="./index.html">Suite</a>
+        <a class="nav-link" href="./mindset-os.html">Mindset OS</a>
+        <a class="nav-link" href="./mindset-flashcards.html">Flashcards</a>
+        <a class="nav-link active" href="./studio.html">AI Studio</a>
+        <a class="nav-link" href="./dashboard.html">AI Dashboard</a>
+        <a class="nav-link" href="./hub.html">Cẩm nang</a>
+      </nav>
 
       <div class="top-actions">
-        <a href="./index.html" class="pill-btn" style="text-decoration:none;">Trang chủ</a>
-        <a href="./mindset-os.html" class="pill-btn" style="text-decoration:none;">Mindset OS</a>
-        <a href="./mindset-flashcards.html" class="pill-btn" style="text-decoration:none;">Flashcards</a>
-        <a href="./dashboard.html" class="pill-btn" style="text-decoration:none;">AI Dashboard</a>
-        <a href="./hub.html" class="pill-btn" style="text-decoration:none;">Cẩm nang</a>
-        <button id="openBridgeBtn" class="pill-btn primary" type="button">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <button id="openBridgeBtn" class="ios-btn primary small" type="button">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="16 18 22 12 16 6"></polyline>
             <polyline points="8 6 2 12 8 18"></polyline>
           </svg>
           <span>OpenCode &amp; AI</span>
-        </button>
-        <button id="themeToggleBtn" class="icon-btn" type="button" aria-label="Chuyển chế độ Sáng/Tối" title="Chuyển chế độ Sáng/Tối">
-          <svg id="themeIconSun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="hidden">
-            <circle cx="12" cy="12" r="4"></circle>
-            <path d="M12 2v2"></path><path d="M12 20v2"></path>
-            <path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path>
-            <path d="M2 12h2"></path><path d="M20 12h2"></path>
-            <path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path>
-          </svg>
-          <svg id="themeIconMoon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
-          </svg>
         </button>
       </div>
     </div>
@@ -245,6 +229,7 @@
 
   <script src="./default-blueprints.js"></script>
   <script src="./app.js"></script>
+  <script defer src="./lovable-theme.js"></script>
   <script defer src="./rich-md.js"></script>
   <script defer src="./ai-mini.js"></script>
 </body>

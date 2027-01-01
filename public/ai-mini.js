@@ -16,6 +16,7 @@
 
   function detectPageMeta() {
     const path = (location.pathname || "").toLowerCase();
+    if (path.includes("dashboard")) return { pageType: "AI Dashboard", title: "Mindset OS AI Dashboard", file: "dashboard.html" };
     if (path.includes("mindset-flashcards")) return { pageType: "Flashcards 3D", title: "Mindset OS Flashcards", file: "mindset-flashcards.html" };
     if (path.includes("mindset-os")) return { pageType: "Mindset OS 5 Phân Hệ", title: "Mindset OS", file: "mindset-os.html" };
     if (path.includes("studio")) return { pageType: "AI Studio", title: "Mindset OS Studio", file: "studio.html" };

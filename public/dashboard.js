@@ -498,33 +498,39 @@
     if (bp.badge) html.push('<div class="aim-p"><span class="kw-tag">' + esc(bp.badge) + '</span></div>');
     if (bp.identity) html.push('<blockquote class="aim-quote">“' + esc(bp.identity) + '”</blockquote>');
 
-    var reframes = Array.isArray(bp.reframes) ? bp.reframes : [];
+    var reframes = Array.isArray(bp.reframes) ? bp.reframes : (Array.isArray(bp.worldview && bp.worldview.reframingMatrix) ? bp.worldview.reframingMatrix : []);
     if (reframes.length) {
       html.push('<div class="aim-h3">Lớp 1 — Ma trận tái định khung</div>');
       html.push('<div class="aim-table-wrap"><table class="aim-table"><thead><tr><th>Trục / Não mặc định</th><th>Não làm chủ</th></tr></thead><tbody>');
       reframes.forEach(function (r) {
-        html.push('<tr><td>' + esc(r.defaultView || "") + (r.term ? '<br><small><strong>' + esc(r.term) + '</strong>: ' + esc(r.termExplain || "") + '</small>' : '') + '</td><td>' + esc(r.masterView || "") + '</td></tr>');
+        var defaultTxt = r.defaultView || (r.axis ? r.axis + ': ' + (r.defaultMind || '') : '');
+        var masterTxt = r.masterView || r.masterMind || '';
+        var term = r.term || (r.glossary && r.glossary.term) || '';
+        var termExp = r.termExplain || (r.glossary && r.glossary.explain) || '';
+        html.push('<tr><td>' + esc(defaultTxt) + (term ? '<br><small><strong>' + esc(term) + '</strong>: ' + esc(termExp) + '</small>' : '') + '</td><td>' + esc(masterTxt) + '</td></tr>');
       });
       html.push('</tbody></table></div>');
     }
-    var principles = Array.isArray(bp.principles) ? bp.principles : [];
+    var principles = Array.isArray(bp.principles) ? bp.principles : (Array.isArray(bp.worldview && bp.worldview.principles) ? bp.worldview.principles : []);
     if (principles.length) {
       html.push('<div class="aim-h3">Nguyên lý vận hành ngầm</div><ul class="aim-list">');
       principles.forEach(function (p) { html.push('<li><strong>' + esc(p.title || "") + ':</strong> ' + esc(p.desc || "") + '</li>'); });
       html.push('</ul>');
     }
-    var stages = Array.isArray(bp.stages) ? bp.stages : [];
+    var stages = Array.isArray(bp.stages) ? bp.stages : (Array.isArray(bp.journey) ? bp.journey : []);
     if (stages.length) {
       html.push('<div class="aim-h3">Lớp 2 — Hành trình 4 chặng 24h</div><ul class="aim-list">');
       stages.forEach(function (s) {
-        html.push('<li><strong>' + esc(s.step || "") + ' · ' + esc(s.name || "") + ' (' + esc(s.time || "") + '):</strong> ' + esc(s.summary || "") + (s.mentalSwitch ? ' <em>Chuyển mạch: ' + esc(s.mentalSwitch) + '</em>' : '') + '</li>');
+        var name = s.name || s.title || "";
+        var sw = s.mentalSwitch || s.mindsetSwitch || "";
+        html.push('<li><strong>' + esc(s.step || "") + ' · ' + esc(name) + ' (' + esc(s.time || "") + '):</strong> ' + esc(s.summary || "") + (sw ? ' <em>Chuyển mạch: ' + esc(sw) + '</em>' : '') + '</li>');
       });
       html.push('</ul>');
     }
     var monos = Array.isArray(bp.monologues) ? bp.monologues : [];
     if (monos.length) {
       html.push('<div class="aim-h3">Lớp 3 — Độc thoại nội tâm (' + monos.length + ')</div><ul class="aim-list">');
-      monos.forEach(function (m) { html.push('<li><strong>' + esc(m.trigger || "") + '</strong> → ' + esc(m.master || "") + '</li>'); });
+      monos.forEach(function (m) { html.push('<li><strong>' + esc(m.trigger || "") + '</strong> → ' + esc(m.master || m.masterSwitch || "") + '</li>'); });
       html.push('</ul>');
     }
     var sim = Array.isArray(bp.simulator) ? bp.simulator : [];
@@ -640,18 +646,18 @@
 
   function saveBlueprintToSuite(bp) {
     if (!bp) return false;
-    var id = bp.id || slugify(bp.title || "mindset-os-ai");
+    var id = bp.id || slugify(bp.title || (bp.meta && bp.meta.name) || (bp.worldview && bp.worldview.identityStatement) || "mindset-os-ai");
     var clean = {
       id: id,
-      title: bp.title || "Mindset OS AI",
+      title: bp.title || (bp.meta && bp.meta.name) || "Mindset OS AI",
       badge: bp.badge || "AI Composer",
-      identity: bp.identity || "Tôi là người tự xây hệ điều hành tư duy mỗi ngày.",
-      reframes: Array.isArray(bp.reframes) ? bp.reframes : [],
-      principles: Array.isArray(bp.principles) ? bp.principles : [],
-      stages: Array.isArray(bp.stages) ? bp.stages : [],
-      monologues: Array.isArray(bp.monologues) ? bp.monologues : [],
+      identity: bp.identity || (bp.worldview && bp.worldview.identityStatement) || "Tôi là người tự xây hệ điều hành tư duy mỗi ngày.",
+      reframes: Array.isArray(bp.reframes) ? bp.reframes : (Array.isArray(bp.worldview && bp.worldview.reframingMatrix) ? bp.worldview.reframingMatrix.map(function (r) { return { defaultView: r.defaultMind || r.axis || "", masterView: r.masterMind || "", term: (r.glossary && r.glossary.term) || "", termExplain: (r.glossary && r.glossary.explain) || "" }; }) : []),
+      principles: Array.isArray(bp.principles) ? bp.principles : (Array.isArray(bp.worldview && bp.worldview.principles) ? bp.worldview.principles : []),
+      stages: Array.isArray(bp.stages) ? bp.stages : (Array.isArray(bp.journey) ? bp.journey.map(function (s) { return { step: s.step || "", time: s.time || "", name: s.title || s.name || "", summary: s.summary || "", monologue: s.monologue || "", trap: (s.traps && s.traps[0] && s.traps[0].term) || "", mentalSwitch: s.mindsetSwitch || "", envLever: (s.environmentLever || []).join(" "), comparison: s.comparison || null }; }) : []),
+      monologues: Array.isArray(bp.monologues) ? bp.monologues.map(function (m) { return Object.assign({ fail: m.defaultThought || "", master: m.masterSwitch || "", action: m.microAction || "" }, m); }) : [],
       simulator: Array.isArray(bp.simulator) ? bp.simulator : [],
-      protocol: Array.isArray(bp.protocol) ? bp.protocol : []
+      protocol: Array.isArray(bp.protocol) ? bp.protocol.map(function (d) { return { day: "Ngày " + d.day, title: d.title || "", task: d.task || "" }; }) : []
     };
     if (clean.stages.length < 2 || clean.reframes.length === 0) {
       showToast("Blueprint thiếu trường bắt buộc (stages >= 2, reframes >= 1).");
@@ -671,13 +677,20 @@
     }
   }
 
-  function saveFlashcardsToSuite(fcs) {
+  async function saveFlashcardsToSuite(fcs) {
     if (!Array.isArray(fcs) || !fcs.length) return false;
     try {
       var saved = JSON.parse(localStorage.getItem(FC_DECK_KEY) || "null");
       var list = Array.isArray(saved) && saved.length ? saved : [];
       if (!list.length) {
-        showToast("Hãy mở trang Flashcards 1 lần trước để khởi tạo bộ 18 thẻ gốc.");
+        var resp = await fetch("./data/flashcards-deck.json", { cache: "force-cache" });
+        if (resp.ok) {
+          var baseDeck = await resp.json();
+          if (Array.isArray(baseDeck) && baseDeck.length) list = baseDeck;
+        }
+      }
+      if (!list.length) {
+        showToast("Không tìm thấy bộ thẻ gốc để thêm.");
         return false;
       }
       var existing = new Set(list.map(function (c) { return c && c.id; }));
@@ -819,6 +832,20 @@
     renderGallery();
 
     var promptEl = document.getElementById("promptInput");
+    // Prefill from homepage composer link (?prompt=...&target=...)
+    try {
+      var params = new URLSearchParams(window.location.search);
+      var preTarget = params.get("target");
+      var prePrompt = params.get("prompt");
+      if (preTarget === "article" || preTarget === "mindset_os" || preTarget === "flashcards" || preTarget === "combo") {
+        setTarget(preTarget);
+      }
+      if (prePrompt) {
+        promptEl.value = prePrompt;
+        updatePromptCount();
+        setTimeout(function () { promptEl.focus(); }, 80);
+      }
+    } catch (e) {}
     promptEl.addEventListener("input", updatePromptCount);
     promptEl.addEventListener("keydown", function (e) {
       if ((e.metaKey || e.ctrlKey) && e.key === "Enter") {

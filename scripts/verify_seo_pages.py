@@ -124,14 +124,14 @@ def main() -> None:
             print("HUB FILTER 'term':", term_count)
             assert term_count.startswith("Hiển thị 12 /")
 
-            # 3) Generated topic page + dark toggle
+            # 3) Generated topic page + verify unified dark Lovable theme
             page.goto(base + "/tu-duy/bo-nut-snooze-cat-chiet-khau-qua-muc/", wait_until="domcontentloaded")
             page.wait_for_timeout(300)
-            page.click("#themeToggle")
-            page.wait_for_timeout(150)
             theme = page.get_attribute("html", "data-theme")
-            print("TOPIC PAGE theme after toggle:", theme)
+            bg = page.evaluate("() => getComputedStyle(document.body).backgroundColor")
+            print("TOPIC PAGE theme:", theme, "bg:", bg)
             assert theme == "dark"
+            assert bg in ("rgb(16, 11, 24)", "rgba(16, 11, 24, 1)")
 
             # 4) Generated glossary page
             page.goto(base + "/tam-ly/du-chan-chu-y-attention-residue/", wait_until="domcontentloaded")

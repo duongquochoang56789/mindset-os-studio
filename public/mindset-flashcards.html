@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi" data-theme="light">
+<html lang="vi" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
@@ -8,13 +8,12 @@
   <meta name="keywords" content="flashcards kích hoạt hành động, 18 thẻ tư duy, gym 4h sáng, độc lập tin nhắn, phát triển liên tục, cơ chế tâm lý, thói quen kỷ luật" />
   <meta name="author" content="Hoàng Dương" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
-  <meta name="theme-color" content="#007AFF" />
+  <meta name="theme-color" content="#1d4ed8" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <link rel="canonical" href="https://mindset.brand.io.vn/mindset-flashcards.html" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" href="./icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
-  <link rel="stylesheet" href="./ai-mini.css" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Mindset OS Suite" />
   <meta property="og:locale" content="vi_VN" />
@@ -31,170 +30,256 @@
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Article","headline":"Mindset OS — 18 Flashcard 2 Mặt Kích Hoạt Hành Động","description":"18 thẻ flashcard tư duy 2 mặt chia 3 trụ cột.","inLanguage":"vi-VN","author":{"@type":"Person","name":"Hoàng Dương"},"mainEntityOfPage":"https://mindset.brand.io.vn/mindset-flashcards.html"}
   </script>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="./lovable-theme.css" />
+  <link rel="stylesheet" href="./ai-mini.css" />
   <style>
-    :root {
-      --bg-app: #F5F5F7; --bg-card: #FFFFFF; --bg-card-subtle: #F9F9FB;
-      --bg-glass: rgba(245, 245, 247, 0.82); --bg-dock: rgba(255, 255, 255, 0.78);
-      --bg-segment: rgba(118, 118, 128, 0.12); --bg-segment-active: #FFFFFF;
-      --text-primary: #1D1D1F; --text-secondary: #6E6E73; --text-tertiary: #86868B;
-      --border-subtle: rgba(0, 0, 0, 0.06); --border-strong: rgba(0, 0, 0, 0.12);
-      --accent: #007AFF; --accent-soft: rgba(0, 122, 255, 0.10);
-      --green: #34C759; --green-text: #1F8A3A; --green-soft: rgba(52, 199, 89, 0.12);
-      --red: #FF3B30; --shadow-card: 0 6px 28px rgba(0, 0, 0, 0.05);
-      --shadow-dock: 0 12px 36px rgba(0, 0, 0, 0.12); --shadow-segment: 0 2px 8px rgba(0, 0, 0, 0.08);
-      --radius-card: 24px; --radius-inner: 14px;
+    .fc-shell {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 18px 18px 68px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
     }
-    [data-theme="dark"] {
-      --bg-app: #000000; --bg-card: #1C1C1E; --bg-card-subtle: #2C2C2E;
-      --bg-glass: rgba(0, 0, 0, 0.82); --bg-dock: rgba(28, 28, 30, 0.78);
-      --bg-segment: rgba(118, 118, 128, 0.24); --bg-segment-active: #3A3A3C;
-      --text-primary: #F5F5F7; --text-secondary: #A1A1A6; --text-tertiary: #8E8E93;
-      --border-subtle: rgba(255, 255, 255, 0.09); --border-strong: rgba(255, 255, 255, 0.16);
-      --accent: #0A84FF; --accent-soft: rgba(10, 132, 255, 0.18);
-      --green: #30D158; --green-text: #30D158; --green-soft: rgba(48, 209, 88, 0.16);
-      --red: #FF453A; --shadow-card: 0 10px 36px rgba(0, 0, 0, 0.50);
-      --shadow-dock: 0 14px 40px rgba(0, 0, 0, 0.65); --shadow-segment: 0 2px 8px rgba(0, 0, 0, 0.45);
+    .fc-filter-wrap {
+      margin-bottom: 4px;
     }
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    html, body {
-      margin: 0; padding: 0; background-color: var(--bg-app); color: var(--text-primary);
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
-      -webkit-font-smoothing: antialiased; transition: background-color 0.28s ease, color 0.28s ease; overflow-x: hidden;
-    }
-    .ios-topbar { position: sticky; top: 0; z-index: 40; background: var(--bg-glass); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid var(--border-subtle); }
-    .ios-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-card); box-shadow: var(--shadow-card); }
-    .ios-subcard { background: var(--bg-card-subtle); border: 1px solid var(--border-subtle); border-radius: var(--radius-inner); }
-    .segmented-wrapper { background: var(--bg-segment); border-radius: 14px; padding: 4px; display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; }
-    .segmented-wrapper::-webkit-scrollbar { display: none; }
-    .segment-btn { flex: 1 0 auto; padding: 7px 13px; border-radius: 10px; font-size: 13px; font-weight: 500; color: var(--text-secondary); border: none; background: transparent; cursor: pointer; white-space: nowrap; }
-    .segment-btn.active { background: var(--bg-segment-active); color: var(--text-primary); font-weight: 600; box-shadow: var(--shadow-segment); }
-    .ios-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 13px; border-radius: 12px; font-size: 13.5px; font-weight: 600; cursor: pointer; border: 1px solid var(--border-subtle); background: var(--bg-card); color: var(--text-primary); text-decoration: none; transition: all 0.18s ease; user-select: none; }
-    .ios-btn-primary { background: var(--accent); color: #FFFFFF; border-color: transparent; }
-    .ios-btn-active { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
     .flashcard-scene { perspective: 1600px; width: 100%; }
-    .flashcard-inner { position: relative; width: 100%; min-height: 440px; transform-style: preserve-3d; transition: transform 0.56s cubic-bezier(0.22, 1, 0.36, 1); cursor: pointer; }
+    .flashcard-inner {
+      position: relative;
+      width: 100%;
+      min-height: 450px;
+      transform-style: preserve-3d;
+      transition: transform 0.56s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
     .flashcard-inner.is-flipped { transform: rotateY(180deg); }
-    .flashcard-face { position: absolute; inset: 0; width: 100%; min-height: 440px; backface-visibility: hidden; -webkit-backface-visibility: hidden; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-card); box-shadow: var(--shadow-card); display: flex; flex-direction: column; justify-content: space-between; padding: 28px; overflow-y: auto; }
-    .flashcard-back { transform: rotateY(180deg); }
-    .psych-box { background: var(--accent-soft); border: 1px solid rgba(0, 122, 255, 0.28); border-radius: 14px; padding: 10px 14px; font-size: 13.5px; line-height: 1.5; }
-    .psych-box .psych-header { font-weight: 600; color: var(--accent); display: flex; align-items: center; gap: 7px; }
-    .psych-box .psych-body { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--border-subtle); color: var(--text-primary); }
+    .flashcard-face {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      min-height: 450px;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      background: rgba(23, 23, 27, 0.95);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      border-radius: 26px;
+      box-shadow: var(--lv-shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 26px 28px;
+      overflow-y: auto;
+    }
+    .flashcard-front {
+      background:
+        radial-gradient(60% 50% at 88% 8%, rgba(91, 154, 255, 0.16), transparent 62%),
+        radial-gradient(45% 45% at 8% 96%, rgba(244, 114, 182, 0.12), transparent 60%),
+        rgba(23, 23, 27, 0.96);
+    }
+    .flashcard-back {
+      transform: rotateY(180deg);
+      background:
+        radial-gradient(60% 55% at 12% 10%, rgba(52, 211, 153, 0.18), transparent 62%),
+        radial-gradient(50% 50% at 90% 88%, rgba(91, 154, 255, 0.16), transparent 62%),
+        rgba(21, 25, 29, 0.97);
+    }
+    .psych-box {
+      background: rgba(91, 154, 255, 0.13);
+      border: 1px solid rgba(91, 154, 255, 0.34);
+      border-radius: 15px;
+      padding: 11px 14px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .psych-box .psych-header { font-weight: 700; color: #8cc0ff; display: flex; align-items: center; gap: 7px; }
+    .psych-box .psych-body { margin-top: 6px; padding-top: 6px; border-top: 1px solid rgba(255, 255, 255, 0.1); color: #e4e4ee; }
+
     body.focus-mode-open { overflow: hidden; }
-    #focusModeOverlay { position: fixed; inset: 0; width: 100vw; height: 100dvh; z-index: 1000; background: var(--bg-card); display: none; overflow: hidden; }
+    #focusModeOverlay {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100dvh;
+      z-index: 1000;
+      background: #100b18;
+      display: none;
+      overflow: hidden;
+    }
     #focusModeOverlay.open { display: block; }
-    .fs-progress-track { position: fixed; top: 0; left: 0; right: 0; height: 3px; background: var(--bg-segment); z-index: 1030; }
-    .fs-progress-fill { height: 100%; background: var(--accent); transition: width 0.3s ease; }
+    .fs-progress-track { position: fixed; top: 0; left: 0; right: 0; height: 4px; background: rgba(255, 255, 255, 0.12); z-index: 1030; }
+    .fs-progress-fill { height: 100%; background: linear-gradient(90deg, #5b9aff, #34d399); transition: width 0.3s ease; }
     .fs-hud-top { position: fixed; top: 14px; left: 0; right: 0; z-index: 1025; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; pointer-events: none; }
     .fs-hud-top > * { pointer-events: auto; }
     #fsCardStage, #fsCardContainer { position: fixed; inset: 0; width: 100vw; height: 100dvh; overflow: hidden; }
     #focusModeOverlay .flashcard-scene, #focusModeOverlay .flashcard-inner { width: 100%; height: 100%; min-height: 100%; perspective: 2600px; }
-    #focusModeOverlay .flashcard-face { border-radius: 0; border: none; box-shadow: none; justify-content: center; align-items: center; padding: 72px 0 110px 0; overflow: hidden; }
+    #focusModeOverlay .flashcard-face {
+      border-radius: 0;
+      border: none;
+      box-shadow: none;
+      justify-content: center;
+      align-items: center;
+      padding: 72px 0 110px 0;
+      overflow: hidden;
+    }
+    #focusModeOverlay .flashcard-front {
+      background:
+        radial-gradient(55% 48% at 18% 18%, rgba(29, 78, 216, 0.62), transparent 64%),
+        radial-gradient(52% 45% at 85% 72%, rgba(244, 63, 147, 0.45), transparent 66%),
+        #120c1a;
+    }
+    #focusModeOverlay .flashcard-back {
+      background:
+        radial-gradient(55% 48% at 82% 18%, rgba(52, 211, 153, 0.36), transparent 64%),
+        radial-gradient(52% 45% at 18% 76%, rgba(129, 140, 248, 0.42), transparent 66%),
+        #120c1a;
+    }
     .fs-reading-col { width: 90%; max-width: 980px; margin: 0 auto; display: flex; flex-direction: column; gap: clamp(16px, 2.6vh, 28px); }
-    .fs-title-clamp { font-size: clamp(1.5rem, 3.2vw, 2.65rem); line-height: 1.24; }
-    .fs-switch-clamp { font-size: clamp(1.45rem, 3vw, 2.45rem); line-height: 1.26; }
-    .fs-body-clamp { font-size: clamp(1rem, 1.55vw, 1.32rem); line-height: 1.55; }
-    .fs-dock-wrap { position: fixed; bottom: 22px; left: 0; right: 0; z-index: 1025; padding: 0 16px; display: flex; justify-content: center; pointer-events: none; transition: opacity 0.4s ease; }
+    .fs-title-clamp { font-size: clamp(1.45rem, 3.1vw, 2.5rem); line-height: 1.24; }
+    .fs-switch-clamp { font-size: clamp(1.35rem, 2.9vw, 2.35rem); line-height: 1.26; }
+    .fs-body-clamp { font-size: clamp(0.98rem, 1.5vw, 1.26rem); line-height: 1.55; }
+    .fs-dock-wrap { position: fixed; bottom: 20px; left: 0; right: 0; z-index: 1025; padding: 0 16px; display: flex; justify-content: center; pointer-events: none; transition: opacity 0.4s ease; }
     .fs-dock-wrap > * { pointer-events: auto; }
-    .fs-dock-wrap.dock-idle { opacity: 0.28; }
+    .fs-dock-wrap.dock-idle { opacity: 0.32; }
     .fs-dock-wrap.dock-idle:hover { opacity: 1; }
-    .floating-dock { background: var(--bg-dock); backdrop-filter: saturate(180%) blur(24px); -webkit-backdrop-filter: saturate(180%) blur(24px); border: 1px solid var(--border-strong); border-radius: 22px; box-shadow: var(--shadow-dock); padding: 8px 12px; }
-    .dock-btn { display: inline-flex; align-items: center; gap: 6px; padding: 9px 13px; border-radius: 14px; font-size: 13.5px; font-weight: 600; color: var(--text-primary); background: transparent; border: 1px solid transparent; cursor: pointer; }
-    .dock-btn.dock-active-green { background: var(--green-soft); color: var(--green-text); }
-    .dock-btn.dock-active-accent { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
-    .t-primary { color: var(--text-primary); } .t-secondary { color: var(--text-secondary); } .t-tertiary { color: var(--text-tertiary); } .t-accent { color: var(--accent); } .t-green { color: var(--green-text); } .t-red { color: var(--red); }
-    #toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(80px); background: var(--text-primary); color: var(--bg-app); padding: 10px 18px; border-radius: 999px; font-size: 13.5px; z-index: 1200; opacity: 0; pointer-events: none; transition: all 0.28s ease; }
-    #toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+    .floating-dock {
+      background: rgba(22, 22, 28, 0.88);
+      backdrop-filter: saturate(180%) blur(24px);
+      -webkit-backdrop-filter: saturate(180%) blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 22px;
+      box-shadow: var(--lv-shadow);
+      padding: 8px 12px;
+    }
+    .dock-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #f5f5f7;
+      background: transparent;
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+    .dock-btn:hover { background: rgba(255, 255, 255, 0.1); }
+    .dock-btn.dock-active-green { background: rgba(52, 211, 153, 0.18); color: #6ee7b7; }
+    .dock-btn.dock-active-accent { background: rgba(91, 154, 255, 0.22); color: #b8d4ff; border-color: rgba(91, 154, 255, 0.55); }
+    .speed-btn { padding: 5px 9px; border-radius: 8px; font-size: 12px; font-weight: 700; color: #b2b2be; border: none; background: transparent; cursor: pointer; }
+    .speed-btn.active { background: #ffffff; color: #111827; }
+    .fc-ctrl-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .fc-ctrl-sub { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding-top: 12px; margin-top: 4px; border-top: 1px solid var(--border-subtle); }
+    @media (max-width: 720px) {
+      .fc-shell { padding: 12px 12px 54px; }
+      .flashcard-inner, .flashcard-face { min-height: 480px; }
+      .flashcard-face { padding: 20px 18px; }
+      .fc-ctrl-bar { flex-wrap: wrap; }
+      .fc-ctrl-bar .ios-btn { flex: 1; }
+    }
   </style>
 </head>
 <body>
+  <!-- UNIFIED LOVABLE PILL HEADER -->
   <header class="ios-topbar">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3">
-      <div class="flex items-center justify-between gap-2 mb-3">
-        <div class="flex items-center gap-3 min-w-0">
-          <a href="./index.html" class="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0" style="background: var(--accent-soft); color: var(--accent);" title="Về trang chủ">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="3"></rect><path d="M12 8v8M8 12h8"></path></svg>
-          </a>
-          <div class="min-w-0">
-            <h1 class="text-base sm:text-lg font-semibold t-primary truncate">Mindset OS Flashcards</h1>
-            <p class="text-xs t-secondary truncate">18 thẻ 2 mặt kích hoạt hành động</p>
-          </div>
+    <div class="topbar-inner">
+      <a class="brand" href="./index.html" aria-label="Mindset OS Workspace">
+        <img src="./icon.svg" width="28" height="28" alt="Mindset OS" />
+        <div>
+          <span class="brand-title">Mindset OS Workspace</span>
+          <span class="brand-sub">18 Thẻ Tư Duy 2 Mặt · Lật 3D &amp; Auto-Flow</span>
         </div>
-        <div class="flex items-center gap-2">
-          <a href="./index.html" class="ios-btn text-xs sm:text-sm">Trang chủ</a>
-          <a href="./mindset-os.html" class="ios-btn text-xs sm:text-sm">Mindset OS</a>
-          <a href="./dashboard.html" class="ios-btn hidden sm:inline-flex text-xs sm:text-sm">Dashboard</a>
-          <a href="./hub.html" class="ios-btn hidden sm:inline-flex text-xs sm:text-sm">Cẩm nang</a>
-          <a href="./studio.html" class="ios-btn hidden sm:inline-flex text-xs sm:text-sm">AI Studio</a>
-          <button id="enterFocusModeBtn" class="ios-btn ios-btn-primary text-xs sm:text-sm">Toàn màn hình</button>
-          <button id="themeToggle" class="ios-btn px-2.5 py-2 text-xs">Đổi màu</button>
-        </div>
+      </a>
+
+      <nav class="top-nav" aria-label="Điều hướng chính">
+        <a class="nav-link" href="./index.html">Suite</a>
+        <a class="nav-link" href="./mindset-os.html">Mindset OS</a>
+        <a class="nav-link active" href="./mindset-flashcards.html">Flashcards</a>
+        <a class="nav-link" href="./studio.html">AI Studio</a>
+        <a class="nav-link" href="./dashboard.html">AI Dashboard</a>
+        <a class="nav-link" href="./hub.html">Cẩm nang</a>
+      </nav>
+
+      <div class="top-actions">
+        <a class="ios-btn primary small" href="./dashboard.html">✦ Tạo thẻ tư duy</a>
       </div>
-      <nav class="segmented-wrapper" id="filterBar"></nav>
     </div>
   </header>
 
-  <main class="max-w-3xl mx-auto px-4 sm:px-6 py-6 pb-16 space-y-5">
-    <section class="ios-card p-4 space-y-2">
-      <div class="flex items-center justify-between text-xs sm:text-sm">
-        <span id="masteryCountText" class="t-secondary font-medium">0 / 18 đã thấm</span>
-        <span id="masteryPercentText" class="t-accent font-semibold">0%</span>
+  <main class="fc-shell">
+    <!-- LOVABLE FILTER PILLS BAR -->
+    <section class="ios-card fc-filter-wrap" style="padding:14px 16px;" aria-label="Lọc bộ thẻ tư duy">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+        <div>
+          <span class="eyebrow" style="margin-bottom:4px;">Thẻ Tư Duy — 3 Trụ Cột</span>
+          <div style="font-size:13px;color:var(--lv-sec);">Chạm thẻ hoặc nhấn <span style="font-weight:700;color:#fff;">Space</span> để lật · <span style="font-weight:700;color:#fff;">F</span> toàn màn hình · <span style="font-weight:700;color:#fff;">M</span> đánh dấu thấm</div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <span id="masteryCountText" style="font-size:12.5px;font-weight:700;color:#e4e4ee;">0 / 18 đã thấm</span>
+          <span id="masteryPercentText" style="font-size:12.5px;font-weight:800;color:#8cc0ff;">0%</span>
+          <button id="enterFocusModeBtn" class="ios-btn primary small" type="button">Toàn màn hình ⛶</button>
+        </div>
       </div>
-      <div class="w-full h-2 rounded-full overflow-hidden" style="background: var(--bg-segment);">
-        <div id="masteryProgressBar" class="h-full rounded-full transition-all duration-300" style="width: 0%; background: var(--accent);"></div>
+      <div style="width:100%;height:7px;border-radius:999px;overflow:hidden;background:rgba(255,255,255,0.1);margin-bottom:12px;">
+        <div id="masteryProgressBar" style="height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#5b9aff,#34d399);transition:width 0.3s ease;"></div>
       </div>
+      <nav class="segmented-wrapper" id="filterBar" role="tablist" aria-label="Lọc theo trụ cột"></nav>
     </section>
 
-    <section id="normalCardContainer"></section>
+    <!-- MAIN 3D THINKING FLASHCARD -->
+    <section id="normalCardContainer" aria-live="polite"></section>
 
-    <section class="ios-card p-4 space-y-3">
-      <div class="flex items-center justify-between gap-2">
-        <button id="prevBtn" class="ios-btn flex-1 sm:flex-none">Trước</button>
-        <div class="flex items-center gap-2">
-          <span id="deckCounter" class="text-sm font-semibold t-secondary px-2">1 / 18</span>
-          <button id="flipBtn" class="ios-btn ios-btn-primary">Lật thẻ</button>
+    <!-- CONTROLS BAR -->
+    <section class="ios-card" style="padding:14px 16px;">
+      <div class="fc-ctrl-bar">
+        <button id="prevBtn" class="ios-btn" type="button">← Trước</button>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span id="deckCounter" style="font-size:14px;font-weight:800;color:#ffffff;">1 / 18</span>
+          <button id="flipBtn" class="ios-btn primary" type="button">Lật thẻ ⟳</button>
         </div>
-        <button id="nextBtn" class="ios-btn flex-1 sm:flex-none">Sau</button>
+        <button id="nextBtn" class="ios-btn" type="button">Sau →</button>
       </div>
-      <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t" style="border-color: var(--border-subtle);">
-        <div class="flex items-center gap-2">
-          <button id="markMasteredBtn" class="ios-btn text-xs"><span id="markMasteredLabel">Đánh dấu thấm</span></button>
-          <button id="shuffleBtn" class="ios-btn text-xs">Trộn thẻ</button>
+      <div class="fc-ctrl-sub">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <button id="markMasteredBtn" class="ios-btn small" type="button"><span id="markMasteredLabel">Đánh dấu thấm</span></button>
+          <button id="shuffleBtn" class="ios-btn small" type="button">Trộn thẻ ⇄</button>
         </div>
-        <div class="flex items-center gap-2">
-          <button id="autoFlowBtn" class="ios-btn text-xs"><span id="autoFlowBtnLabel">Auto-Flow</span></button>
-          <div class="inline-flex rounded-xl p-0.5" style="background: var(--bg-segment);">
-            <button class="speed-btn px-2 py-1 rounded-lg text-xs font-semibold" data-speed="4000">4s</button>
-            <button class="speed-btn px-2 py-1 rounded-lg text-xs font-semibold" data-speed="6000">6s</button>
-            <button class="speed-btn px-2 py-1 rounded-lg text-xs font-semibold" data-speed="10000">10s</button>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <button id="autoFlowBtn" class="ios-btn small" type="button"><span id="autoFlowBtnLabel">Auto-Flow ▶</span></button>
+          <div style="display:inline-flex;border-radius:999px;padding:3px;background:rgba(15,16,26,0.52);border:1px solid rgba(255,255,255,0.14);">
+            <button class="speed-btn" type="button" data-speed="4000">4s</button>
+            <button class="speed-btn active" type="button" data-speed="6000">6s</button>
+            <button class="speed-btn" type="button" data-speed="10000">10s</button>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <div id="focusModeOverlay">
+  <!-- FULLSCREEN FOCUS MODE -->
+  <div id="focusModeOverlay" role="dialog" aria-modal="true" aria-label="Chế độ toàn màn hình Flashcard">
     <div class="fs-progress-track"><div id="fsProgressBar" class="fs-progress-fill" style="width: 0%;"></div></div>
     <div class="fs-hud-top">
-      <div class="flex items-center gap-2">
-        <span id="fsCounterText" class="text-sm font-semibold t-secondary">1 / 18</span>
-        <span id="fsCategoryBadge" class="text-xs font-bold uppercase px-2.5 py-1 rounded-full" style="background: var(--accent-soft); color: var(--accent);">GYM 4H SÁNG</span>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span id="fsCounterText" style="font-size:14px;font-weight:800;color:#ffffff;">1 / 18</span>
+        <span id="fsCategoryBadge" style="font-size:11px;font-weight:800;text-transform:uppercase;padding:5px 11px;border-radius:999px;background:rgba(91,154,255,0.22);color:#9cc2ff;border:1px solid rgba(91,154,255,0.4);">GYM 4H SÁNG</span>
       </div>
-      <button id="exitFocusModeBtn" class="ios-btn text-xs sm:text-sm">Thoát (Esc)</button>
+      <button id="exitFocusModeBtn" class="ios-btn small" type="button">Thoát (Esc)</button>
     </div>
     <div id="fsCardStage"><div id="fsCardContainer"></div></div>
     <div id="fsDockWrap" class="fs-dock-wrap">
-      <div class="floating-dock w-full max-w-2xl flex flex-wrap items-center justify-between gap-1">
-        <button id="fsPrevBtn" class="dock-btn">Trước</button>
-        <button id="fsFlipBtn" class="dock-btn">Lật</button>
-        <button id="fsMasteredBtn" class="dock-btn">Đã thấm</button>
-        <button id="fsAutoFlowBtn" class="dock-btn">Auto</button>
-        <button id="fsNextBtn" class="dock-btn">Sau</button>
+      <div class="floating-dock w-full max-w-2xl flex flex-wrap items-center justify-between gap-1" style="display:flex;max-width:680px;width:100%;justify-content:space-between;">
+        <button id="fsPrevBtn" class="dock-btn" type="button">← Trước</button>
+        <button id="fsFlipBtn" class="dock-btn" type="button">Lật ⟳</button>
+        <button id="fsMasteredBtn" class="dock-btn" type="button">Đã thấm</button>
+        <button id="fsAutoFlowBtn" class="dock-btn" type="button">Auto ▶</button>
+        <button id="fsNextBtn" class="dock-btn" type="button">Sau →</button>
       </div>
     </div>
   </div>
 
-  <div id="toast"></div>
+  <div id="toast" role="status" aria-live="polite" style="position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);padding:10px 18px;border-radius:999px;font-size:13px;font-weight:700;z-index:1200;opacity:0;pointer-events:none;transition:all 0.25s ease;"></div>
 
   <script>
     const CATEGORY_META = { gym: "GYM 4H SÁNG", message: "ĐỘC LẬP TIN NHẮN", growth: "PHÁT TRIỂN LIÊN TỤC" };
@@ -400,7 +485,6 @@
 ];
     const STORAGE_DECK = "mindset_flashcards_deck_v2";
     const STORAGE_MASTERED = "mindset_flashcards_mastered_v2";
-    const STORAGE_THEME = "mindset_flashcards_theme_v2";
 
     let deck = (() => { try { const r = JSON.parse(localStorage.getItem(STORAGE_DECK) || "null"); return Array.isArray(r) && r.length ? r : JSON.parse(JSON.stringify(DEFAULT_DECK)); } catch (e) { return JSON.parse(JSON.stringify(DEFAULT_DECK)); } })();
     let masteredMap = (() => { try { return JSON.parse(localStorage.getItem(STORAGE_MASTERED) || "{}"); } catch (e) { return {}; } })();
@@ -408,7 +492,15 @@
     let autoFlowActive = false, autoFlowInterval = null, autoFlowPhase = "front", autoFlowElapsed = 0, autoFlowSpeed = 6000;
 
     function esc(s) { return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
-    function toast(m) { const t = document.getElementById("toast"); t.textContent = m; t.classList.add("show"); clearTimeout(window.__tt); window.__tt = setTimeout(() => t.classList.remove("show"), 2200); }
+    function toast(m) {
+      const t = document.getElementById("toast");
+      t.textContent = m;
+      t.classList.add("show");
+      t.style.transform = "translateX(-50%) translateY(0)";
+      t.style.opacity = "1";
+      clearTimeout(window.__tt);
+      window.__tt = setTimeout(() => { t.classList.remove("show"); t.style.transform = "translateX(-50%) translateY(80px)"; t.style.opacity = "0"; }, 2200);
+    }
 
     function computeDeck() {
       filteredDeck = activeFilter === "all" ? [...deck] : activeFilter === "unmastered" ? deck.filter((c) => !masteredMap[c.id]) : deck.filter((c) => c.category === activeFilter);
@@ -424,7 +516,7 @@
         ["unmastered", "Chưa thấm (" + deck.filter((c) => !masteredMap[c.id]).length + ")"]
       ];
       const bar = document.getElementById("filterBar");
-      bar.innerHTML = tabs.map(([id, label]) => '<button class="segment-btn ' + (activeFilter === id ? "active" : "") + '" data-f="' + id + '">' + label + '</button>').join("");
+      bar.innerHTML = tabs.map(([id, label]) => '<button class="segment-btn ' + (activeFilter === id ? "active" : "") + '" data-f="' + id + '" type="button">' + label + '</button>').join("");
       bar.querySelectorAll(".segment-btn").forEach((b) => b.addEventListener("click", () => { activeFilter = b.dataset.f; currentIndex = 0; isFlipped = false; renderAll(); }));
     }
 
@@ -432,13 +524,13 @@
       const psych = card.psychTerm && card.psychExplain ? '<div class="psych-box"><div class="psych-header">Cơ chế tâm lý: ' + esc(card.psychTerm) + '</div><div class="psych-body">' + esc(card.psychExplain) + '</div></div>' : "";
       if (fs) {
         return '<div class="flashcard-scene"><div class="flashcard-inner ' + (isFlipped ? "is-flipped" : "") + '" data-flip="1">' +
-          '<div class="flashcard-face flashcard-front"><div class="fs-reading-col"><div class="text-xs font-semibold uppercase tracking-widest t-tertiary">Tình huống kích hoạt</div><h2 class="fs-title-clamp font-bold t-primary">' + esc(card.trigger) + '</h2><div class="ios-subcard p-5" style="border-left:4px solid var(--red);"><div class="text-xs font-semibold uppercase t-red mb-1">Độc thoại mặc định</div><p class="fs-body-clamp t-secondary italic">"' + esc(card.defaultBrain) + '"</p></div>' + psych + '</div></div>' +
-          '<div class="flashcard-face flashcard-back"><div class="fs-reading-col"><span class="text-xs font-bold uppercase t-green">CÔNG TẮC TƯ DUY &middot; MENTAL SWITCH</span><p class="fs-switch-clamp font-bold t-primary">"' + esc(card.mentalSwitch) + '"</p><div class="ios-subcard p-5" style="background:var(--green-soft);"><div class="text-xs font-semibold uppercase t-green mb-1">Hành động vi mô 30 giây</div><p class="fs-body-clamp font-medium t-primary">' + esc(card.microAction) + '</p></div><div class="ios-subcard p-4" style="border-left:4px solid var(--accent);"><div class="text-xs font-semibold uppercase t-accent">Câu neo Bản sắc</div><p class="fs-body-clamp font-semibold t-primary">"' + esc(card.identityLock) + '"</p></div></div></div>' +
+          '<div class="flashcard-face flashcard-front"><div class="fs-reading-col"><div style="font-size:11px;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;color:#8cc0ff;">Tình huống kích hoạt · ' + esc(CATEGORY_META[card.category] || "TƯ DUY") + '</div><h2 class="fs-title-clamp" style="margin:0;font-weight:800;color:#ffffff;">' + esc(card.trigger) + '</h2><div class="ios-subcard" style="padding:16px 18px;border-left:4px solid #ff6b62;background:rgba(255,107,98,0.11) !important;"><div style="font-size:11px;font-weight:800;text-transform:uppercase;color:#ff8a82;margin-bottom:4px;">Độc thoại mặc định</div><p class="fs-body-clamp" style="margin:0;color:#e4e4ee;font-style:italic;">"' + esc(card.defaultBrain) + '"</p></div>' + psych + '</div></div>' +
+          '<div class="flashcard-face flashcard-back"><div class="fs-reading-col"><span style="font-size:11.5px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:#6ee7b7;">CÔNG TẮC TƯ DUY &middot; MENTAL SWITCH</span><p class="fs-switch-clamp" style="margin:0;font-weight:800;color:#ffffff;">"' + esc(card.mentalSwitch) + '"</p><div class="ios-subcard" style="padding:16px 18px;background:rgba(52,211,153,0.14) !important;border-color:rgba(52,211,153,0.3) !important;"><div style="font-size:11px;font-weight:800;text-transform:uppercase;color:#6ee7b7;margin-bottom:4px;">Hành động vi mô 30 giây</div><p class="fs-body-clamp" style="margin:0;font-weight:500;color:#ffffff;">' + esc(card.microAction) + '</p></div><div class="ios-subcard" style="padding:14px 16px;border-left:4px solid #5b9aff;"><div style="font-size:11px;font-weight:800;text-transform:uppercase;color:#8cc0ff;margin-bottom:4px;">Câu neo Bản sắc</div><p class="fs-body-clamp" style="margin:0;font-weight:600;color:#ffffff;">"' + esc(card.identityLock) + '"</p></div></div></div>' +
         '</div></div>';
       }
       return '<div class="flashcard-scene"><div class="flashcard-inner ' + (isFlipped ? "is-flipped" : "") + '" data-flip="1">' +
-        '<div class="flashcard-face flashcard-front"><div class="flex justify-between"><span class="text-xs font-bold uppercase t-accent">' + esc(CATEGORY_META[card.category] || "TƯ DUY") + '</span><span class="text-xs t-tertiary">#' + (currentIndex + 1) + '</span></div><div class="space-y-4 my-4"><h2 class="text-lg sm:text-xl font-semibold t-primary">' + esc(card.trigger) + '</h2><div class="ios-subcard p-4" style="border-left:3px solid var(--red);"><div class="text-xs font-semibold uppercase t-red mb-1">Độc thoại mặc định</div><p class="text-sm sm:text-base t-secondary italic">"' + esc(card.defaultBrain) + '"</p></div>' + psych + '</div><div class="text-center text-xs t-tertiary">Chạm hoặc nhấn Space để lật</div></div>' +
-        '<div class="flashcard-face flashcard-back"><div class="text-xs font-bold uppercase t-green">CÔNG TẮC TƯ DUY</div><div class="space-y-4 my-4"><p class="text-base sm:text-lg font-bold t-primary">"' + esc(card.mentalSwitch) + '"</p><div class="ios-subcard p-4" style="background:var(--green-soft);"><div class="text-xs font-semibold uppercase t-green mb-1">Hành động 30 giây</div><p class="text-sm sm:text-base t-primary">' + esc(card.microAction) + '</p></div><div class="ios-subcard p-3.5" style="border-left:3px solid var(--accent);"><div class="text-xs font-semibold uppercase t-accent">Câu neo Bản sắc</div><p class="text-sm font-semibold t-primary">"' + esc(card.identityLock) + '"</p></div></div><div class="text-center text-xs t-tertiary">Chạm để lật lại</div></div>' +
+        '<div class="flashcard-face flashcard-front"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><span class="lv-card-kicker" style="background:rgba(91,154,255,0.2);color:#cfe2ff;">' + esc(CATEGORY_META[card.category] || "THẺ TƯ DUY") + '</span><span style="font-size:12px;font-weight:700;color:#868694;">#' + (currentIndex + 1) + ' / ' + filteredDeck.length + '</span></div><div style="display:flex;flex-direction:column;gap:14px;margin:16px 0;"><h2 style="margin:0;font-size:clamp(1.15rem,2.2vw,1.38rem);font-weight:800;line-height:1.32;color:#ffffff;">' + esc(card.trigger) + '</h2><div class="ios-subcard" style="padding:13px 15px;border-left:3px solid #ff6b62;background:rgba(255,107,98,0.1) !important;"><div style="font-size:10.5px;font-weight:800;text-transform:uppercase;color:#ff8a82;margin-bottom:4px;">Độc thoại mặc định</div><p style="margin:0;font-size:14px;color:#e4e4ee;font-style:italic;line-height:1.48;">"' + esc(card.defaultBrain) + '"</p></div>' + psych + '</div><div style="text-align:center;font-size:12px;color:#868694;">Chạm vào thẻ hoặc nhấn <strong style="color:#fff;">Space</strong> để lật sang mặt chuyển mạch</div></div>' +
+        '<div class="flashcard-face flashcard-back"><div style="display:flex;justify-content:space-between;align-items:center;"><span class="lv-card-kicker" style="background:rgba(52,211,153,0.2);color:#a7f3d0;">CÔNG TẮC TƯ DUY · MẶT SAU</span><span style="font-size:12px;font-weight:700;color:#868694;">#' + (currentIndex + 1) + '</span></div><div style="display:flex;flex-direction:column;gap:13px;margin:16px 0;"><p style="margin:0;font-size:clamp(1.05rem,2vw,1.25rem);font-weight:800;color:#ffffff;line-height:1.34;">"' + esc(card.mentalSwitch) + '"</p><div class="ios-subcard" style="padding:13px 15px;background:rgba(52,211,153,0.14) !important;border-color:rgba(52,211,153,0.3) !important;"><div style="font-size:10.5px;font-weight:800;text-transform:uppercase;color:#6ee7b7;margin-bottom:4px;">Hành động 30 giây</div><p style="margin:0;font-size:14px;color:#ffffff;line-height:1.48;">' + esc(card.microAction) + '</p></div><div class="ios-subcard" style="padding:12px 14px;border-left:3px solid #5b9aff;"><div style="font-size:10.5px;font-weight:800;text-transform:uppercase;color:#8cc0ff;margin-bottom:3px;">Câu neo Bản sắc</div><p style="margin:0;font-size:13.5px;font-weight:600;color:#ffffff;">"' + esc(card.identityLock) + '"</p></div></div><div style="text-align:center;font-size:12px;color:#868694;">Chạm để lật lại mặt trước</div></div>' +
       '</div></div>';
     }
 
@@ -449,7 +541,10 @@
       document.getElementById("masteryPercentText").textContent = pct + "%";
       document.getElementById("masteryProgressBar").style.width = pct + "%";
       const target = document.getElementById(isFocusMode ? "fsCardContainer" : "normalCardContainer");
-      if (!filteredDeck.length) { target.innerHTML = '<div class="ios-card p-8 text-center t-secondary">Không còn thẻ nào trong mục này.</div>'; return; }
+      if (!filteredDeck.length) {
+        target.innerHTML = '<div class="ios-card" style="padding:48px 24px;text-align:center;color:var(--lv-sec);">Không còn thẻ nào trong mục này. Hãy chọn bộ lọc khác hoặc đánh dấu thêm tiến độ.</div>';
+        return;
+      }
       const card = filteredDeck[currentIndex];
       const str = (currentIndex + 1) + " / " + filteredDeck.length;
       document.getElementById("deckCounter").textContent = str;
@@ -459,7 +554,8 @@
       target.innerHTML = buildCard(card, isFocusMode);
       target.querySelector('[data-flip="1"]').addEventListener("click", toggleFlip);
       const isM = Boolean(masteredMap[card.id]);
-      document.getElementById("markMasteredLabel").textContent = isM ? "Đã thấm" : "Đánh dấu thấm";
+      document.getElementById("markMasteredLabel").textContent = isM ? "✓ Đã thấm" : "Đánh dấu thấm";
+      document.getElementById("markMasteredBtn").classList.toggle("ios-btn-active", isM);
       document.getElementById("fsMasteredBtn").classList.toggle("dock-active-green", isM);
     }
 
@@ -476,6 +572,7 @@
       const id = filteredDeck[currentIndex].id;
       if (masteredMap[id]) delete masteredMap[id]; else masteredMap[id] = true;
       localStorage.setItem(STORAGE_MASTERED, JSON.stringify(masteredMap));
+      toast(masteredMap[id] ? "Đã đánh dấu thấm thẻ!" : "Đã bỏ đánh dấu thấm.");
       renderAll();
     }
     function toggleAutoFlow() {
@@ -483,8 +580,10 @@
       clearInterval(autoFlowInterval);
       document.getElementById("autoFlowBtn").classList.toggle("ios-btn-active", autoFlowActive);
       document.getElementById("fsAutoFlowBtn").classList.toggle("dock-active-accent", autoFlowActive);
+      document.getElementById("autoFlowBtnLabel").textContent = autoFlowActive ? "Auto-Flow ⏸" : "Auto-Flow ▶";
       if (autoFlowActive) {
-        autoFlowPhase = isFlipped ? "back" : "front"; autoFlowElapsed = 0;
+        autoFlowPhase = isFlipped ? "back" : "front";
+        autoFlowElapsed = 0;
         autoFlowInterval = setInterval(() => {
           autoFlowElapsed += 100;
           if (autoFlowElapsed >= autoFlowSpeed) {
@@ -500,11 +599,7 @@
     function renderAll() { computeDeck(); renderFilterBar(); renderCard(); }
 
     window.addEventListener("DOMContentLoaded", () => {
-      document.documentElement.setAttribute("data-theme", localStorage.getItem(STORAGE_THEME) || "light");
-      document.getElementById("themeToggle").addEventListener("click", () => {
-        const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-        document.documentElement.setAttribute("data-theme", next); localStorage.setItem(STORAGE_THEME, next);
-      });
+      document.documentElement.setAttribute("data-theme", "dark");
       document.getElementById("prevBtn").addEventListener("click", goPrev);
       document.getElementById("nextBtn").addEventListener("click", goNext);
       document.getElementById("flipBtn").addEventListener("click", toggleFlip);
@@ -518,7 +613,12 @@
       document.getElementById("fsFlipBtn").addEventListener("click", toggleFlip);
       document.getElementById("fsMasteredBtn").addEventListener("click", toggleMastered);
       document.getElementById("fsAutoFlowBtn").addEventListener("click", toggleAutoFlow);
-      document.querySelectorAll(".speed-btn").forEach((b) => b.addEventListener("click", () => { autoFlowSpeed = parseInt(b.dataset.speed, 10); toast("Tốc độ: " + (autoFlowSpeed / 1000) + "s"); }));
+      document.querySelectorAll(".speed-btn").forEach((b) => b.addEventListener("click", () => {
+        autoFlowSpeed = parseInt(b.dataset.speed, 10);
+        document.querySelectorAll(".speed-btn").forEach((x) => x.classList.toggle("active", x === b));
+        autoFlowElapsed = 0;
+        toast("Tốc độ Auto-Flow: " + (autoFlowSpeed / 1000) + "s");
+      }));
       window.addEventListener("keydown", (e) => {
         if (e.key === "Escape" && isFocusMode) exitFs();
         else if (e.code === "Space") { e.preventDefault(); toggleFlip(); }
@@ -531,6 +631,7 @@
       renderAll();
     });
   </script>
+  <script defer src="./lovable-theme.js"></script>
   <script defer src="./rich-md.js"></script>
   <script defer src="./ai-mini.js"></script>
 </body>

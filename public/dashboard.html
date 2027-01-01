@@ -32,6 +32,7 @@
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"WebApplication","name":"Mindset OS AI Dashboard","url":"https://mindset.brand.io.vn/dashboard.html","applicationCategory":"ProductivityApplication","operatingSystem":"Web Browser","inLanguage":"vi-VN","description":"Dashboard kiểu Lovable để nhập prompt yêu cầu và đạo diễn nội dung hoàn chỉnh bằng OpenCode Go · DeepSeek v4.1 Flash.","offers":{"@type":"Offer","price":"0","priceCurrency":"VND"}}
   </script>
+  <link rel="stylesheet" href="./lovable-theme.css" />
   <link rel="stylesheet" href="./ai-mini.css" />
   <style>
     :root {
@@ -374,6 +375,27 @@
       -webkit-backdrop-filter: blur(22px);
       padding: 20px 22px 26px;
     }
+
+    .top-nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .nav-json-btn {
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(15, 16, 26, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      font-size: 12px;
+      font-weight: 600;
+      color: #F5F5F7;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .nav-json-btn:hover { background: rgba(255, 255, 255, 0.14); }
 
     .gallery-toolbar {
       display: flex;
@@ -791,18 +813,28 @@
       .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 680px) {
-      .top-nav { padding: 12px 14px 0; }
-      .hero { padding: 28px 14px 24px; }
-      .composer { padding: 14px 14px 11px; border-radius: 22px; }
-      .composer-textarea { font-size: 15px; min-height: 58px; }
+      .top-nav { padding: 10px 12px 0; gap: 8px; }
+      .brand-pill { padding: 5px 11px 5px 6px; font-size: 12px; }
+      .brand-pill img { width: 21px; height: 21px; }
+      .top-links { order: 3; width: 100%; padding: 3px; }
+      .top-nav-actions { margin-left: auto; gap: 4px; }
+      .nav-json-btn { padding: 6px 9px; font-size: 11px; }
+      .hero { padding: 20px 14px 22px; }
+      .hero-greeting { font-size: 1.55rem; }
+      .composer { padding: 13px 13px 10px; border-radius: 22px; }
+      .composer-textarea { font-size: 15px; min-height: 54px; }
       .composer-bar { flex-wrap: wrap; }
       .mode-btn { padding: 7px 9px; font-size: 13px; }
       .send-btn { padding: 9px 14px; font-size: 13px; }
       .gallery-shell { padding: 0 10px 24px; }
-      .gallery-panel { padding: 16px 14px 20px; border-radius: 22px; }
+      .gallery-panel { padding: 15px 13px 18px; border-radius: 22px; }
       .card-grid { grid-template-columns: 1fr; gap: 14px; }
       .search-pill { width: 100%; }
       .search-pill input { width: 100%; }
+      .filter-pills { flex-wrap: nowrap; overflow-x: auto; width: 100%; padding-bottom: 2px; scrollbar-width: none; }
+      .filter-pills::-webkit-scrollbar { display: none; }
+      .fpill { padding: 7px 11px; font-size: 12.5px; }
+      .view-all-btn { margin-left: auto; }
       .ws-body { padding: 16px 14px 22px; }
       .fc-list, .seo-grid { grid-template-columns: 1fr; }
     }
@@ -814,7 +846,7 @@
   <div class="page">
     <!-- Top Navigation -->
     <header class="top-nav">
-      <a class="brand-pill" href="./dashboard.html" aria-label="Mindset OS AI Workspace">
+      <a class="brand-pill" href="./dashboard.html" aria-label="Mindset OS Workspace">
         <img src="./icon.svg" alt="Mindset OS" />
         <span>Mindset OS Workspace</span>
       </a>
@@ -824,11 +856,11 @@
         <a class="top-link" href="./mindset-os.html">Mindset OS</a>
         <a class="top-link" href="./mindset-flashcards.html">Flashcards</a>
         <a class="top-link" href="./studio.html">AI Studio</a>
-        <a class="top-link" href="./hub.html">Hub</a>
+        <a class="top-link" href="./hub.html">Cẩm nang</a>
       </nav>
-      <div style="display:flex;align-items:center;gap:6px;">
-        <button id="importJsonBtn" type="button" style="padding:7px 12px;border-radius:999px;background:rgba(15,16,26,0.34);border:1px solid rgba(255,255,255,0.16);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font-size:12px;font-weight:600;color:#F5F5F7;cursor:pointer;">Nạp JSON</button>
-        <button id="exportJsonBtn" type="button" style="padding:7px 12px;border-radius:999px;background:rgba(15,16,26,0.34);border:1px solid rgba(255,255,255,0.16);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font-size:12px;font-weight:600;color:#F5F5F7;cursor:pointer;">Xuất JSON</button>
+      <div class="top-nav-actions">
+        <button id="importJsonBtn" class="nav-json-btn" type="button">Nạp JSON</button>
+        <button id="exportJsonBtn" class="nav-json-btn" type="button">Xuất JSON</button>
       </div>
     </header>
 
@@ -1040,6 +1072,7 @@ Yêu cầu thêm: Tạo thêm 3 flashcards ma sát đầy đủ 2 mặt (trigger
 
   <script src="./rich-md.js"></script>
   <script src="./dashboard.js"></script>
+  <script defer src="./lovable-theme.js"></script>
   <script defer src="./ai-mini.js"></script>
 </body>
 </html>

@@ -105,11 +105,11 @@ def extract_terms(blueprints: list[dict], flashcards: list[dict], static_bp: dic
 
 def render_nav(prefix: str, active: str = "") -> str:
     items = [
-        ("index.html", "Trang chủ"),
+        ("index.html", "Suite"),
         ("mindset-os.html", "Mindset OS"),
         ("mindset-flashcards.html", "Flashcards"),
         ("studio.html", "AI Studio"),
-        ("dashboard.html", "Dashboard"),
+        ("dashboard.html", "AI Dashboard"),
         ("hub.html", "Cẩm nang"),
     ]
     links = []
@@ -120,11 +120,11 @@ def render_nav(prefix: str, active: str = "") -> str:
         '<header class="ios-topbar">'
         '<div class="topbar-inner">'
         f'<a class="brand" href="{prefix}index.html">'
-        '<img src="' + prefix + 'icon.svg" width="34" height="34" alt="Mindset OS Suite" />'
-        '<div><span class="brand-title">Mindset OS Suite</span><span class="brand-sub">Hệ điều hành Tư duy &amp; Hành động</span></div>'
+        f'<img src="{prefix}icon.svg" width="28" height="28" alt="Mindset OS Suite" />'
+        '<div><span class="brand-title">Mindset OS Workspace</span><span class="brand-sub">Thẻ Tư Duy &amp; Hệ điều hành 5 lớp</span></div>'
         '</a>'
         '<nav class="top-nav" aria-label="Điều hướng chính">' + "".join(links) + '</nav>'
-        '<button id="themeToggle" class="ios-btn small" type="button" aria-label="Đổi giao diện Sáng/Tối">Sáng / Tối</button>'
+        '<div class="top-actions"><a class="ios-btn primary small" href="' + prefix + 'dashboard.html">✦ Tạo thẻ tư duy</a></div>'
         '</div>'
         '</header>'
     )
@@ -136,10 +136,10 @@ def render_footer(prefix: str) -> str:
         '<div class="footer-inner">'
         '<div>'
         '<div class="footer-brand">Mindset OS Suite · mindset.brand.io.vn</div>'
-        '<p class="footer-desc">Nền tảng bóc tách hệ điều hành tư duy 5 lớp, 18 thẻ flashcards kích hoạt hành động và AI Studio kết hợp Trợ lý AI Mini theo ngữ cảnh trang.</p>'
+        '<p class="footer-desc">Nền tảng bóc tách hệ điều hành tư duy 5 lớp, 18 Thẻ Tư Duy flashcards kích hoạt hành động và AI Studio kết hợp Trợ lý AI Mini theo ngữ cảnh trang.</p>'
         '</div>'
         '<div class="footer-links">'
-        f'<a href="{prefix}index.html">Trang chủ</a>'
+        f'<a href="{prefix}index.html">Suite</a>'
         f'<a href="{prefix}mindset-os.html">Mindset OS</a>'
         f'<a href="{prefix}mindset-flashcards.html">Flashcards</a>'
         f'<a href="{prefix}studio.html">AI Studio</a>'
@@ -149,6 +149,7 @@ def render_footer(prefix: str) -> str:
         '</div>'
         '</div>'
         '</footer>'
+        '<script src="' + prefix + 'lovable-theme.js" defer></script>'
         '<script src="' + prefix + 'seo-theme.js" defer></script>'
         '<script defer src="' + prefix + 'rich-md.js"></script>'
         '<script defer src="' + prefix + 'ai-mini.js"></script>'
@@ -208,7 +209,7 @@ def base_head(
         )
     ld = {"@context": "https://schema.org", "@graph": ld_graph}
     return f"""<!DOCTYPE html>
-<html lang="vi" data-theme="light">
+<html lang="vi" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
@@ -217,12 +218,14 @@ def base_head(
   <meta name="keywords" content="{esc(keywords)}" />
   <meta name="author" content="Hoàng Dương" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
-  <meta name="theme-color" content="#007AFF" />
+  <meta name="theme-color" content="#1d4ed8" />
   <link rel="canonical" href="{esc(canonical)}" />
   <link rel="icon" href="{prefix}icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="{prefix}apple-touch-icon.png" />
   <link rel="manifest" href="{prefix}manifest.json" />
   <link rel="stylesheet" href="{prefix}seo-pages.css" />
+  <link rel="stylesheet" href="{prefix}lovable-theme.css" />
+  <link rel="stylesheet" href="{prefix}ai-mini.css" />
   <meta property="og:type" content="{esc(og_type)}" />
   <meta property="og:site_name" content="Mindset OS Suite" />
   <meta property="og:locale" content="vi_VN" />
@@ -1002,19 +1005,7 @@ p.lead { font-size: 16.5px; color: var(--text-secondary); margin: 0; max-width: 
 
 def build_theme_js() -> str:
     return """(function(){
-  var KEY = "mindset_seo_theme_v1";
-  function apply(t){
-    document.documentElement.setAttribute("data-theme", t);
-    try { localStorage.setItem("mindset_os_theme_v1", t); localStorage.setItem("mindset_flashcards_theme_v2", t); localStorage.setItem(KEY, t); } catch(e){}
-  }
-  var saved = "light";
-  try { saved = localStorage.getItem(KEY) || localStorage.getItem("mindset_os_theme_v1") || "light"; } catch(e){}
-  apply(saved);
-  var btn = document.getElementById("themeToggle");
-  if (btn) btn.addEventListener("click", function(){
-    var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-    apply(next);
-  });
+  document.documentElement.setAttribute("data-theme", "dark");
 })();
 """
 
@@ -1041,20 +1032,20 @@ def generate() -> None:
     terms = extract_terms(blueprints, flashcards, static_bp)
     glossary = build_glossary(terms)
 
-    # Static SEO CSS & theme JS
+    # Static SEO CSS & theme JS (dark Lovable unified palette)
     (PUBLIC / "seo-pages.css").write_text(build_css(), encoding="utf-8")
     (PUBLIC / "seo-theme.js").write_text(build_theme_js(), encoding="utf-8")
 
-    # Upgraded PWA manifest
+    # Upgraded PWA manifest (Lovable dark theme)
     manifest = {
         "name": "Mindset OS Suite — Hệ điều hành Tư duy & Hành động",
         "short_name": "Mindset OS",
-        "description": "Nền tảng bóc tách mục tiêu thành hệ điều hành tư duy 5 lớp, 18 thẻ flashcards kích hoạt hành động, 7 ngày cài đặt và Trợ lý AI Mini theo ngữ cảnh trang.",
+        "description": "Nền tảng Thẻ Tư Duy 5 lớp, 18 flashcards kích hoạt hành động, 7 ngày cài đặt và Trợ lý AI Mini theo ngữ cảnh trang.",
         "start_url": "./index.html",
         "scope": "./",
         "display": "standalone",
-        "background_color": "#F5F5F7",
-        "theme_color": "#007AFF",
+        "background_color": "#100b18",
+        "theme_color": "#1d4ed8",
         "lang": "vi",
         "icons": [
             {"src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"},
@@ -1560,8 +1551,8 @@ def generate() -> None:
         )
         + render_nav("", "hub.html")
         + '<main class="page-wrap">'
-        + '<section class="hero-card"><span class="eyebrow">Tri thức Mindset OS</span>'
-        + '<h1>Tra Cứu Toàn Bộ Hệ Điều Hành Tư Duy</h1>'
+        + '<section class="hero-card"><span class="eyebrow">Tri thức &amp; Thẻ Tư Duy Mindset OS</span>'
+        + '<h1>Tra Cứu Toàn Bộ Thẻ Tư Duy &amp; Hệ Điều Hành</h1>'
         + '<p class="lead">Tìm kiếm tức thì theo tình huống ma sát, tên hiệu ứng tâm lý hoặc mục tiêu (4h sáng, gym, tin nhắn, deep work...). Bộ lọc hoạt động hoàn toàn offline.</p>'
         + '<div style="margin-top:16px;max-width:560px;"><input id="hubSearch" class="search-input" type="search" placeholder="Tìm thẻ hoặc thuật ngữ: ví dụ Snooze, deep work, áy náy, 21h30..." aria-label="Tìm kiếm tri thức" /></div>'
         + '<div class="pill-bar" role="group" aria-label="Lọc danh mục">'

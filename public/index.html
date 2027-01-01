@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi" data-theme="light">
+<html lang="vi" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
@@ -8,16 +8,15 @@
   <meta name="keywords" content="Mindset OS Suite, hệ điều hành tư duy, mindset os 5 lớp, flashcards kích hoạt hành động, gym 4h sáng, độc lập tin nhắn, phát triển bản thân, tâm lý hành vi, AI Studio DeepSeek, Hoàng Dương" />
   <meta name="author" content="Hoàng Dương" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
-  <meta name="theme-color" content="#007AFF" />
+  <meta name="theme-color" content="#1d4ed8" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Mindset OS" />
   <link rel="canonical" href="https://mindset.brand.io.vn/" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" href="./icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
   <link rel="sitemap" type="application/xml" href="./sitemap.xml" />
-  <link rel="stylesheet" href="./ai-mini.css" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Mindset OS Suite" />
   <meta property="og:locale" content="vi_VN" />
@@ -35,250 +34,691 @@
   <script type="application/ld+json">
   {"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://mindset.brand.io.vn/#website","url":"https://mindset.brand.io.vn/","name":"Mindset OS Suite","inLanguage":"vi-VN","description":"Nền tảng bóc tách hệ điều hành tư duy 5 lớp, 18 flashcards kích hoạt hành động và AI Studio kết hợp Trợ lý AI Mini.","publisher":{"@id":"https://mindset.brand.io.vn/#organization"}},{"@type":"Organization","@id":"https://mindset.brand.io.vn/#organization","name":"Mindset OS Suite","url":"https://mindset.brand.io.vn/","logo":"https://mindset.brand.io.vn/icon-512.png","founder":{"@type":"Person","name":"Hoàng Dương"}},{"@type":"WebApplication","@id":"https://mindset.brand.io.vn/#app","name":"Mindset OS Suite","url":"https://mindset.brand.io.vn/","applicationCategory":"EducationalApplication","operatingSystem":"Web Browser","inLanguage":"vi-VN","offers":{"@type":"Offer","price":"0","priceCurrency":"VND"},"featureList":["Mindset OS 5 tầng tư duy và hành động","18 thẻ flashcards 2 mặt theo 3 trụ cột","Phòng tập dượt ma sát chấm điểm","Giao thức cài đặt 7 ngày","AI Studio sinh Mindset OS bằng DeepSeek v4.1 Flash","Trợ lý AI Mini đọc trực tiếp ngữ cảnh trang","PWA hoạt động ngoại tuyến"]}]}
   </script>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="./lovable-theme.css" />
+  <link rel="stylesheet" href="./ai-mini.css" />
   <style>
-    :root {
-      --bg-app: #F5F5F7;
-      --bg-card: #FFFFFF;
-      --bg-card-subtle: #F9F9FB;
-      --bg-glass: rgba(245, 245, 247, 0.82);
-      --text-primary: #1D1D1F;
-      --text-secondary: #6E6E73;
-      --text-tertiary: #86868B;
-      --border-subtle: rgba(0, 0, 0, 0.06);
-      --border-strong: rgba(0, 0, 0, 0.12);
-      --accent: #007AFF;
-      --accent-soft: rgba(0, 122, 255, 0.10);
-      --green-text: #1F8A3A;
-      --green-soft: rgba(52, 199, 89, 0.12);
-      --shadow-card: 0 6px 28px rgba(0, 0, 0, 0.05), 0 1px 3px rgba(0, 0, 0, 0.03);
+    .home-sections-wrap {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 18px 64px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
     }
-    [data-theme="dark"] {
-      --bg-app: #000000;
-      --bg-card: #1C1C1E;
-      --bg-card-subtle: #2C2C2E;
-      --bg-glass: rgba(0, 0, 0, 0.82);
-      --text-primary: #F5F5F7;
-      --text-secondary: #A1A1A6;
-      --text-tertiary: #8E8E93;
-      --border-subtle: rgba(255, 255, 255, 0.09);
-      --border-strong: rgba(255, 255, 255, 0.16);
-      --accent: #0A84FF;
-      --accent-soft: rgba(10, 132, 255, 0.18);
-      --green-text: #30D158;
-      --green-soft: rgba(48, 209, 88, 0.16);
-      --shadow-card: 0 10px 36px rgba(0, 0, 0, 0.50);
+    .home-footer-card {
+      margin-top: 8px;
+      border-radius: 26px;
+      padding: 22px 24px;
+      background: rgba(23, 23, 27, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      box-shadow: var(--lv-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
     }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      background: var(--bg-app);
-      color: var(--text-primary);
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
-      -webkit-font-smoothing: antialiased;
-      transition: background-color 0.25s ease, color 0.25s ease;
+    .home-sub-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
     }
-    .ios-topbar {
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      background: var(--bg-glass);
-      backdrop-filter: saturate(180%) blur(20px);
-      -webkit-backdrop-filter: saturate(180%) blur(20px);
-      border-bottom: 1px solid var(--border-subtle);
+    .home-step-box {
+      padding: 14px 15px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      font-size: 12.5px;
+      color: var(--lv-sec);
+      line-height: 1.5;
     }
-    .ios-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 24px;
-      box-shadow: var(--shadow-card);
-      transition: transform 0.2s ease, border-color 0.2s ease;
+    .home-step-box strong {
+      display: block;
+      color: #ffffff;
+      font-size: 13.5px;
+      margin-bottom: 4px;
     }
-    .module-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--accent);
+    .pill-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
     }
-    .ios-btn {
+    .filter-pill {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: #a6a6b4;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .filter-pill:hover { color: #ffffff; background: rgba(255, 255, 255, 0.07); }
+    .filter-pill.active {
+      background: #2a2a32;
+      border-color: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+    }
+    .card-actions-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 4px;
+    }
+    .mini-act {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
-      padding: 10px 16px;
-      border-radius: 12px;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-card);
-      color: var(--text-primary);
+      gap: 4px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
       text-decoration: none;
-      transition: all 0.18s ease;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.06);
+      color: #e4e4ee;
+      cursor: pointer;
+      transition: all 0.15s ease;
     }
-    .ios-btn-primary {
-      background: var(--accent);
-      color: #FFFFFF;
+    .mini-act:hover { background: rgba(255, 255, 255, 0.14); color: #ffffff; text-decoration: none; }
+    .mini-act.primary {
+      background: linear-gradient(135deg, #5b9aff 0%, #2f6fed 100%);
       border-color: transparent;
+      color: #ffffff;
     }
-    .ios-btn-primary:hover { opacity: 0.92; }
+    .mini-act.primary:hover { filter: brightness(1.08); }
+    .thinking-card-btn {
+      width: 100%;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .kbd-hint {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.12);
+      font-size: 11px;
+      font-weight: 700;
+      color: #dbeafe;
+    }
+    a.topo-step-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      color: #e4e4ee;
+      font-size: 12.5px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.16s ease;
+    }
+    a.topo-step-chip:hover {
+      background: rgba(91, 154, 255, 0.18);
+      border-color: rgba(91, 154, 255, 0.45);
+      color: #ffffff;
+      transform: translateY(-1px);
+      text-decoration: none;
+    }
+
+    /* Thinking card study sheet modal */
+    .tc-modal-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 950;
+      background: rgba(8, 9, 14, 0.76);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .tc-modal-bg.open { display: flex; }
+    .tc-modal {
+      width: min(780px, 100%);
+      max-height: 88vh;
+      overflow-y: auto;
+      border-radius: 26px;
+      background: #17171b;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      box-shadow: 0 28px 84px rgba(0, 0, 0, 0.72);
+    }
+    .tc-modal-hero {
+      padding: 22px 24px;
+      position: relative;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+    }
+    .tc-modal-close {
+      position: absolute;
+      right: 16px;
+      top: 16px;
+      z-index: 6;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(10, 12, 20, 0.65);
+      color: #ffffff;
+      cursor: pointer;
+      font-size: 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lv-quick-chips {
+      max-width: 920px;
+      gap: 7px;
+    }
+    .lv-quick-chips .lv-quick-chip {
+      padding: 6px 11px;
+      font-size: 12px;
+    }
+    .tc-modal-body {
+      padding: 20px 24px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    @media (max-width: 900px) {
+      .home-sub-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 680px) {
+      .home-sections-wrap { padding: 0 10px 48px; }
+      .lv-home-hero { padding: 26px 12px 18px; }
+      .home-footer-card { padding: 18px 16px; }
+      .tc-modal-hero, .tc-modal-body { padding: 16px; }
+    }
   </style>
 </head>
 <body>
+  <!-- UNIFIED LOVABLE PILL HEADER -->
   <header class="ios-topbar">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between">
-      <div class="flex items-center gap-3">
-        <div class="w-9 h-9 rounded-xl flex items-center justify-center" style="background: var(--accent-soft); color: var(--accent);">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="4" y="4" width="16" height="16" rx="3"></rect>
-            <rect x="9" y="9" width="6" height="6" rx="1"></rect>
-          </svg>
-        </div>
+    <div class="topbar-inner">
+      <a class="brand" href="./index.html" aria-label="Mindset OS Workspace">
+        <img src="./icon.svg" width="28" height="28" alt="Mindset OS Suite" />
         <div>
-          <h1 class="text-base sm:text-lg font-semibold tracking-tight">Mindset OS Suite</h1>
-          <p class="text-xs" style="color: var(--text-secondary);">Hệ điều hành Tư duy &amp; Kích hoạt Hành động</p>
+          <span class="brand-title">Mindset OS Workspace</span>
+          <span class="brand-sub">Hệ điều hành Tư duy 5 lớp &amp; Thẻ học tư duy</span>
         </div>
-      </div>
-      <div class="flex items-center gap-2 sm:gap-3">
-        <nav class="hidden sm:flex items-center gap-1.5" aria-label="Điều hướng chính">
-          <a href="./index.html" class="ios-btn px-3 py-1.5 text-xs" style="background: var(--accent-soft); color: var(--accent); border-color: transparent;">Trang chủ</a>
-          <a href="./mindset-os.html" class="ios-btn px-3 py-1.5 text-xs">Mindset OS</a>
-          <a href="./mindset-flashcards.html" class="ios-btn px-3 py-1.5 text-xs">Flashcards</a>
-          <a href="./studio.html" class="ios-btn px-3 py-1.5 text-xs">AI Studio</a>
-          <a href="./dashboard.html" class="ios-btn px-3 py-1.5 text-xs">AI Dashboard</a>
-          <a href="./hub.html" class="ios-btn px-3 py-1.5 text-xs">Cẩm nang</a>
-        </nav>
-        <button id="themeToggle" class="ios-btn px-3 py-2 text-xs" aria-label="Đổi giao diện Sáng / Tối">Đổi giao diện</button>
+      </a>
+
+      <nav class="top-nav" aria-label="Điều hướng chính">
+        <a class="nav-link active" href="./index.html">Suite</a>
+        <a class="nav-link" href="./mindset-os.html">Mindset OS</a>
+        <a class="nav-link" href="./mindset-flashcards.html">Flashcards</a>
+        <a class="nav-link" href="./studio.html">AI Studio</a>
+        <a class="nav-link" href="./dashboard.html">AI Dashboard</a>
+        <a class="nav-link" href="./hub.html">Cẩm nang</a>
+      </nav>
+
+      <div class="top-actions">
+        <a class="ios-btn primary small" href="./dashboard.html">✦ Tạo thẻ tư duy</a>
       </div>
     </div>
-    <nav class="sm:hidden max-w-5xl mx-auto px-4 pb-3 flex items-center gap-2 overflow-x-auto" aria-label="Điều hướng di động">
-      <a href="./index.html" class="ios-btn px-3 py-1.5 text-xs" style="background: var(--accent-soft); color: var(--accent); border-color: transparent;">Trang chủ</a>
-      <a href="./mindset-os.html" class="ios-btn px-3 py-1.5 text-xs">Mindset OS</a>
-      <a href="./mindset-flashcards.html" class="ios-btn px-3 py-1.5 text-xs">Flashcards</a>
-      <a href="./studio.html" class="ios-btn px-3 py-1.5 text-xs">AI Studio</a>
-      <a href="./dashboard.html" class="ios-btn px-3 py-1.5 text-xs">AI Dashboard</a>
-      <a href="./hub.html" class="ios-btn px-3 py-1.5 text-xs">Cẩm nang</a>
-    </nav>
   </header>
 
-  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-10 space-y-8">
-    <section class="ios-card p-7 sm:p-10 space-y-4">
-      <span class="inline-block text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full" style="background: var(--accent-soft); color: var(--accent);">Identity Kernel</span>
-      <h2 class="text-2xl sm:text-3xl font-bold tracking-tight leading-snug">
-        Phát Triển Bản Thân Liên Tục &times; Gym 4h Sáng &times; Độc Lập Trước Tin Nhắn
-      </h2>
-      <p class="text-base leading-relaxed max-w-3xl" style="color: var(--text-secondary);">
-        "Tôi là một hệ thống đang tự nâng cấp liên tục mỗi ngày. 4h sáng là giờ tôi nạp năng lượng gốc cho cơ thể và ý chí; còn tin nhắn đến chỉ là dữ liệu bất đồng bộ nằm trong hàng đợi, không phải mệnh lệnh điều khiển cuộc đời tôi."
-      </p>
-    </section>
+  <!-- HERO: LOVABLE SAME STYLE — THINKING CARDS POSITIONING -->
+  <section class="lv-home-hero" aria-label="Khám phá Thẻ Tư Duy">
+    <div class="lv-quick-chips" style="margin-top:0;margin-bottom:16px;">
+      <span class="lv-quick-chip" style="cursor:default;background:rgba(15,16,26,0.52);">✦ Mindset OS · Thẻ Tư Duy 5 Lớp</span>
+      <span class="lv-quick-chip" style="cursor:default;background:rgba(15,16,26,0.52);">Gym 4h sáng · Độc lập tin nhắn · Phát triển liên tục</span>
+    </div>
 
-    <section class="grid grid-cols-1 md:grid-cols-2 gap-5">
-      <article class="ios-card module-card p-6 sm:p-7 flex flex-col justify-between gap-6">
-        <div class="space-y-3">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full" style="background: var(--accent-soft); color: var(--accent);">Phân hệ 01</span>
-            <span id="osProgressBadge" class="text-xs font-semibold" style="color: var(--green-text);">0 / 7 ngày</span>
-          </div>
-          <h3 class="text-xl font-bold">Mindset OS — 5 Tầng Tư Duy</h3>
-          <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">
-            Bản đồ toàn diện từ Thế giới quan, Hành trình 4 chặng 24h, Bộ giải mã 6 Độc thoại nội tâm, Phòng tập dượt Ma sát chấm điểm đến Giao thức Cài đặt 7 ngày.
-          </p>
+    <h1>Hoàng đang muốn luyện tư duy gì hôm nay?</h1>
+    <p class="lv-home-sub">
+      Mỗi <strong>Thẻ Tư Duy</strong> mở khóa một lớp điều hành nội tâm: từ tái định khung Não mặc định → Não làm chủ, lộ trình 4 chặng 24h, phòng tập ma sát đến giao thức 7 ngày. Chọn thẻ để học ngay hoặc gõ mục tiêu để AI bóc tách bộ thẻ riêng.
+    </p>
+
+    <div class="lv-home-composer">
+      <textarea
+        id="homePrompt"
+        rows="2"
+        maxlength="500"
+        placeholder="Ví dụ: Bóc tách thẻ tư duy cho Người bình tĩnh khi bị phản bác sếp, hoặc cách giữ Deep Work 90 phút..."
+        aria-label="Nhập mục tiêu để tạo Thẻ Tư Duy mới"
+      ></textarea>
+      <div class="lv-home-composer-bar">
+        <div class="pill-row">
+          <button type="button" class="ios-btn small" data-home-tpl="Người bình tĩnh khi bị phản bác trong cuộc họp">Bị phản bác bình tĩnh</button>
+          <button type="button" class="ios-btn small" data-home-tpl="Cắt đứt vòng lặp thương lượng 5 phút nữa thôi lúc 4h sáng">Cắt Snooze 4h sáng</button>
+          <button type="button" class="ios-btn small" data-home-tpl="Giữ Deep Work 90 phút không ngắt quãng trước tin nhắn công việc">Deep Work 90p</button>
         </div>
-        <a href="./mindset-os.html" class="ios-btn ios-btn-primary w-full">Mở Mindset OS 5 Phân Hệ</a>
-      </article>
+        <button id="homeGenerateBtn" type="button" class="ios-btn primary">
+          <span>Bóc tách Thẻ Tư Duy</span>
+          <span aria-hidden="true">↑</span>
+        </button>
+      </div>
+    </div>
 
-      <article class="ios-card module-card p-6 sm:p-7 flex flex-col justify-between gap-6">
-        <div class="space-y-3">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full" style="background: var(--green-soft); color: var(--green-text);">Phân hệ 02</span>
-            <span id="fcProgressBadge" class="text-xs font-semibold" style="color: var(--accent);">0 / 18 đã thấm</span>
-          </div>
-          <h3 class="text-xl font-bold">Flashcards 2 Mặt Kích Hoạt Hành Động</h3>
-          <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">
-            18 thẻ tư duy lật 3D theo 3 trụ cột, Chế độ Toàn màn hình tràn viền 100%, hộp Cơ chế tâm lý tự mở sẵn, Auto-Flow 4s/6s/10s và tùy chỉnh thêm thẻ.
-          </p>
-        </div>
-        <a href="./mindset-flashcards.html" class="ios-btn ios-btn-primary w-full">Mở Bộ Thẻ Flashcards</a>
-      </article>
+    <div class="lv-quick-chips" aria-label="Lối vào nhanh">
+      <a class="lv-quick-chip" href="#thinking-cards">Thẻ Tư Duy 3 Trụ Cột</a>
+      <a class="lv-quick-chip" href="./mindset-os.html">Mindset OS 5 Lớp</a>
+      <a class="lv-quick-chip" href="./mindset-flashcards.html">18 Flashcards 3D</a>
+      <a class="lv-quick-chip" href="./studio.html">AI Studio DeepSeek</a>
+      <a class="lv-quick-chip" href="./dashboard.html">AI Dashboard</a>
+      <a class="lv-quick-chip" href="./hub.html">Hub Tra Cứu</a>
+    </div>
+  </section>
 
-      <article class="ios-card module-card p-6 sm:p-7 md:col-span-2 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
-        <div class="space-y-2">
-          <div class="flex items-center gap-2">
-            <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full" style="background: var(--accent-soft); color: var(--accent);">Phân hệ 03 · AI Studio</span>
-            <span class="text-xs font-semibold" style="color: var(--green-text);">OpenCode Go · DeepSeek v4.1 Flash</span>
-          </div>
-          <h3 class="text-xl font-bold">Mindset OS Studio — Bóc Tách Mục Tiêu 5 Lớp Bằng AI</h3>
-          <p class="text-sm leading-relaxed max-w-2xl" style="color: var(--text-secondary);">
-            Sinh bộ Mindset OS riêng cho bất kỳ mục tiêu hoặc hình mẫu nào bằng DeepSeek v4.1 Flash, kết hợp nút Trợ lý AI Mini đọc trực tiếp ngữ cảnh trang hiện tại ở góc dưới bên phải.
-          </p>
-        </div>
-        <a href="./studio.html" class="ios-btn ios-btn-primary whitespace-nowrap">Mở AI Studio</a>
-      </article>
-
-      <article class="ios-card module-card p-6 sm:p-7 md:col-span-2 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
-        <div class="space-y-2">
-          <div class="flex items-center gap-2 flex-wrap">
-            <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full" style="background: var(--green-soft); color: var(--green-text);">Phân hệ 04 · AI Dashboard</span>
-            <span class="text-xs font-semibold" style="color: var(--accent);">Lovable-style Workspace · Prompt tạo nội dung</span>
-          </div>
-          <h3 class="text-xl font-bold">AI Content Dashboard — Nhập Prompt Đạo Diễn Nội Dung Đầy Đủ</h3>
-          <p class="text-sm leading-relaxed max-w-2xl" style="color: var(--text-secondary);">
-            Nhập prompt yêu cầu tự do giống Lovable để DeepSeek tạo bài viết chuyên sâu kèm bảng so sánh, flashcards, Mindset OS 5 lớp và meta SEO — xem trước, lưu thẳng vào bộ thẻ / Studio hoặc tải HTML, Markdown, JSON.
-          </p>
-        </div>
-        <a href="./dashboard.html" class="ios-btn ios-btn-primary whitespace-nowrap">Mở AI Dashboard</a>
-      </article>
-    </section>
-
-    <section class="ios-card p-7 sm:p-8 space-y-4" aria-labelledby="seoGuideHeading">
-      <div class="flex flex-wrap items-center justify-between gap-3">
+  <!-- THINKING CARDS LIBRARY (LOVABLE DARK GLASS GALLERY STYLE) -->
+  <main class="home-sections-wrap">
+    <section id="thinking-cards" class="lv-gallery-panel" aria-labelledby="thinkingCardsHeading">
+      <div class="lv-section-head">
         <div>
-          <span class="inline-block text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full" style="background: var(--accent-soft); color: var(--accent);">Cẩm nang &amp; Kiến thức</span>
-          <h2 id="seoGuideHeading" class="text-xl sm:text-2xl font-bold tracking-tight mt-2">Giải mã Hệ điều hành Tư duy 5 lớp &amp; 12 Thuật ngữ tâm lý hành vi</h2>
+          <h2 id="thinkingCardsHeading">Thư viện Thẻ Tư Duy — Chọn thẻ để lật lớp &amp; luyện hành động</h2>
+          <p>Bấm vào bất kỳ thẻ nào để học nhanh theo cấu trúc 5 lớp, hoặc luyện toàn màn hình.</p>
         </div>
-        <a href="./hub.html" class="ios-btn ios-btn-primary whitespace-nowrap">Mở Hub tra cứu</a>
+        <div class="pill-row" id="homeProgressPills">
+          <span class="lv-mini-pill">Tiến độ 7 ngày: <strong id="osProgressBadge" style="color:#4ade80;">0 / 7 ngày</strong></span>
+          <span class="lv-mini-pill">Thẻ đã thấm: <strong id="fcProgressBadge" style="color:#8cc0ff;">0 / 18 đã thấm</strong></span>
+        </div>
       </div>
-      <p class="text-sm leading-relaxed max-w-3xl" style="color: var(--text-secondary);">
-        Người thường thất bại vì chỉ sao chép hành động bề nổi rồi gồng ý chí. Mindset OS bóc tách trọn vẹn <strong>Thế giới quan lõi</strong>, <strong>Hành trình 4 chặng 24h</strong> (Thiết lập từ trước → 5 giây ma sát → Tự điều hướng → Neo bản sắc), <strong>Bộ giải mã độc thoại nội tâm</strong>, <strong>Phòng tập ma sát</strong> và <strong>Giao thức 7 ngày</strong>.
-      </p>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
-        <a href="./mindset-os-5-lop/" class="ios-btn justify-start text-left" style="padding:12px 14px;">Kiến trúc 5 lớp Mindset OS</a>
-        <a href="./he-dieu-hanh/day-som-4h-chong-thuong-luong/" class="ios-btn justify-start text-left" style="padding:12px 14px;">Bản đồ 5 lớp: Dậy 4h sáng</a>
-        <a href="./he-dieu-hanh/day-som-5h-khong-met/" class="ios-btn justify-start text-left" style="padding:12px 14px;">Hệ điều hành giấc ngủ 5h</a>
-        <a href="./he-dieu-hanh/tap-gym-ben-bi/" class="ios-btn justify-start text-left" style="padding:12px 14px;">Bản đồ 5 lớp: Tập gym bền bỉ</a>
-        <a href="./flashcards-kich-hoat-hanh-dong/" class="ios-btn justify-start text-left" style="padding:12px 14px;">18 Flashcards 3 trụ cột</a>
-        <a href="./tu-dien-tam-ly/" class="ios-btn justify-start text-left" style="padding:12px 14px;">Từ điển 12 thuật ngữ tâm lý</a>
-        <a href="./ai-studio/" class="ios-btn justify-start text-left" style="padding:12px 14px;">AI Studio &amp; Trợ lý AI Mini</a>
-        <a href="./gioi-thieu/" class="ios-btn justify-start text-left" style="padding:12px 14px;">Giới thiệu Mindset OS Suite</a>
+
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px;">
+        <div class="pill-row" id="thinkingFilterBar" role="tablist" aria-label="Lọc Thẻ Tư Duy">
+          <button type="button" class="filter-pill active" data-hcard="all">Tất cả thẻ tư duy (6)</button>
+          <button type="button" class="filter-pill" data-hcard="pillar">3 Trụ cột nền tảng</button>
+          <button type="button" class="filter-pill" data-hcard="system">Lộ trình 5 lớp &amp; Ma sát</button>
+        </div>
+        <a href="./mindset-flashcards.html" style="font-size:13px;font-weight:700;color:#e5e7eb;text-decoration:none;">Mở 18 Flashcards đầy đủ →</a>
       </div>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 pt-2 text-sm" style="color: var(--text-secondary);">
-        <div class="p-3.5 rounded-2xl" style="background: var(--bg-card-subtle); border: 1px solid var(--border-subtle);">
-          <strong style="color: var(--text-primary);">Chặng 1 · 21h30 tối hôm trước</strong>
-          <p class="mt-1 text-xs leading-relaxed">Chốt quyết định trước khi ngủ, soạn sẵn đồ và sạc điện thoại xa giường để sáng mai không cần dùng ý chí.</p>
+
+      <div class="lv-thinking-grid" id="thinkingCardsGrid">
+        <!-- Card 1: Gym 4h sáng -->
+        <button type="button" class="lv-thinking-card thinking-card-btn" data-tcard="gym-4am" data-hgroup="pillar">
+          <div class="lv-card-visual t-cyan">
+            <div class="lv-visual-top">
+              <span class="lv-card-kicker">✦ Trụ cột 01 · Gym 4h sáng</span>
+              <span class="lv-card-stat">6 thẻ</span>
+            </div>
+            <div class="lv-visual-quote">“5 giây đầu tiên chân chạm sàn — phần còn lại chỉ là thực thi.”</div>
+          </div>
+          <div class="lv-card-body">
+            <h3 class="lv-card-title">Thẻ tư duy Quyền ưu tiên nội tại — Dậy 4h không thương lượng</h3>
+            <p class="lv-card-desc">Tách quyết định dậy sớm khỏi lúc cơ thể đang mệt bằng cách chốt sổ từ 21h30 tối hôm trước.</p>
+            <div class="lv-reframe-pair">
+              <div class="lv-reframe-box is-default"><span class="lv-rf-label">Não mặc định</span><span>“Sáng mai dậy hẵng tính, ngủ thêm 5 phút.”</span></div>
+              <div class="lv-reframe-box is-master"><span class="lv-rf-label">Não làm chủ</span><span>“Quyết định đã khóa tối qua — 4h sáng chỉ chạm sàn 3s.”</span></div>
+            </div>
+            <div class="lv-card-foot"><span>Lật chi tiết thẻ tư duy →</span><span>Nguyên lý 01</span></div>
+          </div>
+        </button>
+
+        <!-- Card 2: Độc lập tin nhắn -->
+        <button type="button" class="lv-thinking-card thinking-card-btn" data-tcard="msg-async" data-hgroup="pillar">
+          <div class="lv-card-visual t-rose">
+            <div class="lv-visual-top">
+              <span class="lv-card-kicker">✦ Trụ cột 02 · Độc lập tin nhắn</span>
+              <span class="lv-card-stat">6 thẻ</span>
+            </div>
+            <div class="lv-visual-quote">“Tin nhắn là dữ liệu bất đồng bộ — không phải mệnh lệnh cuộc đời.”</div>
+          </div>
+          <div class="lv-card-body">
+            <h3 class="lv-card-title">Thẻ tư duy Giao tiếp bất đồng bộ — Xử lý theo lô 11h30 &amp; 17h30</h3>
+            <p class="lv-card-desc">Cắt phản xạ chiều lòng (People-Pleasing) và giải phóng băng thông trước Dư chấn chú ý.</p>
+            <div class="lv-reframe-pair">
+              <div class="lv-reframe-box is-default"><span class="lv-rf-label">Não mặc định</span><span>“Để 3 tiếng chưa rep sợ người ta giận.”</span></div>
+              <div class="lv-reframe-box is-master"><span class="lv-rf-label">Não làm chủ</span><span>“Cháy nhà họ gọi điện; tin chữ chờ khung giờ Batch.”</span></div>
+            </div>
+            <div class="lv-card-foot"><span>Lật chi tiết thẻ tư duy →</span><span>Nguyên lý 02</span></div>
+          </div>
+        </button>
+
+        <!-- Card 3: Phát triển liên tục -->
+        <button type="button" class="lv-thinking-card thinking-card-btn" data-tcard="growth-compound" data-hgroup="pillar">
+          <div class="lv-card-visual t-aurora">
+            <div class="lv-visual-top">
+              <span class="lv-card-kicker">✦ Trụ cột 03 · Phát triển liên tục</span>
+              <span class="lv-card-stat">6 thẻ</span>
+            </div>
+            <div class="lv-visual-quote">“Không bao giờ bỏ lỡ 2 ngày liên tiếp — lãi kép nằm ở chuỗi.”</div>
+          </div>
+          <div class="lv-card-body">
+            <h3 class="lv-card-title">Thẻ tư duy Chuỗi không đứt quãng — Vượt Thung lũng thất vọng</h3>
+            <p class="lv-card-desc">Yêu sự lặp lại nhàm chán và dùng Luật 2 phút cắt trì hoãn trước khi não kịp đàm phán.</p>
+            <div class="lv-reframe-pair">
+              <div class="lv-reframe-box is-default"><span class="lv-rf-label">Não mặc định</span><span>“Lỡ 1 hôm rồi, tuần này nghỉ luôn thứ Hai làm lại.”</span></div>
+              <div class="lv-reframe-box is-master"><span class="lv-rf-label">Não làm chủ</span><span>“Sai 1 nhịp là tai nạn — hôm sau khởi động 2 phút.”</span></div>
+            </div>
+            <div class="lv-card-foot"><span>Lật chi tiết thẻ tư duy →</span><span>Nguyên lý 04</span></div>
+          </div>
+        </button>
+
+        <!-- Card 4: Hành trình 4 chặng 24h -->
+        <button type="button" class="lv-thinking-card thinking-card-btn" data-tcard="system-journey" data-hgroup="system">
+          <div class="lv-card-visual t-indigo">
+            <div class="lv-visual-top">
+              <span class="lv-card-kicker">✦ Thẻ Hệ điều hành · Lớp 2</span>
+              <span class="lv-card-stat">4 chặng 24h</span>
+            </div>
+            <div class="lv-visual-quote">“Thiết lập trước → 5s ma sát → Tự điều hướng → Neo bản sắc.”</div>
+          </div>
+          <div class="lv-card-body">
+            <h3 class="lv-card-title">Thẻ tư duy Chu trình 24 giờ — Kiến trúc 4 chặng hành động</h3>
+            <p class="lv-card-desc">Mỗi khoảnh khắc ma sát có một câu chuyển mạch và đòn bẩy môi trường đi kèm.</p>
+            <div class="lv-reframe-pair">
+              <div class="lv-reframe-box is-default"><span class="lv-rf-label">Não mặc định</span><span>“Dựa vào ý chí gồng gánh khi cảm hứng tụt.”</span></div>
+              <div class="lv-reframe-box is-master"><span class="lv-rf-label">Não làm chủ</span><span>“Thiết kế môi trường trước để lúc mệt không cần ý chí.”</span></div>
+            </div>
+            <div class="lv-card-foot"><span>Lật chi tiết thẻ tư duy →</span><span>Lớp 2</span></div>
+          </div>
+        </button>
+
+        <!-- Card 5: Phòng tập ma sát -->
+        <button type="button" class="lv-thinking-card thinking-card-btn" data-tcard="system-sim" data-hgroup="system">
+          <div class="lv-card-visual t-green">
+            <div class="lv-visual-top">
+              <span class="lv-card-kicker">✦ Thẻ Phản xạ · Lớp 4</span>
+              <span class="lv-card-stat">5 kịch bản</span>
+            </div>
+            <div class="lv-visual-quote">“Tập dượt trước khi gặp ma sát thật — phản xạ đi trước cảm xúc.”</div>
+          </div>
+          <div class="lv-card-body">
+            <h3 class="lv-card-title">Thẻ tư duy Phòng tập Ma sát nhận thức — Chấm điểm làm chủ 100</h3>
+            <p class="lv-card-desc">Mô phỏng tiếng chuông 4h, tin nhắn 4h30 và nhóm chat nổ 20 tin ngay giữa Deep Work.</p>
+            <div class="lv-reframe-pair">
+              <div class="lv-reframe-box is-default"><span class="lv-rf-label">Não mặc định</span><span>“Để tới lúc gặp thử thách rồi tính sau.”</span></div>
+              <div class="lv-reframe-box is-master"><span class="lv-rf-label">Não làm chủ</span><span>“Tập trước phản xạ trong lúc bình tĩnh để chọn đúng ngay lập tức.”</span></div>
+            </div>
+            <div class="lv-card-foot"><span>Lật chi tiết thẻ tư duy →</span><span>Lớp 4</span></div>
+          </div>
+        </button>
+
+        <!-- Card 6: Giao thức 7 ngày -->
+        <button type="button" class="lv-thinking-card thinking-card-btn" data-tcard="system-protocol" data-hgroup="system">
+          <div class="lv-card-visual t-amber">
+            <div class="lv-visual-top">
+              <span class="lv-card-kicker">✦ Thẻ Cài đặt · Lớp 5</span>
+              <span class="lv-card-stat">7 ngày</span>
+            </div>
+            <div class="lv-visual-quote">“Mỗi ngày một nhiệm vụ nhỏ — lưu tiến độ thật trên máy.”</div>
+          </div>
+          <div class="lv-card-body">
+            <h3 class="lv-card-title">Thẻ tư duy Giao thức Cài đặt 7 Ngày — Biến lý thuyết thành phản xạ</h3>
+            <p class="lv-card-desc">Checklist tuyến tính 1 đường thẳng từ Ngày 1 dọn đường băng tới Ngày 7 xuất JSON sao lưu.</p>
+            <div class="lv-reframe-pair">
+              <div class="lv-reframe-box is-default"><span class="lv-rf-label">Não mặc định</span><span>“Đọc xong thấy hay nhưng 2 ngày sau quên sạch.”</span></div>
+              <div class="lv-reframe-box is-master"><span class="lv-rf-label">Não làm chủ</span><span>“Tick 7 ngày liên tiếp để cài vào bản sắc mới.”</span></div>
+            </div>
+            <div class="lv-card-foot"><span>Lật chi tiết thẻ tư duy →</span><span>Lớp 5</span></div>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- 3 BUILT-IN 5-LAYER SYSTEMS & ENCYCLOPEDIA DIRECTORY -->
+    <section class="home-footer-card" aria-labelledby="seoGuideHeading">
+      <div class="lv-section-head" style="margin-bottom:0;">
+        <div>
+          <span class="eyebrow" style="margin-bottom:8px;">Bản đồ mẫu 5 lớp &amp; Cẩm nang tri thức</span>
+          <h2 id="seoGuideHeading">Mở trọn bộ Hệ Điều Hành Tư Duy 5 Lớp &amp; 12 Thuật Ngữ Hành Vi</h2>
+          <p>Người thường thất bại vì chỉ chép hành động bề nổi. Mindset OS bóc tách trọn vẹn <strong>Thế giới quan lõi</strong>, <strong>Hành trình 4 chặng 24h</strong>, <strong>Bộ giải mã độc thoại nội tâm</strong>, <strong>Phòng tập ma sát</strong> và <strong>Giao thức 7 ngày</strong>.</p>
         </div>
-        <div class="p-3.5 rounded-2xl" style="background: var(--bg-card-subtle); border: 1px solid var(--border-subtle);">
-          <strong style="color: var(--text-primary);">Chặng 2 · Cửa ngõ 5 giây ma sát</strong>
-          <p class="mt-1 text-xs leading-relaxed">Cắt vòng lặp thương lượng bằng hành động cơ thể ngay lập tức thay vì tranh luận với bản ngã đang mệt.</p>
+        <a href="./hub.html" class="ios-btn primary">Mở Hub tra cứu</a>
+      </div>
+
+      <div class="pill-row" style="margin-top:4px;">
+        <a class="topo-step-chip" href="./mindset-os-5-lop/">Kiến trúc 5 lớp Mindset OS</a>
+        <a class="topo-step-chip" href="./he-dieu-hanh/day-som-4h-chong-thuong-luong/">Bản đồ 5 lớp: Dậy 4h sáng</a>
+        <a class="topo-step-chip" href="./he-dieu-hanh/day-som-5h-khong-met/">Hệ điều hành giấc ngủ 5h</a>
+        <a class="topo-step-chip" href="./he-dieu-hanh/tap-gym-ben-bi/">Bản đồ 5 lớp: Tập gym bền bỉ</a>
+        <a class="topo-step-chip" href="./flashcards-kich-hoat-hanh-dong/">18 Flashcards 3 trụ cột</a>
+        <a class="topo-step-chip" href="./tu-dien-tam-ly/">Từ điển 12 thuật ngữ tâm lý</a>
+        <a class="topo-step-chip" href="./ai-studio/">AI Studio &amp; Trợ lý AI Mini</a>
+        <a class="topo-step-chip" href="./gioi-thieu/">Giới thiệu Mindset OS Suite</a>
+        <a class="topo-step-chip" href="./dashboard.html">AI Dashboard kiểu Lovable</a>
+      </div>
+
+      <div class="home-sub-grid">
+        <div class="home-step-box">
+          <strong>Chặng 1 · 21h30 tối hôm trước</strong>
+          Chốt quyết định trước khi ngủ, soạn sẵn đồ và sạc điện thoại xa giường để sáng mai không cần dùng ý chí.
         </div>
-        <div class="p-3.5 rounded-2xl" style="background: var(--bg-card-subtle); border: 1px solid var(--border-subtle);">
-          <strong style="color: var(--text-primary);">Chặng 3–4 · Giữ nhịp &amp; Neo bản sắc</strong>
-          <p class="mt-1 text-xs leading-relaxed">Ghi nhiễu vãng lai ra giấy nháp, bảo vệ khối làm việc sâu và xử lý hộp thư theo lô 2 khung giờ cố định.</p>
+        <div class="home-step-box">
+          <strong>Chặng 2 · Cửa ngõ 5 giây ma sát</strong>
+          Cắt vòng lặp thương lượng bằng hành động cơ thể ngay lập tức thay vì tranh luận với bản ngã đang mệt.
+        </div>
+        <div class="home-step-box">
+          <strong>Chặng 3–4 · Giữ nhịp &amp; Neo bản sắc</strong>
+          Ghi nhiễu vãng lai ra giấy nháp, bảo vệ khối làm việc sâu và xử lý hộp thư theo lô 2 khung giờ cố định.
         </div>
       </div>
     </section>
   </main>
 
+  <!-- INLINE THINKING CARD STUDY MODAL -->
+  <div id="tcModalBg" class="tc-modal-bg" role="dialog" aria-modal="true" aria-labelledby="tcModalTitle">
+    <div class="tc-modal">
+      <div id="tcModalHero" class="tc-modal-hero">
+        <button id="tcModalClose" class="tc-modal-close" type="button" aria-label="Đóng thẻ">✕</button>
+        <span id="tcModalKicker" class="lv-card-kicker" style="margin-bottom:10px;">THẺ TƯ DUY</span>
+        <h2 id="tcModalTitle" style="margin:0 0 8px;font-size:clamp(1.25rem,2.4vw,1.65rem);font-weight:800;letter-spacing:-0.025em;line-height:1.25;position:relative;z-index:1;"></h2>
+        <p id="tcModalQuote" style="margin:0;font-size:14px;color:rgba(255,255,255,0.92);line-height:1.5;position:relative;z-index:1;"></p>
+      </div>
+      <div class="tc-modal-body">
+        <div class="lv-reframe-pair" id="tcModalReframe"></div>
+        <div id="tcModalSteps" style="display:flex;flex-direction:column;gap:9px;"></div>
+        <div id="tcModalFooter" style="display:flex;flex-wrap:wrap;gap:8px;padding-top:6px;"></div>
+      </div>
+    </div>
+  </div>
+
   <script>
     const THEME_KEY = "mindset_os_theme_v1";
-    function applyTheme(t) {
-      document.documentElement.setAttribute("data-theme", t);
-      localStorage.setItem(THEME_KEY, t);
-      localStorage.setItem("mindset_flashcards_theme_v2", t);
+    // Lock unitary Lovable dark unless user explicitly toggles
+    document.documentElement.setAttribute("data-theme", "dark");
+
+    // Interactive Thinking Card data for instant study modal
+    const THINKING_CARD_DATA = {
+      "gym-4am": {
+        title: "Thẻ tư duy: Quyền ưu tiên nội tại — Dậy 4h không thương lượng",
+        kicker: "TRỤ CỘT 01 · GYM 4H SÁNG",
+        themeClass: "t-cyan",
+        quote: "“Tôi không đàm phán với bản ngã lúc 4h sáng. Quyết định được chốt từ 21h30 tối qua.”",
+        defaultView: "Dậy 4h là cuộc chiến ý chí bắt đầu khi chuông báo thức reo; nằm cân nhắc 5 phút cho tỉnh.",
+        masterView: "Giấc ngủ và quần áo được thiết lập từ 21h30; 4h sáng chỉ có chuỗi cơ học 3-2-1 chân chạm sàn.",
+        term: "Chiết khấu quá mức (Hyperbolic Discounting) & Quán tính giấc ngủ (Sleep Inertia)",
+        steps: [
+          ["21h30 · Khóa quyết định", "Bật Focus/Không làm phiền, sạc điện thoại xa giường, soạn đồ tập cạnh cửa."],
+          ["4h00 · Cửa ngõ 5 giây", "Không Snooze, không tranh luận. Đếm 3-2-1, tung chăn đặt chân chạm sàn lạnh và uống nước."],
+          ["4h15 · Giữ nhịp", "Mang 100% sự chú ý vào hiệp tập hiện tại; mọi ý nghĩ khác ghi ra sổ nháp."],
+          ["Sau tập · Neo bản sắc", "Đánh dấu hoàn thành ngày trên bảng 7 ngày: 'Tôi giữ lời hứa với chính mình'."]
+        ],
+        actions: [
+          { label: "Học trong Mindset OS 5 lớp →", href: "./mindset-os.html", primary: true },
+          { label: "Luyện 6 thẻ Gym 4h", href: "./mindset-flashcards.html", primary: false },
+          { label: "Đọc bài chuyên sâu", href: "./he-dieu-hanh/day-som-4h-chong-thuong-luong/", primary: false }
+        ]
+      },
+      "msg-async": {
+        title: "Thẻ tư duy: Giao tiếp bất đồng bộ — Độc lập trước tin nhắn",
+        kicker: "TRỤ CỘT 02 · ĐỘC LẬP TIN NHẮN",
+        themeClass: "t-rose",
+        quote: "“Tin nhắn đến là dữ liệu trong hàng đợi, không phải tiếng còi điều khiển sự chú ý của tôi.”",
+        defaultView: "Thấy 5 dấu chấm đỏ là liếc xem ngay sợ mất lòng hoặc bỏ lỡ việc gấp; trả lời hời hợt giữa Deep Work.",
+        masterView: "Hộp thư là danh sách ưu tiên của người khác. Trả lời chất lượng theo lô vào 2 khung giờ cố định 11h30 & 17h30.",
+        term: "Dư chấn chú ý (Attention Residue) & Phản xạ chiều lòng (People-Pleasing)",
+        steps: [
+          ["Tắt nhiễu trước", "Mute nhóm chat 8 tiếng, cất điện thoại vào ngăn kéo/phòng khác khi làm việc lâu."],
+          ["Cửa ngõ 5 giây", "Khi màn hình rung: không chạm máy, hít 1 nhịp sâu và quay lại đúng dòng làm dở."],
+          ["Xử lý theo lô", "Đến 11h30 / 17h30 mở xem một lượt, trả lời gọn 2 câu, không mở đầu bằng lời xin lỗi dài dòng."],
+          ["Chốt sổ 21h30", "Đóng app chat, bảo vệ giấc ngủ để giữ sức cho 4h sáng mai."]
+        ],
+        actions: [
+          { label: "Luyện 6 thẻ Tin nhắn", href: "./mindset-flashcards.html", primary: true },
+          { label: "Mở Mindset OS 5 lớp", href: "./mindset-os.html", primary: false },
+          { label: "Đọc bài Deep Work", href: "./he-dieu-hanh/day-som-4h-chong-thuong-luong/", primary: false }
+        ]
+      },
+      "growth-compound": {
+        title: "Thẻ tư duy: Chuỗi không đứt quãng — Lãi kép vượt nhàm chán",
+        kicker: "TRỤ CỘT 03 · PHÁT TRIỂN LIÊN TỤC",
+        themeClass: "t-aurora",
+        quote: "“Không bao giờ bỏ lỡ 2 ngày liên tiếp — hôm nay chỉ cần chạm tay 2 phút là thắng.”",
+        defaultView: "Đợi có hứng mới học/tập; lỡ 1 hôm thì buông luôn cả tuần chờ thứ Hai reset.",
+        masterView: "Yêu sự lặp lại chuẩn xác mỗi ngày; hạ ngưỡng khởi động xuống 2 phút và neo tiến bộ so với chính mình 30 ngày trước.",
+        term: "Hiệu ứng mặc kệ (What-the-Hell Effect) & Năng lượng kích hoạt (Activation Energy)",
+        steps: [
+          ["Cắt trì hoãn bằng 2 phút", "Mở đúng tài liệu/dụng cụ và đặt hẹn giờ 2 phút cho phiên bản nháp đầu tiên."],
+          ["Luật không đứt 2 ngày", "Lỡ hôm qua thì hôm nay làm bản tối thiểu 10–20 phút, không chờ sang tuần sau."],
+          ["Tung bản nháp 70%", "Đừng nghiên cứu mãi để hoàn hảo hóa; thực thi rồi sửa từ phản hồi thật."],
+          ["Phản tư 3 phút mỗi đêm", "Ghi 3 dòng: giữ nhịp gì, lệch ở đâu, ngày mai chỉnh 1% gì."]
+        ],
+        actions: [
+          { label: "Luyện 6 thẻ Phát triển", href: "./mindset-flashcards.html", primary: true },
+          { label: "Mở Từ điển tâm lý", href: "./tu-dien-tam-ly/", primary: false },
+          { label: "Học sâu bản đồ 5 lớp", href: "./mindset-os-5-lop/", primary: false }
+        ]
+      },
+      "system-journey": {
+        title: "Thẻ tư duy: Chu trình 24 giờ — 4 chặng hành động",
+        kicker: "THẺ HỆ ĐIỀU HÀNH · LỚP 2",
+        themeClass: "t-indigo",
+        quote: "“Thắng lợi không nằm ở lúc dùng ý chí, mà ở việc thiết kế môi trường trước, trong và sau hành động.”",
+        defaultView: "Coi ý chí là nguồn năng lượng vô hạn; thất bại rồi tự trách bản thân thiếu kỷ luật.",
+        masterView: "Chia ngày thành 4 chặng có nhiệm vụ rõ: Thiết lập trước → 5s ma sát → Tự điều hướng → Neo bản sắc.",
+        term: "Pre-Action Framing, Friction Gate & Post-Action Identity Lock",
+        steps: [
+          ["Chặng 1 · Thiết lập từ trước", "Khóa quyết định từ tối hôm trước, xóa ma sát vật lý và chuẩn bị không gian hành động."],
+          ["Chặng 2 · Điểm bùng phát ma sát", "5 giây quyết định: hành động cơ thể nhanh hơn cuộc thương lượng trong đầu."],
+          ["Chặng 3 · Tự điều hướng khi làm", "Ghim chú ý vào việc hiện tại, xả lời nhắc vãng lai ra giấy nháp thay vì mở mạng xã hội."],
+          ["Chặng 4 · Neo bản sắc sau hành động", "Ghi nhận bạn là ai sau khi giữ lời hứa; xử lý hộp thư bình thản theo khung giờ."]
+        ],
+        actions: [
+          { label: "Mở lộ trình 4 chặng tương tác →", href: "./mindset-os.html", primary: true },
+          { label: "Xem 3 bộ 5 lớp mẫu", href: "./cam-nang/", primary: false }
+        ]
+      },
+      "system-sim": {
+        title: "Thẻ tư duy: Phòng tập Ma sát nhận thức",
+        kicker: "THẺ PHẢN XẠ · LỚP 4",
+        themeClass: "t-green",
+        quote: "“Tập trước phản ứng lúc bình tĩnh để lúc ma sát thật không cần dùng ý chí.”",
+        defaultView: "Chỉ phản ứng theo quán tính khi đối mặt cám dỗ thật dù mệt mỏi.",
+        masterView: "Luyện 5 kịch bản ma sát điển hình và chấm điểm làm chủ /100 để tạo phản xạ tự động.",
+        term: "Stress Inoculation & Cognitive Rehearsal",
+        steps: [
+          ["5 kịch bản ma sát sát thực tế", "Chuông 4h00, tin nhắn 4h30, nhóm chat nổ 20 tin, bị giục rep, và lướt máy lúc 21h00."],
+          ["Chọn phản ứng trung thực nhất", "Hệ thống phân tích ngay cơ chế tâm lý phía sau (Hyperbolic Discounting, Attention Residue, Zeigarnik...)."],
+          ["Chốt câu chuyển mạch", "Ghi nhớ phương án chuẩn Hệ điều hành Master để dùng khi gặp tình huống thật."],
+          ["Đo điểm làm chủ", "Mục tiêu 100/100 điểm trước khi rời khỏi phòng tập ma sát."]
+        ],
+        actions: [
+          { label: "Vào Phòng tập dượt ma sát →", href: "./mindset-os.html", primary: true },
+          { label: "Luyện thẻ Flashcard", href: "./mindset-flashcards.html", primary: false }
+        ]
+      },
+      "system-protocol": {
+        title: "Thẻ tư duy: Giao thức Cài đặt 7 Ngày",
+        kicker: "THẺ CÀI ĐẶT · LỚP 5",
+        themeClass: "t-amber",
+        quote: "“Một đường thẳng 7 ngày liên tiếp biến lý thuyết thành phản xạ — lưu tiến độ ngay trên máy.”",
+        defaultView: "Học rất nhiều mô hình hay nhưng không có bước cài đặt vào đời sống hằng ngày.",
+        masterView: "Mỗi ngày hoàn thành đúng 1 nhiệm vụ nhỏ tích hợp cả 3 trục, giữ chuỗi 7/7 ngày rồi xuất JSON sao lưu.",
+        term: "Compounding Protocol & Unbroken Chain",
+        steps: [
+          ["Ngày 1–2 · Dọn đường băng", "Tắt chấm đỏ thông báo, khóa khung 4h00–5h30 bất khả xâm phạm."],
+          ["Ngày 3–4 · Kích hoạt Batching & Deep Work", "Lịch trả lời tin nhắn 2 khung giờ cố định và khối Deep Work 60 phút sau tập."],
+          ["Ngày 5–6 · Ranh giới & Ngày mệt", "Giao tiếp bình tĩnh không xin lỗi dài dòng + Luật 25 phút tối thiểu khi cơ thể mỏi."],
+          ["Ngày 7 · Tổng kết & Khóa bản sắc", "Ghi nhận 3 nâng cấp rõ nhất và xuất file JSON sao lưu hệ điều hành."]
+        ],
+        actions: [
+          { label: "Bắt đầu tick 7 ngày ngay →", href: "./mindset-os.html", primary: true },
+          { label: "Tạo bộ 7 ngày riêng bằng AI", href: "./studio.html", primary: false }
+        ]
+      }
+    };
+
+    function openThinkingCard(key) {
+      const d = THINKING_CARD_DATA[key];
+      if (!d) return;
+      const hero = document.getElementById("tcModalHero");
+      hero.className = "tc-modal-hero lv-card-visual " + d.themeClass;
+      hero.style.minHeight = "170px";
+      hero.style.borderRadius = "26px 26px 0 0";
+      document.getElementById("tcModalKicker").textContent = d.kicker;
+      document.getElementById("tcModalTitle").textContent = d.title;
+      document.getElementById("tcModalQuote").textContent = d.quote;
+      document.getElementById("tcModalReframe").innerHTML =
+        '<div class="lv-reframe-box is-default"><span class="lv-rf-label">Não mặc định</span><span>' + d.defaultView + '</span></div>' +
+        '<div class="lv-reframe-box is-master"><span class="lv-rf-label">Não làm chủ</span><span>' + d.masterView + '</span></div>';
+      let stepsHtml = '<div class="lv-mini-pill" style="align-self:flex-start;">Cơ chế nền: ' + d.term + '</div>';
+      d.steps.forEach(function (s, i) {
+        stepsHtml += '<div class="home-step-box"><strong>' + (i + 1) + '. ' + s[0] + '</strong>' + s[1] + '</div>';
+      });
+      document.getElementById("tcModalSteps").innerHTML = stepsHtml;
+      document.getElementById("tcModalFooter").innerHTML = "";
+      d.actions.forEach(function (a) {
+        var el = document.createElement("a");
+        el.className = "ios-btn" + (a.primary ? " primary" : "");
+        el.setAttribute("href", a.href);
+        el.textContent = a.label;
+        document.getElementById("tcModalFooter").appendChild(el);
+      });
+      document.getElementById("tcModalBg").classList.add("open");
     }
-    applyTheme(localStorage.getItem(THEME_KEY) || "light");
-    document.getElementById("themeToggle").addEventListener("click", () => {
-      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-      applyTheme(next);
+
+    function closeThinkingCard() {
+      document.getElementById("tcModalBg").classList.remove("open");
+    }
+
+    document.getElementById("tcModalBg").addEventListener("click", function (e) {
+      if (e.target === this) closeThinkingCard();
+    });
+    document.getElementById("tcModalClose").addEventListener("click", closeThinkingCard);
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") closeThinkingCard();
     });
 
+    document.querySelectorAll(".thinking-card-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        openThinkingCard(btn.getAttribute("data-tcard"));
+      });
+    });
+
+    // Filter thinking cards
+    document.querySelectorAll("#thinkingFilterBar .filter-pill").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        document.querySelectorAll("#thinkingFilterBar .filter-pill").forEach(function (b) { b.classList.remove("active"); });
+        btn.classList.add("active");
+        var grp = btn.getAttribute("data-hcard");
+        document.querySelectorAll("#thinkingCardsGrid .lv-thinking-card").forEach(function (card) {
+          var ok = grp === "all" || card.getAttribute("data-hgroup") === grp;
+          card.style.display = ok ? "" : "none";
+        });
+      });
+    });
+
+    // Home composer templates + jump to AI Dashboard with prefill
+    const homePrompt = document.getElementById("homePrompt");
+    document.querySelectorAll("[data-home-tpl]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        homePrompt.value = btn.getAttribute("data-home-tpl");
+        homePrompt.focus();
+      });
+    });
+    function launchComposer() {
+      var q = (homePrompt.value || "").trim();
+      var url = "./dashboard.html?target=mindset_os";
+      if (q) url += "&prompt=" + encodeURIComponent(q);
+      window.location.href = url;
+    }
+    document.getElementById("homeGenerateBtn").addEventListener("click", launchComposer);
+    homePrompt.addEventListener("keydown", function (e) {
+      if ((e.metaKey || e.ctrlKey) && e.key === "Enter") {
+        e.preventDefault();
+        launchComposer();
+      }
+    });
+
+    // Live local progress badges
     try {
       const p7 = JSON.parse(localStorage.getItem("mindset_os_7day_progress_v1") || "{}");
       const doneDays = Object.values(p7).filter(Boolean).length;
@@ -293,6 +733,7 @@
       document.getElementById("fcProgressBadge").textContent = masteredCount + " / " + totalCards + " đã thấm";
     } catch (e) {}
   </script>
+  <script defer src="./lovable-theme.js"></script>
   <script defer src="./rich-md.js"></script>
   <script defer src="./ai-mini.js"></script>
 </body>
