@@ -12,6 +12,8 @@
 
   var BLUEPRINTS_KEY = "mindset_os_studio_blueprints_v1";
   var FC_DECK_KEY = "mindset_flashcards_deck_v2";
+  var CUSTOM_TC_KEY = "mindset_thinking_cards_custom_v1";
+  var OS_PAGE_BP_KEY = "mindset_os_custom_blueprint_v1";
 
   var state = {
     target: "article",
@@ -617,8 +619,21 @@
       '<div class="seo-field full"><div class="k">Meta Description</div><div class="v">' + esc(res.seoDescription || res.subtitle || "") + '</div></div>' +
       '<div class="seo-field full"><div class="k">Từ khóa SEO</div><div class="v">' + (kws.length ? kws.map(function (k) { return '<span class="kw-tag">' + esc(k) + '</span>'; }).join("") : "—") + '</div></div>';
 
-    document.getElementById("saveBlueprintBtn").style.display = res.blueprint ? "inline-flex" : "none";
+    document.getElementById("saveBlueprintBtn").style.display = (res.blueprint || res.title) ? "inline-flex" : "none";
     document.getElementById("saveFlashcardsBtn").style.display = fcs.length ? "inline-flex" : "none";
+
+    // Thinking Card conversion button & saved state
+    var saveTcBtn = document.getElementById("saveThinkingCardBtn");
+    var openLibBtn = document.getElementById("openThinkingLibraryBtn");
+    var savedPill = document.getElementById("resSavedCardPill");
+    var alreadySaved = isThinkingCardSaved(state.currentItemId || "");
+    if (saveTcBtn) {
+      saveTcBtn.style.display = "inline-flex";
+      saveTcBtn.textContent = alreadySaved ? "✓ Đã lưu Thẻ Tư Duy" : "✦ Lưu thành Thẻ Tư Duy";
+      saveTcBtn.className = alreadySaved ? "btn green" : "btn primary";
+    }
+    if (openLibBtn) openLibBtn.style.display = "inline-flex";
+    if (savedPill) savedPill.style.display = alreadySaved ? "inline-flex" : "none";
   }
 
   function openWorkspace(res, meta, itemId) {
@@ -717,6 +732,257 @@
     } catch (e) {
       showToast("Không thể lưu flashcards vào trình duyệt.");
       return false;
+    }
+  }
+
+  function getCustomThinkingCards() {
+    try {
+      var list = JSON.parse(localStorage.getItem(CUSTOM_TC_KEY) || "[]");
+      return Array.isArray(list) ? list : [];
+    } catch (e) { return []; }
+  }
+
+  function isThinkingCardSaved(itemId) {
+    if (!itemId) return false;
+    return getCustomThinkingCards().some(function (c) { return c && c.sourceProjectId === itemId; });
+  }
+
+  function normalizeStudioBlueprint(bp) {
+    if (!bp || typeof bp !== "object") return null;
+    var reframes = Array.isArray(bp.reframes) ? bp.reframes : (Array.isArray(bp.worldview && bp.worldview.reframingMatrix) ? bp.worldview.reframingMatrix.map(function (r) {
+      return { defaultView: r.defaultMind || r.axis || "", masterView: r.masterMind || "", term: (r.glossary && r.glossary.term) || "", termExplain: (r.glossary && r.glossary.explain) || "" };
+    }) : []);
+    var principles = Array.isArray(bp.principles) ? bp.principles : (Array.isArray(bp.worldview && bp.worldview.principles) ? bp.worldview.principles : []);
+    var stages = Array.isArray(bp.stages) ? bp.stages : (Array.isArray(bp.journey) ? bp.journey.map(function (s) {
+      return { step: s.step || "", time: s.time || "", name: s.title || s.name || "", summary: s.summary || "", monologue: s.monologue || "", trap: (s.traps && s.traps[0] && s.traps[0].term) || "", trapTerm: (s.traps && s.traps[0] && s.traps[0].term) || "", trapExplain: (s.traps && s.traps[0] && s.traps[0].explain) || "", mentalSwitch: s.mindsetSwitch || "", envLever: (s.environmentLever || []).join(" ") };
+    }) : []);
+    var monologues = Array.isArray(bp.monologues) ? bp.monologues.map(function (m) {
+      return { trigger: m.trigger || "", fail: m.fail || m.defaultThought || "", master: m.master || m.masterSwitch || "", action: m.action || m.microAction || "" };
+    }) : [];
+    var simulator = Array.isArray(bp.simulator) ? bp.simulator : [];
+    var protocol = Array.isArray(bp.protocol) ? bp.protocol.map(function (d, i) {
+      var dayStr = String(d.day || (i + 1)).replace(/^Ngày\s*/i, "");
+      return { day: dayStr, title: d.title || ("Ngày " + (i + 1)), task: d.task || "" };
+    }) : [];
+    var title = bp.title || (bp.meta && bp.meta.name) || "Mindset OS AI";
+    return {
+      id: bp.id || slugify(title),
+      title: title,
+      badge: bp.badge || "AI Dashboard",
+      identity: bp.identity || (bp.worldview && bp.worldview.identityStatement) || "Tôi là người tự xây hệ điều hành tư duy mỗi ngày.",
+      reframes: reframes,
+      principles: principles,
+      stages: stages,
+      monologues: monologues,
+      simulator: simulator,
+      protocol: protocol
+    };
+  }
+
+  function toMindsetOsPageBlueprint(studioBp, res) {
+    var title = (studioBp && studioBp.title) || (res && res.title) || "Mindset OS AI";
+    var res = res || {};
+    var fcs = Array.isArray(res.flashcards) ? res.flashcards : [];
+    var steps = Array.isArray(res.actionSteps) ? res.actionSteps.filter(Boolean) : [];
+    var tips = Array.isArray(res.tips) ? res.tips.filter(Boolean) : [];
+
+    var reframes = (studioBp && studioBp.reframes && studioBp.reframes.length) ? studioBp.reframes : [];
+    if (!reframes.length) {
+      reframes = [
+        { defaultView: (fcs[0] && fcs[0].defaultBrain) || "Phản ứng theo quán tính khi gặp ma sát, chờ có hứng mới hành động.", masterView: (fcs[0] && fcs[0].mentalSwitch) || "Tái định khung tình huống và thực thi bước nhỏ ngay lập tức.", term: (fcs[0] && fcs[0].psychTerm) || "Tái định khung nhận thức (Cognitive Reframing)", termExplain: (fcs[0] && fcs[0].psychExplain) || "Thay đổi cách diễn giải tình huống để giảm ma sát tâm lý trước khi hành động." },
+        { defaultView: tips[0] || "Bỏ qua tín hiệu môi trường và dựa hoàn toàn vào ý chí.", masterView: steps[0] || "Thiết kế môi trường trước để lúc mệt không cần dùng quá nhiều ý chí." }
+      ];
+    }
+    var principles = (studioBp && studioBp.principles && studioBp.principles.length) ? studioBp.principles : [];
+    if (!principles.length) {
+      principles = steps.slice(0, 4).map(function (st, i) {
+        return { title: "Nguyên lý hành động #" + (i + 1), desc: st };
+      });
+      if (!principles.length) {
+        principles = [
+          { title: "Quyền ưu tiên nội tại", desc: "Khóa quyết định từ trước và ưu tiên mục tiêu dài hạn hơn cảm giác tức thời." },
+          { title: "Đòn bẩy môi trường", desc: "Giảm ma sát khởi động bằng cách chuẩn bị công cụ và không gian sẵn sàng." }
+        ];
+      }
+    }
+    var stages = (studioBp && studioBp.stages && studioBp.stages.length) ? studioBp.stages : [];
+    if (!stages.length) {
+      stages = [
+        { step: "01", time: "Tối hôm trước", name: "Thiết lập từ trước", summary: steps[0] || "Chuẩn bị môi trường và chốt quyết định trước khi bắt đầu.", monologue: "Mình đã chuẩn bị sẵn sàng, sáng mai chỉ cần thực thi.", mentalSwitch: "Không đàm phán lại quyết định đã chốt.", envLever: "Bày sẵn dụng cụ và tắt thông báo gây nhiễu." },
+        { step: "02", time: "Khoảnh khắc ma sát", name: "Điểm bùng phát ma sát", summary: steps[1] || "Cắt vòng lặp trì hoãn ngay trong 3-5 giây đầu tiên.", monologue: "Cảm giác ngại chỉ là quán tính, hành động trước rồi cảm xúc sẽ theo sau.", mentalSwitch: "Đếm 3-2-1 và bắt tay vào bước nhỏ nhất.", envLever: "Đặt thiết bị gây xao nhãng ngoài tầm với." },
+        { step: "03", time: "Trong lúc thực hiện", name: "Tự điều hướng trong lúc làm", summary: steps[2] || "Giữ nhịp tập trung vào một việc duy nhất và ghi chú ý nghĩ vãng lai.", monologue: "Mình chỉ cần hoàn thành phiên hiện tại thật trọn vẹn.", mentalSwitch: "Quay lại hơi thở và nhiệm vụ trước mắt.", envLever: "Để giấy nháp bên cạnh để xả ý nghĩ chợt nảy ra." },
+        { step: "04", time: "Sau hành động", name: "Neo bản sắc sau hành động", summary: steps[3] || "Ghi nhận tiến bộ nhỏ và đánh dấu hoàn thành để củng cố bản sắc.", monologue: "Tôi là người giữ lời hứa với chính mình.", mentalSwitch: "Chốt lại 1 bài học nhỏ và lên lịch cho ngày mai.", envLever: "Ghi nhận trên bảng theo dõi tiến độ hàng ngày." }
+      ];
+    }
+    var monologues = (studioBp && studioBp.monologues && studioBp.monologues.length) ? studioBp.monologues : fcs.map(function (c, i) {
+      return { trigger: c.trigger || ("Tình huống ma sát #" + (i + 1)), fail: c.defaultBrain || "Để mai làm tiếp cũng được.", master: c.mentalSwitch || "Thực thi bước nhỏ ngay bây giờ.", action: c.microAction || "Bắt đầu 2 phút đầu tiên ngay lập tức." };
+    });
+    if (!monologues.length) {
+      monologues = [{
+        trigger: "Cảm giác trì hoãn nổi lên khi bắt đầu '" + title + "'",
+        fail: "Hôm nay hơi mệt, để mai làm cho trọn vẹn.",
+        master: "Chỉ cần chạm tay 2 phút, không cần hoàn hảo ngay từ đầu.",
+        action: "Mở việc đang làm và thực hiện 1 bước nhỏ trong 30 giây."
+      }];
+    }
+    var simulator = (studioBp && studioBp.simulator && studioBp.simulator.length) ? studioBp.simulator : [];
+    if (!simulator.length) {
+      var firstRef = reframes[0] || {};
+      simulator = [{
+        scenario: "Khi cảm giác lười biếng hoặc do dự xuất hiện lúc bắt đầu: '" + title + "'",
+        options: [
+          { text: firstRef.defaultView || "Nghỉ thêm một hôm cho thoải mái rồi tính tiếp.", isOptimal: false, explanation: "Đây là phản xạ trì hoãn quen thuộc cần cắt đứt." },
+          { text: firstRef.masterView || "Thực thi ngay bước nhỏ nhất trong 2 phút để mở khóa đà.", isOptimal: true, explanation: "Chuẩn Hệ điều hành Master: hạ ngưỡng khởi động để áp đảo quán tính." },
+          { text: "Đợi có cảm hứng thật mạnh mới bắt đầu.", isOptimal: false, explanation: "Chờ cảm hứng khiến kế hoạch phụ thuộc vào tâm trạng thất thường." }
+        ]
+      }];
+    }
+    var protocol = (studioBp && studioBp.protocol && studioBp.protocol.length) ? studioBp.protocol : [];
+    if (protocol.length < 7) {
+      var dayTitles = steps.length ? steps : ["Chuẩn bị môi trường & đặt mục tiêu nhỏ", "Thực hiện phiên 2 phút đầu tiên", "Giữ khung giờ cố định không gián đoạn", "Tắt thông báo gây nhiễu khi làm việc", "Ghi nhận 1 điểm tiến bộ hôm nay", "Vượt ngày mệt bằng bản tối thiểu 25 phút", "Tổng kết 7 ngày & khóa bản sắc mới"];
+      var out = [];
+      for (var d = 0; d < 7; d++) {
+        out.push({ day: String(d + 1), title: "Ngày " + (d + 1) + " · " + (dayTitles[d] || ("Duy trì nhịp cho " + title)).slice(0, 72), task: dayTitles[d] || ("Thực hiện nhiệm vụ nhỏ theo chủ đề: " + title) });
+      }
+      protocol = out;
+    }
+    return {
+      meta: { name: title, version: "1.0.0", source: "AI Dashboard" },
+      worldview: {
+        identityStatement: (studioBp && studioBp.identity) || res.subtitle || res.metaLine || ("Tôi là người làm chủ '" + title + "' bằng hành động nhỏ mỗi ngày."),
+        reframingMatrix: reframes.map(function (r) {
+          return {
+            axis: r.term || (r.defaultView || "Trục tư duy").slice(0, 42),
+            defaultMind: r.defaultView || "Phản ứng theo quán tính.",
+            masterMind: r.masterView || "Tái định khung và hành động chủ động.",
+            glossary: r.term ? { term: r.term, explain: r.termExplain || "Cơ chế tâm lý hành vi giúp tái định khung phản ứng." } : null
+          };
+        }),
+        principles: principles.map(function (p, i) {
+          return { num: String(i + 1).padStart(2, "0"), title: p.title || ("Nguyên lý " + (i + 1)), enTerm: "Operating Law", desc: p.desc || "", glossary: null };
+        })
+      },
+      journey: stages.map(function (s, i) {
+        var traps = [];
+        if (s.trap) traps.push({ term: s.trapTerm || s.trap, explain: s.trapExplain || s.trap });
+        return {
+          id: "stage-" + (i + 1),
+          step: "Chặng " + (i + 1),
+          time: s.time || ("Chặng " + (i + 1)),
+          title: s.name || s.title || ("Chặng " + (i + 1)),
+          summary: s.summary || "",
+          monologue: s.monologue || ("Tôi làm chủ chặng này của '" + title + "'."),
+          traps: traps,
+          mindsetSwitch: s.mentalSwitch || "Thực thi ngay bước nhỏ nhất trước mắt.",
+          environmentLever: s.envLever ? (Array.isArray(s.envLever) ? s.envLever : [s.envLever]) : ["Thiết kế môi trường để hành động đúng trở thành lựa chọn dễ nhất."]
+        };
+      }),
+      monologues: monologues.map(function (m, i) {
+        return {
+          id: i + 1,
+          trigger: m.trigger || ("Tình huống ma sát #" + (i + 1)),
+          defaultThought: m.fail || m.defaultThought || "Để mai làm tiếp cũng được.",
+          masterSwitch: m.master || m.masterSwitch || "Hành động ngay bước nhỏ nhất.",
+          microAction: m.action || m.microAction || "Bắt tay vào 30 giây đầu tiên."
+        };
+      }),
+      simulator: simulator.map(function (sim, i) {
+        return {
+          id: "sim-" + (i + 1),
+          scenario: sim.scenario || ("Kịch bản ma sát #" + (i + 1)),
+          options: (sim.options || []).map(function (o) {
+            return {
+              text: o.text || "",
+              level: o.isOptimal ? "best" : (o.level || "low"),
+              score: o.isOptimal ? 20 : (typeof o.score === "number" ? o.score : 5),
+              analysis: o.analysis || o.explanation || "",
+              masterSwitch: o.masterSwitch || (o.isOptimal ? (o.explanation || "Giữ vững phản xạ làm chủ.") : "Tái định khung và chọn bước đi chủ động.")
+            };
+          })
+        };
+      }),
+      protocol: protocol.map(function (d, i) {
+        return { day: i + 1, title: d.title || ("Ngày " + (i + 1)), task: d.task || "" };
+      })
+    };
+  }
+
+  function buildThinkingCardFromResult(res, meta) {
+    var cleanBp = normalizeStudioBlueprint(res && res.blueprint);
+    var osBp = toMindsetOsPageBlueprint(cleanBp, res);
+    var fcs = Array.isArray(res && res.flashcards) ? res.flashcards : [];
+    var steps = Array.isArray(res && res.actionSteps) ? res.actionSteps.filter(Boolean) : [];
+    var tips = Array.isArray(res && res.tips) ? res.tips.filter(Boolean) : [];
+    var themes = ["t-aurora", "t-indigo", "t-rose", "t-cyan", "t-green", "t-amber"];
+    var existingCount = getCustomThinkingCards().length;
+    var ref0 = (cleanBp && cleanBp.reframes && cleanBp.reframes[0]) || osBp.worldview.reframingMatrix[0] || {};
+    var firstFc = fcs[0] || {};
+    var cardSteps = [];
+    if (cleanBp && cleanBp.stages && cleanBp.stages.length) {
+      cardSteps = cleanBp.stages.slice(0, 4).map(function (s) {
+        return [s.name || s.time || "Chặng hành động", (s.summary || "") + (s.mentalSwitch ? " · Chuyển mạch: " + s.mentalSwitch : "")];
+      });
+    } else if (steps.length) {
+      cardSteps = steps.slice(0, 4).map(function (st, i) { return ["Bước " + (i + 1) + " · Hành động ngay", st]; });
+    } else if (osBp.journey && osBp.journey.length) {
+      cardSteps = osBp.journey.slice(0, 4).map(function (j) { return [j.title, j.summary + (j.mindsetSwitch ? " · " + j.mindsetSwitch : "")]; });
+    }
+    if (!cardSteps.length) {
+      cardSteps = [
+        ["Khóa quyết định", "Chốt điều cần làm từ trước thay vì chờ cảm hứng."],
+        ["Cắt ma sát 5 giây", "Thực hiện hành động vật lý nhỏ nhất trước khi não kịp thương lượng."],
+        ["Giữ nhịp & ghi nhận", "Đánh dấu tiến độ để neo bản sắc mới."]
+      ];
+    }
+    var cleanTitle = res.title || (cleanBp && cleanBp.title) || "Thẻ Tư Duy AI";
+    var quote = (cleanBp && cleanBp.identity) || (osBp.worldview && osBp.worldview.identityStatement) || res.subtitle || res.metaLine || ("“" + cleanTitle + " — tái định khung và hành động ngay.”");
+    if (quote.length > 170) quote = quote.slice(0, 167).trim() + "…";
+    var desc = res.subtitle || res.metaLine || (res.markdown || "").replace(/[#*|`>\n]/g, " ").replace(/\s+/g, " ").trim().slice(0, 120);
+    var card = {
+      id: "usr-" + Date.now() + "-" + Math.floor(Math.random() * 900 + 100),
+      isCustom: true,
+      sourceProjectId: state.currentItemId || null,
+      title: "Thẻ tư duy " + cleanTitle,
+      shortTitle: cleanTitle,
+      desc: desc,
+      kicker: "✦ Thẻ AI · " + (res.badge || "AI Dashboard"),
+      themeClass: themes[existingCount % themes.length],
+      quote: quote,
+      defaultView: ref0.defaultMind || firstFc.defaultBrain || tips[0] || "Phản ứng theo quán tính cũ khi gặp ma sát.",
+      masterView: ref0.masterMind || firstFc.mentalSwitch || steps[0] || "Tái định khung tình huống và thực thi hành động nhỏ ngay lập tức.",
+      term: (ref0.glossary && ref0.glossary.term) || ref0.term || firstFc.psychTerm || "Tái định khung nhận thức (Cognitive Reframing)",
+      steps: cardSteps.slice(0, 4),
+      actions: [
+        { label: "Mở trong Mindset OS 5 lớp →", href: "./mindset-os.html", primary: true },
+        { label: "Luyện 18 Flashcards", href: "./mindset-flashcards.html", primary: false },
+        { label: "Tạo thẻ mới ở Dashboard", href: "./dashboard.html", primary: false }
+      ],
+      meta: meta || null,
+      createdAt: new Date().toISOString()
+    };
+    return { card: card, cleanBp: cleanBp, osBp: osBp };
+  }
+
+  function saveThinkingCard(res, meta) {
+    if (!res) return null;
+    var built = buildThinkingCardFromResult(res, meta);
+    try {
+      var list = getCustomThinkingCards().filter(function (c) { return c && c.sourceProjectId !== state.currentItemId; });
+      list.unshift(built.card);
+      localStorage.setItem(CUSTOM_TC_KEY, JSON.stringify(list.slice(0, 12)));
+      // Bridge to Mindset OS 5 lớp page so "Mở trong Mindset OS" shows this exact blueprint
+      localStorage.setItem(OS_PAGE_BP_KEY, JSON.stringify(built.osBp));
+      if (built.cleanBp && built.cleanBp.reframes.length && built.cleanBp.stages.length >= 2) {
+        var savedStudio = JSON.parse(localStorage.getItem(BLUEPRINTS_KEY) || "null");
+        var studioList = Array.isArray(savedStudio) ? savedStudio : [];
+        var idx = studioList.findIndex(function (b) { return b && b.id === built.cleanBp.id; });
+        if (idx >= 0) studioList[idx] = built.cleanBp; else studioList.push(built.cleanBp);
+        localStorage.setItem(BLUEPRINTS_KEY, JSON.stringify(studioList));
+      }
+      return built.card;
+    } catch (e) {
+      showToast("Không thể lưu Thẻ Tư Duy vào trình duyệt.");
+      return null;
     }
   }
 
@@ -1021,9 +1287,33 @@
     });
 
     // Save to Suite
+    document.getElementById("saveThinkingCardBtn").addEventListener("click", function () {
+      if (!state.currentResult) return;
+      var card = saveThinkingCard(state.currentResult, state.currentMeta);
+      if (!card) return;
+      var openLib = document.getElementById("openThinkingLibraryBtn");
+      if (openLib) {
+        openLib.href = "./index.html?card=" + encodeURIComponent(card.id) + "#thinking-cards";
+        openLib.style.display = "inline-flex";
+      }
+      renderResult(state.currentResult, state.currentMeta);
+      showToast("✦ Đã lưu thành Thẻ Tư Duy! Bấm “Mở Thư viện Thẻ Tư Duy ↗” để học ngay.");
+    });
     document.getElementById("saveBlueprintBtn").addEventListener("click", function () {
-      if (state.currentResult && state.currentResult.blueprint) {
-        saveBlueprintToSuite(state.currentResult.blueprint);
+      if (state.currentResult) {
+        var bp = state.currentResult.blueprint;
+        if (bp) {
+          saveBlueprintToSuite(bp);
+          var clean = normalizeStudioBlueprint(bp);
+          try { localStorage.setItem(OS_PAGE_BP_KEY, JSON.stringify(toMindsetOsPageBlueprint(clean, state.currentResult))); } catch (e) {}
+        } else {
+          // Synthesize Mindset OS 5 lớp blueprint from article/flashcards
+          var built = buildThinkingCardFromResult(state.currentResult, state.currentMeta);
+          try {
+            localStorage.setItem(OS_PAGE_BP_KEY, JSON.stringify(built.osBp));
+            showToast("✦ Đã tạo & lưu bộ Mindset OS 5 lớp từ nội dung này!");
+          } catch (e) { showToast("Không thể lưu Mindset OS 5 lớp."); }
+        }
       }
     });
     document.getElementById("saveFlashcardsBtn").addEventListener("click", function () {

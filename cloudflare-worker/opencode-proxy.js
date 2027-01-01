@@ -932,9 +932,10 @@ export default {
         '  "subtitle": "Phụ đề 1 câu sắc gọn",',
         '  "badge": "Nhãn ngắn 2-4 từ",',
         '  "metaLine": "1 dòng tóm tắt giá trị dùng ngay được",',
-        '  "markdown": "Nội dung đầy đủ định dạng Markdown (### tiêu đề mục, bảng so sánh nếu phù hợp, ví dụ cụ thể, checklist/quote, 3-5 bước hành động ngay). Độ dài 350-800 từ tiếng Việt.",',
-        '  "actionSteps": ["Bước hành động 1", "Bước 2", "Bước 3"],',
+        '  "markdown": "Nội dung đầy đủ định dạng Markdown (### tiêu đề mục, bảng so sánh Não mặc định vs Não làm chủ nếu phù hợp, ví dụ cụ thể, checklist/quote, 3-5 bước hành động ngay). Độ dài 350-800 từ tiếng Việt.",',
+        '  "actionSteps": ["Bước hành động 1", "Bước 2", "Bước 3", "Bước 4"],',
         '  "tips": ["Lưu ý / điểm mù 1", "Lưu ý 2"],',
+        '  "reframes": [{"axis":"Trục tư duy ngắn","defaultMind":"Phản ứng Não mặc định thường gặp","masterMind":"Góc nhìn Não làm chủ sắc bén","term":"Tên hiệu ứng tâm lý (nếu có)","explain":"Giải thích ngắn 1 câu"}],',
         '  "flashcards": [{"id":"gen-1","category":"growth","trigger":"Tình huống ma sát cụ thể","defaultBrain":"Độc thoại bỏ cuộc thường gặp","mentalSwitch":"Câu chuyển mạch sắc bén","microAction":"Hành động nhỏ 30 giây","identityLock":"Neo bản sắc 1 câu","psychTerm":"Tên hiệu ứng tâm lý ngắn","psychExplain":"Giải thích dễ hiểu 1-2 câu"}],',
         '  "blueprint" (CHỈ khi target === "mindset_os" hoặc người dùng yêu cầu rõ tạo Mindset OS): { id, title, badge, identity, reframes[4]{defaultView,masterView,term?,termExplain?}, principles[4]{title,desc}, stages[4]{step,time,name,summary,monologue,trap,trapTerm?,trapExplain?,mentalSwitch,envLever}, monologues[5]{trigger,fail,master,action}, simulator[4]{scenario,options[2-3]{text,isOptimal,explanation}}, protocol[7]{day,title,task} },',
         '  "seoTitle": "Tiêu đề SEO tối đa 65 ký tự",',
@@ -943,7 +944,7 @@ export default {
         '  "seoKeywords": ["từ khóa 1", "từ khóa 2", "từ khóa 3"]',
         "}",
         "Quy tắc:",
-        "- Luôn điền đầy đủ title, subtitle, markdown, 3 actionSteps, 2 tips, 2 flashcards (đúng category: gym|message|growth).",
+        "- Luôn điền đầy đủ title, subtitle, markdown, 3-4 actionSteps, 2 tips, 3 reframes (Não mặc định vs Não làm chủ), 2 flashcards (đúng category: gym|message|growth) để có thể chuyển ngay thành Thẻ Tư Duy 2 mặt + 4 bước hành động.",
         "- Nếu target === 'article': KHÔNG cần trường blueprint (đặt null hoặc bỏ).",
         "- Nếu target === 'mindset_os': BẮT BUỘC có trường blueprint đủ 5 lớp chuẩn schema trên.",
         "- markdown dùng bảng Markdown rõ ràng nếu so sánh, tối đa 4 cột; không dùng emoji rác; không tự bịa số liệu khảo sát giả."
@@ -1023,6 +1024,13 @@ export default {
           markdown: asStr(parsed.markdown, rawText),
           actionSteps: Array.isArray(parsed.actionSteps) ? parsed.actionSteps.map((s) => asStr(s)).filter(Boolean) : [],
           tips: Array.isArray(parsed.tips) ? parsed.tips.map((s) => asStr(s)).filter(Boolean) : [],
+          reframes: Array.isArray(parsed.reframes) ? parsed.reframes.filter((r) => r && typeof r === "object").map((r) => ({
+            axis: asStr(r.axis, ""),
+            defaultView: asStr(r.defaultMind || r.defaultView, ""),
+            masterView: asStr(r.masterMind || r.masterView, ""),
+            term: asStr(r.term, ""),
+            termExplain: asStr(r.explain || r.termExplain, "")
+          })).filter((r) => r.defaultView || r.masterView) : [],
           flashcards: Array.isArray(parsed.flashcards) ? parsed.flashcards.filter((c) => c && typeof c === "object").map((c, idx) => ({
             id: asStr(c.id, `gen-${Date.now()}-${idx + 1}`),
             category: ["gym", "message", "growth"].includes(asStr(c.category)) ? asStr(c.category) : "growth",

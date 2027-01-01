@@ -217,9 +217,11 @@ def base_head(
   <meta name="description" content="{esc(description)}" />
   <meta name="keywords" content="{esc(keywords)}" />
   <meta name="author" content="Hoàng Dương" />
-  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <meta name="theme-color" content="#1d4ed8" />
   <link rel="canonical" href="{esc(canonical)}" />
+  <link rel="alternate" hreflang="vi" href="{esc(canonical)}" />
+  <link rel="alternate" hreflang="x-default" href="{esc(canonical)}" />
   <link rel="icon" href="{prefix}icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="{prefix}apple-touch-icon.png" />
   <link rel="manifest" href="{prefix}manifest.json" />
@@ -1077,9 +1079,9 @@ def generate() -> None:
     write_page(
         "gioi-thieu/index.html",
         base_head(
-            title="Giới thiệu Mindset OS Suite — Hệ điều hành Tư duy & Hành động | Hoàng Dương",
-            description="Mindset OS Suite giúp bạn bóc tách bất kỳ mục tiêu hoặc hình mẫu nào thành hệ điều hành tư duy 5 lớp: Thế giới quan lõi, Hành trình 4 chặng, Độc thoại nội tâm, Phòng tập ma sát và Giao thức 7 ngày.",
-            keywords="Mindset OS Suite, hệ điều hành tư duy, phát triển bản thân, thói quen kỷ luật, tâm lý hành vi, Hoàng Dương",
+            title="Giới thiệu Mindset OS Suite — Hệ điều hành Tư duy & Hành động",
+            description="Mindset OS Suite biến mục tiêu thành hệ điều hành tư duy 5 lớp: Thế giới quan lõi, Hành trình 4 chặng 24h, Độc thoại nội tâm, Phòng tập ma sát và Giao thức 7 ngày.",
+            keywords="Mindset OS Suite, hệ điều hành tư duy, thẻ tư duy, phát triển bản thân, thói quen kỷ luật, tâm lý hành vi, Hoàng Dương",
             canonical=f"{DOMAIN}/gioi-thieu/",
             prefix=p,
             og_image=f"{DOMAIN}/og-cover.png",
@@ -1101,6 +1103,7 @@ def generate() -> None:
                         "Giao thức cài đặt 7 ngày",
                         "18 thẻ flashcards 2 mặt toàn màn hình",
                         "AI Studio sinh Mindset OS bằng DeepSeek v4.1 Flash",
+                        "AI Dashboard nhập prompt tạo nội dung & chuyển thành Thẻ Tư Duy",
                         "Trợ lý AI Mini đọc ngữ cảnh trang hiện tại",
                     ],
                 },
@@ -1110,8 +1113,8 @@ def generate() -> None:
                 ]),
             ],
             faq=[
-                ("Mindset OS Suite là gì?", "Là bộ web app tiếng Việt giúp bóc tách một mục tiêu, thói quen hoặc hình mẫu thành 5 lớp thế giới quan tư duy và hành động, kết hợp 18 thẻ flashcards, AI Studio sinh bộ mới bằng DeepSeek và Trợ lý AI Mini đọc trực tiếp nội dung trang đang mở."),
-                ("Tôi có cần tài khoản hay trả phí không?", "Không. Các bộ mẫu, flashcards và tiến độ được lưu ngay trên trình duyệt (localStorage), hoạt động cả khi ngoại tuyến qua PWA."),
+                ("Mindset OS Suite là gì?", "Là bộ web app tiếng Việt giúp bóc tách một mục tiêu, thói quen hoặc hình mẫu thành 5 lớp thế giới quan tư duy và hành động, kết hợp Thẻ Tư Duy, 18 flashcards, AI Studio sinh bộ mới bằng DeepSeek và AI Dashboard kiểu Lovable."),
+                ("Tôi có cần tài khoản hay trả phí không?", "Không. Các bộ mẫu, Thẻ Tư Duy, flashcards và tiến độ được lưu ngay trên trình duyệt (localStorage), hoạt động cả khi ngoại tuyến qua PWA."),
             ],
         )
         + render_nav(p, "")
@@ -1135,6 +1138,10 @@ def generate() -> None:
         + '<li><span class="num-badge">4</span><div><strong>Neo bản sắc sau hành động:</strong> Ghi nhận quyền làm chủ và tách hộp thư khỏi khung giờ bảo vệ bản sắc.</div></li>'
         + '</ul></section>'
         + '<section class="card" style="margin-top:24px;"><h2 style="margin-top:0;">Khám phá thêm</h2><div class="grid-3"><a class="link-card" href="' + p + 'mindset-os-5-lop/"><h3>Kiến trúc 5 lớp Mindset OS</h3><p>Giải phẫu từng tầng lý thuyết và thực hành.</p></a><a class="link-card" href="' + p + 'hub.html"><h3>Cẩm nang &amp; Tra cứu thẻ</h3><p>Tìm nhanh 18 thẻ flashcards, 18 chủ đề tư duy và 12 thuật ngữ tâm lý.</p></a><a class="link-card" href="' + p + 'index.html"><h3>Về trang chủ Suite</h3><p>Theo dõi tiến độ 7 ngày và số thẻ đã thấm.</p></a></div></section>'
+        + render_faq_html([
+            ("Mindset OS Suite là gì?", "Là bộ web app tiếng Việt giúp bóc tách một mục tiêu, thói quen hoặc hình mẫu thành 5 lớp thế giới quan tư duy và hành động, kết hợp Thẻ Tư Duy, 18 flashcards, AI Studio sinh bộ mới bằng DeepSeek và AI Dashboard kiểu Lovable."),
+            ("Tôi có cần tài khoản hay trả phí không?", "Không. Các bộ mẫu, Thẻ Tư Duy, flashcards và tiến độ được lưu ngay trên trình duyệt (localStorage), hoạt động cả khi ngoại tuyến qua PWA."),
+        ])
         + '</main>'
         + render_footer(p)
         + '</body></html>',
@@ -1143,8 +1150,8 @@ def generate() -> None:
     write_page(
         "mindset-os-5-lop/index.html",
         base_head(
-            title="Mindset OS 5 Lớp là gì? Kiến trúc 5 tầng tư duy chi tiết | Mindset OS Suite",
-            description="Tìm hiểu chi tiết kiến trúc 5 lớp của Mindset OS: Thế giới quan lõi (Identity Kernel), Hành trình 4 chặng 24h, Bộ giải mã độc thoại nội tâm, Phòng tập ma sát chấm điểm và Giao thức cài đặt 7 ngày.",
+            title="Mindset OS 5 Lớp là gì? Kiến trúc 5 tầng tư duy chi tiết",
+            description="Tìm hiểu chi tiết kiến trúc 5 lớp của Mindset OS: Thế giới quan lõi, Hành trình 4 chặng 24h, Bộ giải mã độc thoại nội tâm, Phòng tập ma sát chấm điểm và Giao thức cài đặt 7 ngày.",
             keywords="mindset os 5 lớp, thế giới quan lõi, reframing matrix, hành trình 4 chặng, độc thoại nội tâm, phòng tập ma sát, giao thức 7 ngày",
             canonical=f"{DOMAIN}/mindset-os-5-lop/",
             prefix=p,
@@ -1182,14 +1189,18 @@ def generate() -> None:
         + '<article class="card"><span class="tag blue">Lớp 4</span><h2 style="margin-top:8px;">Phòng tập dượt ma sát</h2><p class="muted">4-5 kịch bản cám dỗ/lười biếng/áp lực sát thực tế. Bạn chọn phản ứng thường gặp nhất để hệ thống chấm điểm và giải thích cơ chế tâm lý phía sau.</p><p class="muted small">Tập trước phản xạ trong lúc bình tĩnh để lúc ma sát thật không cần dùng ý chí.</p></article>'
         + '<article class="card" style="grid-column:1/-1;"><span class="tag green">Lớp 5</span><h2 style="margin-top:8px;">Giao thức cài đặt tuyến tính 7 ngày</h2><p class="muted">Lộ trình 1 đường thẳng từ Ngày 1 đến Ngày 7 (không rẽ nhánh gây mệt mỏi quyết định), có checklist lưu tiến độ riêng cho từng bộ Mindset OS trong trình duyệt.</p></article>'
         + '</div>'
+        + render_faq_html([
+            ("Một bộ Mindset OS gồm những lớp nào?", "Gồm 5 lớp: (1) Thế giới quan lõi gồm tuyên ngôn bản sắc, ma trận tái định khung và nguyên lý vận hành; (2) Hành trình 4 chặng 24h; (3) Bộ giải mã độc thoại nội tâm; (4) Phòng tập dượt ma sát; (5) Giao thức cài đặt 7 ngày."),
+            ("Vì sao cần đủ 5 lớp thay vì chỉ đọc câu khích lệ?", "Câu khích lệ không xử lý được khoảnh khắc ma sát thực tế. Kiến trúc 5 lớp tách rõ nguyên lý, kịch bản hành động, phản xạ miệng lưỡi nội tâm và phản ứng tập dượt để cài vào môi trường."),
+        ])
         + '</main>' + render_footer(p) + '</body></html>',
     )
 
     write_page(
         "flashcards-kich-hoat-hanh-dong/index.html",
         base_head(
-            title="18 Flashcards Kích Hoạt Hành Động — Gym 4h, Độc Lập Tin Nhắn & Phát Triển | Mindset OS Suite",
-            description="Bộ 18 thẻ ghi nhớ 2 mặt chia 3 trụ cột: Gym 4h sáng, Độc lập tin nhắn và Phát triển liên tục. Mỗi thẻ ánh xạ kích hoạt, vòng lặp bỏ cuộc, câu chuyển mạch, hành động vi mô 30 giây và thuật ngữ tâm lý.",
+            title="18 Flashcards Tư Duy 2 Mặt — Gym 4h, Tin Nhắn & Phát Triển",
+            description="Bộ 18 thẻ flashcards 2 mặt chia 3 trụ cột Gym 4h sáng, Độc lập tin nhắn và Phát triển liên tục. Mỗi thẻ ánh xạ kích hoạt, cơ chế tâm lý, câu chuyển mạch và hành động 30 giây.",
             keywords="flashcards kích hoạt hành động, thẻ tư duy 2 mặt, thói quen kỷ luật, độc lập tin nhắn, gym 4h sáng, phát triển bản thân",
             canonical=f"{DOMAIN}/flashcards-kich-hoat-hanh-dong/",
             prefix=p,
@@ -1199,6 +1210,10 @@ def generate() -> None:
                     ("Trang chủ", f"{DOMAIN}/"),
                     ("Flashcards kích hoạt hành động", f"{DOMAIN}/flashcards-kich-hoat-hanh-dong/"),
                 ]),
+            ],
+            faq=[
+                ("18 Flashcards Tư Duy chia theo những trụ cột nào?", "Gồm 3 trụ cột, mỗi trụ cột 6 thẻ: Gym 4h sáng, Độc lập tin nhắn và Phát triển liên tục, hỗ trợ chế độ toàn màn hình và Auto-Flow 4s/6s/10s."),
+                ("Tiến độ đã thấm của Flashcards lưu ở đâu?", "Tiến độ đánh dấu đã thấm từng thẻ được lưu tự động trong localStorage của trình duyệt và đồng bộ với badge trên trang chủ."),
             ],
         )
         + render_nav(p, "")
@@ -1220,14 +1235,18 @@ def generate() -> None:
         + '<li><span class="num-badge">3</span><div><strong>Câu chuyển mạch &amp; hành động vi mô 30 giây:</strong> Một bước vật lý cụ thể làm ngay lập tức.</div></li>'
         + '<li><span class="num-badge">4</span><div><strong>Neo bản sắc &amp; tiến độ:</strong> Đánh dấu "đã thấm" để lưu trong trình duyệt và lật lại bằng Auto-Flow 4s/6s/10s.</div></li>'
         + '</ul></section>'
+        + render_faq_html([
+            ("18 Flashcards Tư Duy chia theo những trụ cột nào?", "Gồm 3 trụ cột, mỗi trụ cột 6 thẻ: Gym 4h sáng, Độc lập tin nhắn và Phát triển liên tục, hỗ trợ chế độ toàn màn hình và Auto-Flow 4s/6s/10s."),
+            ("Tiến độ đã thấm của Flashcards lưu ở đâu?", "Tiến độ đánh dấu đã thấm từng thẻ được lưu tự động trong localStorage của trình duyệt và đồng bộ với badge trên trang chủ."),
+        ])
         + '</main>' + render_footer(p) + '</body></html>',
     )
 
     write_page(
         "ai-studio/index.html",
         base_head(
-            title="AI Studio — Bóc Tách Mục Tiêu 5 Lớp Bằng DeepSeek v4.1 Flash & Trợ Lý AI Mini | Mindset OS Suite",
-            description="Mindset OS Studio dùng OpenCode Go · DeepSeek v4.1 Flash qua Cloudflare Worker để sinh trọn bộ Mindset OS 5 lớp cho bất kỳ mục tiêu nào, kèm Trợ lý AI Mini đọc ngữ cảnh trang hiện tại.",
+            title="AI Studio — Bóc Tách Mục Tiêu 5 Lớp Bằng DeepSeek v4.1 Flash",
+            description="Mindset OS Studio dùng OpenCode Go · DeepSeek v4.1 Flash qua Cloudflare Worker để sinh trọn bộ Mindset OS 5 lớp cho bất kỳ mục tiêu nào, kèm Trợ lý AI Mini đọc ngữ cảnh trang.",
             keywords="AI Studio, DeepSeek v4.1 Flash, OpenCode Go, Mindset OS Studio, trợ lý AI Mini, bóc tách mục tiêu bằng AI",
             canonical=f"{DOMAIN}/ai-studio/",
             prefix=p,
@@ -1256,14 +1275,18 @@ def generate() -> None:
         + '<article class="card"><div class="label blue">Bảo mật &amp; kiểm soát</div><h2 style="margin-top:0;">Chỉ 1 model, giới hạn tần suất, CORS allowlist</h2><p class="muted small">Chặn cứng các model đốt quota (deepseek-v4.1-flash-fast, deepseek-v4-pro); chỉ cho phép <code>*.brand.io.vn</code>, GitHub Pages và localhost; giới hạn 25 yêu cầu/phút/IP.</p></article>'
         + '<article class="card"><div class="label blue">Nạp / Xuất &amp; Hook mở rộng</div><h2 style="margin-top:0;">Tự do sao lưu JSON hoặc gắn engine ngoài</h2><p class="muted small">Xuất/nhập bộ Mindset OS dạng JSON, hoặc gắn hàm tùy chỉnh qua <code>window.MINDSET_OS_ENGINE.setAIGenerator(...)</code> khi chạy cục bộ với Node.js.</p></article>'
         + '</div>'
+        + render_faq_html([
+            ("AI Studio dùng model nào và bảo mật khóa API ra sao?", "Hệ thống chỉ cho phép duy nhất model deepseek-v4.1-flash qua Cloudflare Worker trung gian (brand-ai-gateway). API key nằm ở Worker Secret phía máy chủ, không bao giờ gửi xuống trình duyệt hay ghi vào mã nguồn."),
+            ("Trợ lý AI Mini hoạt động thế nào?", "AI Mini đọc trực tiếp nội dung phân hệ/thẻ đang mở trên trang (sau khi lọc dữ liệu nhạy cảm) để trả lời ngắn gọn theo ngữ cảnh thực chiến."),
+        ])
         + '</main>' + render_footer(p) + '</body></html>',
     )
 
     write_page(
         "cam-nang/index.html",
         base_head(
-            title="Cẩm nang Hệ Điều Hành Tư Duy & Danh mục chủ đề | Mindset OS Suite",
-            description="Cẩm nang đầy đủ về Mindset OS: 18 thẻ flashcards thành bài viết chi tiết, 3 bản đồ mẫu 5 lớp (dậy 4h, dậy 5h không mệt, tập gym bền bỉ) và 12 thuật ngữ tâm lý hành vi ứng dụng.",
+            title="Cẩm Nang Hệ Điều Hành Tư Duy — 18 Chủ Đề, 3 Bản Đồ 5 Lớp",
+            description="Cẩm nang đầy đủ về Mindset OS: 18 thẻ flashcards thành bài viết chi tiết, 3 bản đồ mẫu 5 lớp (dậy 4h, dậy 5h không mệt, tập gym bền bỉ) và 12 thuật ngữ tâm lý hành vi.",
             keywords="cẩm nang mindset os, hệ điều hành tư duy, flashcards thành bài viết, tâm lý hành vi thực chiến",
             canonical=f"{DOMAIN}/cam-nang/",
             prefix=p,
@@ -1273,6 +1296,10 @@ def generate() -> None:
                     ("Trang chủ", f"{DOMAIN}/"),
                     ("Cẩm nang", f"{DOMAIN}/cam-nang/"),
                 ]),
+            ],
+            faq=[
+                ("Cẩm nang Mindset OS gồm những danh mục nào?", "Gồm 3 bản đồ Mindset OS 5 lớp đầy đủ, 18 bài viết chủ đề được chuyển thể từ 18 thẻ flashcards và 12 thuật ngữ tâm lý hành vi thực chiến."),
+                ("Tôi có thể tra cứu nhanh thay vì đọc từng bài không?", "Có. Mở trang Hub tra cứu (hub.html) để tìm kiếm tức thì theo từ khóa hoặc lọc theo flashcards, thuật ngữ tâm lý và bản đồ 5 lớp."),
             ],
         )
         + render_nav(p, "")
@@ -1300,7 +1327,12 @@ def generate() -> None:
             f'<a class="link-card" href="{p}tam-ly/{g["slug"]}/"><span class="tag">{esc(g["category"])}</span><h3>{esc(g["title"])}</h3><p>{esc(g["summary"])}</p></a>'
             for g in glossary
         )
-        + '</div></main>' + render_footer(p) + '</body></html>',
+        + '</div>'
+        + render_faq_html([
+            ("Cẩm nang Mindset OS gồm những danh mục nào?", "Gồm 3 bản đồ Mindset OS 5 lớp đầy đủ, 18 bài viết chủ đề được chuyển thể từ 18 thẻ flashcards và 12 thuật ngữ tâm lý hành vi thực chiến."),
+            ("Tôi có thể tra cứu nhanh thay vì đọc từng bài không?", "Có. Mở trang Hub tra cứu (hub.html) để tìm kiếm tức thì theo từ khóa hoặc lọc theo flashcards, thuật ngữ tâm lý và bản đồ 5 lớp."),
+        ])
+        + '</main>' + render_footer(p) + '</body></html>',
     )
 
     # ------------------------------------------------------------------
@@ -1353,8 +1385,8 @@ def generate() -> None:
         write_page(
             f"he-dieu-hanh/{slug}/index.html",
             base_head(
-                title=f"{bp['title']} — Bản Đồ Mindset OS 5 Lớp Đầy Đủ | Mindset OS Suite",
-                description=desc,
+                title=f"{bp['title']} — Bản Đồ Mindset OS 5 Lớp Đầy Đủ",
+                description=(desc[:135] + "…") if len(desc) > 138 else desc + " Gồm ma trận tái định khung, hành trình 4 chặng 24h, độc thoại nội tâm và giao thức 7 ngày.",
                 keywords=f"{bp['title']}, mindset os 5 lớp, thế giới quan tư duy, thói quen kỷ luật, 7 ngày cài đặt",
                 canonical=bp_url,
                 prefix=pp,
@@ -1405,8 +1437,8 @@ def generate() -> None:
         write_page(
             f"tu-duy/{tp['slug']}/index.html",
             base_head(
-                title=f"{tp['title']} | Mindset OS Suite",
-                description=tp["summary"],
+                title=tp['title'] if len(tp['title']) <= 65 else tp['title'][:62].rstrip(" —-") + "…",
+                description=(tp["summary"] if len(tp["summary"]) >= 120 else tp["summary"] + " " + tp["micro"]),
                 keywords=f"{tp['title']}, {cat_label}, tâm lý hành vi, mind set os, {fc.get('psychTerm', 'thói quen')}",
                 canonical=topic_url,
                 prefix=pp,
@@ -1447,8 +1479,8 @@ def generate() -> None:
         write_page(
             f"tam-ly/{g['slug']}/index.html",
             base_head(
-                title=f"{g['title']} | Từ điển Tâm lý Hành vi Mindset OS",
-                description=g["summary"],
+                title=(g['title'].split('—')[0].strip() + " — Tâm lý hành vi Mindset OS")[:65],
+                description=g["summary"][:155].rstrip(" ,;") + ("" if len(g["summary"]) <= 155 else "…"),
                 keywords=f"{g['title'].split('—')[0].strip()}, tâm lý hành vi, {g['category']}, mindset os, hiệu ứng tâm lý",
                 canonical=g_url,
                 prefix=pp,
@@ -1485,14 +1517,18 @@ def generate() -> None:
     write_page(
         "tu-dien-tam-ly/index.html",
         base_head(
-            title="Từ điển 12 Thuật Ngữ Tâm Lý Hành Vi Thực Chiến | Mindset OS Suite",
-            description="Tổng hợp 12 hiệu ứng tâm lý hành vi hay gặp nhất khi phá thói quen xấu và xây kỷ luật: Quán tính giấc ngủ, Dư chấn chú ý, Chiết khấu quá mức, Zeigarnik, What-the-Hell Effect, Deep Work...",
+            title="Từ Điển 12 Thuật Ngữ Tâm Lý Hành Vi Thực Chiến | Mindset OS",
+            description="Tổng hợp 12 hiệu ứng tâm lý hành vi hay gặp nhất khi phá thói quen xấu và xây kỷ luật: Quán tính giấc ngủ, Dư chấn chú ý, Chiết khấu quá mức, Zeigarnik, What-the-Hell Effect.",
             keywords="từ điển tâm lý hành vi, hiệu ứng tâm lý, quán tính giấc ngủ, dư chấn chú ý, chiết khấu quá mức, zeigarnik",
             canonical=f"{DOMAIN}/tu-dien-tam-ly/",
             prefix=p,
             og_image=f"{DOMAIN}/og-guide.png",
             extra_ld=[
                 breadcrumb_ld([("Trang chủ", f"{DOMAIN}/"), ("Từ điển tâm lý", f"{DOMAIN}/tu-dien-tam-ly/")]),
+            ],
+            faq=[
+                ("Từ điển tâm lý hành vi Mindset OS có bao nhiêu thuật ngữ?", "Gồm 12 thuật ngữ tâm lý hành vi ứng dụng thực chiến, mỗi thuật ngữ có giải thích dễ hiểu, cách nhận diện và quy trình xử lý 3 bước."),
+                ("Làm sao áp dụng thuật ngữ tâm lý vào luyện tập hằng ngày?", "Mỗi thuật ngữ liên kết trực tiếp với Thẻ Tư Duy tương ứng và 18 Flashcards 2 mặt để bạn chuyển từ tên gọi cơ chế sang câu chuyển mạch ngay lập tức."),
             ],
         )
         + render_nav(p, "")
@@ -1507,7 +1543,12 @@ def generate() -> None:
             f'<a class="link-card" href="{p}tam-ly/{g["slug"]}/"><span class="tag blue">{esc(g["category"])}</span><h3>{esc(g["title"])}</h3><p>{esc(g["summary"])}</p></a>'
             for g in glossary
         )
-        + '</div></main>'
+        + '</div>'
+        + render_faq_html([
+            ("Từ điển tâm lý hành vi Mindset OS có bao nhiêu thuật ngữ?", "Gồm 12 thuật ngữ tâm lý hành vi ứng dụng thực chiến, mỗi thuật ngữ có giải thích dễ hiểu, cách nhận diện và quy trình xử lý 3 bước."),
+            ("Làm sao áp dụng thuật ngữ tâm lý vào luyện tập hằng ngày?", "Mỗi thuật ngữ liên kết trực tiếp với Thẻ Tư Duy tương ứng và 18 Flashcards 2 mặt để bạn chuyển từ tên gọi cơ chế sang câu chuyển mạch ngay lập tức."),
+        ])
+        + '</main>'
         + render_footer(p)
         + '</body></html>',
     )
@@ -1536,9 +1577,9 @@ def generate() -> None:
     write_page(
         "hub.html",
         base_head(
-            title="Cẩm Nang & Tra Cứu Mindset OS — 18 Flashcards, 12 Thuật Ngữ, 3 Bản Đồ 5 Lớp",
+            title="Cẩm Nang & Tra Cứu Mindset OS — 18 Flashcards &amp; 12 Thuật Ngữ",
             description="Tra cứu nhanh toàn bộ tri thức Mindset OS Suite: 18 thẻ flashcards, 12 thuật ngữ tâm lý hành vi và 3 bản đồ hệ điều hành tư duy 5 lớp, hỗ trợ tìm kiếm tức thì.",
-            keywords="tra cứu mindset os, hub tri thức, flashcards kích hoạt hành động, thuật ngữ tâm lý, hệ điều hành tư duy",
+            keywords="tra cứu mindset os, hub tri thức, thẻ tư duy, flashcards kích hoạt hành động, thuật ngữ tâm lý, hệ điều hành tư duy",
             canonical=f"{DOMAIN}/hub.html",
             prefix="",
             og_image=f"{DOMAIN}/og-guide.png",
@@ -1547,6 +1588,10 @@ def generate() -> None:
                     ("Trang chủ", f"{DOMAIN}/"),
                     ("Cẩm nang & Tra cứu", f"{DOMAIN}/hub.html"),
                 ]),
+            ],
+            faq=[
+                ("Hub tra cứu Mindset OS tìm kiếm được những gì?", "Tìm kiếm tức thì toàn bộ 3 bản đồ Mindset OS 5 lớp, 18 chủ đề tương ứng 18 thẻ flashcards và 12 thuật ngữ tâm lý hành vi theo tiếng Việt có dấu hoặc không dấu."),
+                ("Bộ lọc tra cứu có cần kết nối mạng không?", "Không. Toàn bộ dữ liệu tra cứu và bộ lọc chạy hoàn toàn offline trên trình duyệt nhờ PWA service worker."),
             ],
         )
         + render_nav("", "hub.html")
@@ -1564,6 +1609,10 @@ def generate() -> None:
         + '<p id="hubCount" class="small muted" style="margin:12px 0 0;">Đang hiển thị tất cả tri thức.</p>'
         + '</section>'
         + '<section><div class="grid-2" id="hubGrid">' + all_bp_cards + all_fc_cards + all_term_cards + '</div></section>'
+        + render_faq_html([
+            ("Hub tra cứu Mindset OS tìm kiếm được những gì?", "Tìm kiếm tức thì toàn bộ 3 bản đồ Mindset OS 5 lớp, 18 chủ đề tương ứng 18 thẻ flashcards và 12 thuật ngữ tâm lý hành vi theo tiếng Việt có dấu hoặc không dấu."),
+            ("Bộ lọc tra cứu có cần kết nối mạng không?", "Không. Toàn bộ dữ liệu tra cứu và bộ lọc chạy hoàn toàn offline trên trình duyệt nhờ PWA service worker."),
+        ])
         + '</main>'
         + render_footer("")
         + '<script>'

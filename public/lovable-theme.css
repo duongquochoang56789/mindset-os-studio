@@ -1035,3 +1035,22 @@ a:hover { color: #b6d4ff; }
   .lv-gallery-wrap { padding: 0 10px; }
   .lv-gallery-panel { padding: 16px 14px 20px; border-radius: 22px; }
 }
+
+/* FAQ styling shared across home & core pages */
+.faq-item {
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+}
+.faq-item:last-child { border-bottom: none; padding-bottom: 0; }
+.faq-q {
+  font-size: 15px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 5px;
+}
+.faq-a {
+  margin: 0;
+  font-size: 13.8px;
+  line-height: 1.55;
+  color: #b2b2be;
+}
