@@ -515,3 +515,9 @@ html[data-theme="light"] #ai-mini-root {
     height: min(560px, calc(100dvh - 112px));
   }
 }
+
+/* Keep AI Mini compact and unobtrusive during Flashcards Fullscreen Focus mode */
+body.focus-mode-open #ai-mini-root .aim-fab { opacity: 0.35; padding: 8px; }
+body.focus-mode-open #ai-mini-root .aim-fab:hover,
+body.focus-mode-open #ai-mini-root .aim-panel.open + .aim-fab { opacity: 1; }
+body.focus-mode-open #ai-mini-root .aim-fab-label { display: none; }

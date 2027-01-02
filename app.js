@@ -57,7 +57,7 @@
     simSelectedOpt: null,
     simScore: 0,
     protocolProgress: safeGetStorage(STORAGE_KEY_PROGRESS, {}),
-    theme: "dark",
+    theme: safeGetStorage("mindset_os_theme_v1", null) || safeGetStorage(STORAGE_KEY_THEME, "dark"),
     modalTab: "deepseek",
     api: {
       online: false,
@@ -981,6 +981,7 @@
     themeToggleBtn.addEventListener("click", () => {
       state.theme = state.theme === "light" ? "dark" : "light";
       safeSetStorage(STORAGE_KEY_THEME, state.theme);
+      safeSetStorage("mindset_os_theme_v1", state.theme);
       applyTheme();
     });
   }
